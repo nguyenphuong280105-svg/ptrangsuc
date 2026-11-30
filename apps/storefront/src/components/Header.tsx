@@ -31,6 +31,7 @@ const NAV_ITEMS = [
   { label: 'Vòng tay', href: '/vongtay' },
   { label: 'Bông tai', href: '/bongtai' },
   { label: 'Bộ sưu tập', href: '/bo-suu-tap' },
+  { label: 'Tra mã vận đơn', href: '/don-hang' },
 ];
 
 const ELEMENTS = [
