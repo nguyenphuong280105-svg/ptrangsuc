@@ -137,6 +137,9 @@ export default function CheckoutPage() {
           district: district || 'Quận/Huyện',
           city,
         },
+        // Thông tin tài khoản đăng nhập (để hiển thị trong "đơn hàng của tôi")
+        customerEmail: currentUser?.email || email || '',
+        customerPhone: currentUser?.phone || phone || '',
         paymentMethod,
         shippingMethod,
         couponCode: appliedCoupon?.code,

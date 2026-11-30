@@ -207,21 +207,38 @@ export function saveOrderToMyOrders(orderNumber: string) {
   } catch { /* ignore */ }
 }
 
-// Lấy danh sách đơn hàng đã đặt (kết hợp API + local fallback)
+// Lấy đơn hàng theo email/phone từ server (ưu tiên), fallback localStorage
 export async function getApiUserOrders(): Promise<any[]> {
   if (typeof window === 'undefined') return [];
 
-  // Đọc danh sách mã đơn từ localStorage
+  // Thử lấy từ server theo email/phone của user đang đăng nhập
+  try {
+    const userRaw = localStorage.getItem('pts_user');
+    if (userRaw) {
+      const user = JSON.parse(userRaw);
+      const email = user.email || '';
+      const phone = user.phone || '';
+      if (email || phone) {
+        const q = new URLSearchParams();
+        if (email) q.set('email', email);
+        if (phone) q.set('phone', phone);
+        const serverOrders = await fetchApi<any[]>(`/orders/my?${q.toString()}`);
+        if (Array.isArray(serverOrders) && serverOrders.length > 0) {
+          return serverOrders;
+        }
+      }
+    }
+  } catch { /* fallback to localStorage */ }
+
+  // Fallback: đọc từ localStorage
   let orderNumbers: string[] = [];
   try {
     orderNumbers = JSON.parse(localStorage.getItem('pts_my_orders') || '[]');
   } catch { /* ignore */ }
 
-  // Cũng đọc từ pts_local_orders (đơn tạo trong chế độ fallback)
   let localOrders: Record<string, any> = {};
   try {
     localOrders = JSON.parse(localStorage.getItem('pts_local_orders') || '{}');
-    // Ghép tất cả số đơn local vào danh sách
     for (const num of Object.keys(localOrders)) {
       if (!orderNumbers.includes(num)) orderNumbers.push(num);
     }
@@ -236,13 +253,11 @@ export async function getApiUserOrders(): Promise<any[]> {
         const order = await getApiOrderByNumber(num);
         if (order) results.push(order);
       } catch {
-        // Dùng local nếu API không có
         if (localOrders[num]) results.push(localOrders[num]);
       }
     })
   );
 
-  // Sắp xếp theo ngày tạo mới nhất
   results.sort((a, b) => {
     const ta = new Date(a.createdAt || 0).getTime();
     const tb = new Date(b.createdAt || 0).getTime();

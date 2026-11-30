@@ -1445,6 +1445,8 @@ app.post('/api/v1/orders', async (req, res) => {
     paymentStatus: paymentMethod === 'BANK_TRANSFER' ? 'pending' : 'pending_cod',
     paymentMethod,
     shippingAddress: payload.shippingAddress || {},
+    customerEmail: String(payload.customerEmail || payload.shippingAddress?.email || '').toLowerCase(),
+    customerPhone: String(payload.customerPhone || payload.shippingAddress?.phone || '').replace(/\D/g, ''),
     items: verifiedItems,
     note: payload.note || '',
     couponCode: usedVoucherCode || null,
@@ -1553,6 +1555,32 @@ app.post('/api/v1/orders/:orderNumber/cancel', (req, res) => {
   }
 
   res.json(successPayload(order));
+});
+
+// 2b. Lấy đơn hàng của tôi theo email hoặc phone
+app.get('/api/v1/orders/my', (req, res) => {
+  const email = String(req.query.email || '').trim().toLowerCase();
+  const phone = String(req.query.phone || '').trim().replace(/\D/g, '');
+  if (!email && !phone) {
+    return res.status(400).json({ success: false, message: 'Cần cung cấp email hoặc phone.' });
+  }
+  const rows = db.prepare('SELECT payload FROM orders ORDER BY created_at DESC').all();
+  const matched = [];
+  for (const r of rows) {
+    try {
+      const order = JSON.parse(r.payload);
+      // So sánh theo customerEmail / customerPhone (thông tin tài khoản đăng nhập)
+      const custEmail = String(order.customerEmail || order.shippingAddress?.email || '').trim().toLowerCase();
+      const custPhone = String(order.customerPhone || order.shippingAddress?.phone || '').trim().replace(/\D/g, '');
+      const emailMatch = email && custEmail && custEmail === email;
+      const phoneMatch = phone && custPhone && custPhone === phone;
+      if (emailMatch || phoneMatch) {
+        checkAndExpireOrder(order);
+        matched.push(order);
+      }
+    } catch {}
+  }
+  res.json(successPayload(matched));
 });
 
 // 2c. Tra cứu đơn hàng theo mã đơn (PTS...) hoặc mã vận đơn (VTP..., GHTK...)
