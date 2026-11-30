@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -138,7 +138,11 @@ function UtilityDropdown({
         onMouseLeave={scheduleClose}
       >
         <div className="relative border border-[#D9B672]/60 bg-[#3A1512] p-5 text-[#F1E6D0] shadow-xl">
-          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-[#D9B672]/60 bg-[#3A1512]" />
+          <span
+            className={`absolute -top-1.5 h-3 w-3 rotate-45 border-l border-t border-[#D9B672]/60 bg-[#3A1512] ${
+              align === 'right' ? 'right-4' : align === 'left' ? 'left-4' : 'left-1/2 -translate-x-1/2'
+            }`}
+          />
           {children}
         </div>
       </div>
@@ -218,6 +222,36 @@ export const Header: React.FC<HeaderProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [openDropdown, setOpenDropdown] = useState<'design' | 'element' | 'account' | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<'design' | 'element' | null>(null);
+  const [localUser, setLocalUser] = useState<any | null>(null);
+
+  useEffect(() => {
+    const syncUser = () => {
+      try {
+        const raw = localStorage.getItem('pts_user');
+        setLocalUser(raw ? JSON.parse(raw) : null);
+      } catch {
+        setLocalUser(null);
+      }
+    };
+    syncUser();
+    window.addEventListener('storage', syncUser);
+    window.addEventListener('pts_auth_change', syncUser);
+    return () => {
+      window.removeEventListener('storage', syncUser);
+      window.removeEventListener('pts_auth_change', syncUser);
+    };
+  }, [pathname]);
+
+  const effectiveUser = currentUser ?? localUser;
+
+  const handleLogoutClick = () => {
+    try {
+      localStorage.removeItem('pts_user');
+    } catch {}
+    setLocalUser(null);
+    window.dispatchEvent(new Event('pts_auth_change'));
+    onLogout();
+  };
 
   const handleSearchSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -324,30 +358,32 @@ export const Header: React.FC<HeaderProps> = ({
               onOpenChange={(open) => setOpenDropdown(open ? 'account' : null)}
               align="right"
             >
-              {currentUser ? (
-                <div className="relative -m-5 w-68 bg-[#EFE4CE] py-2 text-[#3F1713]">
+              {effectiveUser ? (
+                <div className="relative -m-5 bg-[#EFE4CE] py-2 text-[#3F1713]">
                   <div className="border-b border-[rgba(63,23,19,0.15)] bg-[#F7EFDF] px-4 py-3">
                     <span className="mb-1 block text-[13px] font-semibold uppercase text-[#8A6420]">Đã đăng nhập</span>
-                    <p className="truncate font-serif text-[19px] font-bold">{currentUser.fullName}</p>
-                    <p className="truncate text-[15px] text-[#7B5B46]">{currentUser.email}</p>
+                    <p className="truncate font-serif text-[19px] font-bold">{effectiveUser.fullName || effectiveUser.name || effectiveUser.email}</p>
+                    {effectiveUser.email && (
+                      <p className="truncate text-[15px] text-[#7B5B46]">{effectiveUser.email}</p>
+                    )}
                   </div>
                   <Link
                     href="/don-hang"
-                    className="flex min-h-12 items-center gap-2 px-4 text-[16px] hover:bg-[#E7D8BA]"
+                    className="flex min-h-12 items-center gap-2 px-4 text-[16px] font-medium hover:bg-[#E7D8BA]"
                     onClick={() => setOpenDropdown(null)}
                   >
-                    <ShoppingBag className="h-4 w-4" /> Đơn hàng của tôi
+                    <ShoppingBag className="h-4 w-4 text-[#8A6420]" /> Đơn hàng của tôi
                   </Link>
                   <button
                     type="button"
-                    onClick={() => { onLogout(); setOpenDropdown(null); }}
-                    className="flex min-h-12 w-full items-center gap-2 border-t border-[rgba(63,23,19,0.15)] px-4 text-left text-[16px] font-medium text-red-700 hover:bg-[#FDEAEA]"
+                    onClick={() => { handleLogoutClick(); setOpenDropdown(null); }}
+                    className="flex min-h-12 w-full items-center gap-2 border-t border-[rgba(63,23,19,0.15)] px-4 text-left text-[16px] font-medium text-red-700 hover:bg-[#FDEAEA] cursor-pointer"
                   >
                     <LogOut className="h-4 w-4" /> Đăng xuất
                   </button>
                 </div>
               ) : (
-                <div className="relative -m-5 w-64 bg-[#EFE4CE] py-2 text-[#3F1713]">
+                <div className="relative -m-5 bg-[#EFE4CE] py-2 text-[#3F1713]">
                   <Link
                     href="/account/login"
                     onClick={() => setOpenDropdown(null)}
@@ -358,7 +394,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     type="button"
                     onClick={() => { onOpenAuth(); setOpenDropdown(null); }}
-                    className="flex min-h-12 w-full items-center gap-2.5 px-4 text-left text-[16px] font-medium hover:bg-[#E7D8BA]"
+                    className="flex min-h-12 w-full items-center gap-2.5 px-4 text-left text-[16px] font-medium hover:bg-[#E7D8BA] cursor-pointer"
                   >
                     <UserPlus className="h-4 w-4 text-[#8A6420]" /> Đăng ký
                   </button>
@@ -516,13 +552,22 @@ export const Header: React.FC<HeaderProps> = ({
               )}
 
               {/* Mobile Account Section */}
-              <div className="mt-2 border-t border-[#D9B672]/20 px-4 pt-2">
-                {currentUser ? (
+              <div className="mt-2 border-t border-[#D9B672]/20 px-4 pt-2 pb-4">
+                {effectiveUser ? (
                   <>
-                    <p className="px-2 py-1.5 text-[15px] text-[#D9B672]">Xin chào, {currentUser.fullName}</p>
+                    <p className="px-2 py-1.5 text-[15px] text-[#D9B672]">
+                      Xin chào, {effectiveUser.fullName || effectiveUser.name || effectiveUser.email}
+                    </p>
+                    <Link
+                      href="/don-hang"
+                      onClick={closeMobileMenu}
+                      className="flex min-h-[48px] items-center gap-2 px-2 text-left text-[17px] text-[#EBCB8B]"
+                    >
+                      <ShoppingBag className="h-5 w-5" /> Đơn hàng của tôi
+                    </Link>
                     <button
                       type="button"
-                      onClick={() => { onLogout(); closeMobileMenu(); }}
+                      onClick={() => { handleLogoutClick(); closeMobileMenu(); }}
                       className="flex min-h-[48px] w-full items-center gap-2 px-2 text-left text-[17px] text-red-400"
                     >
                       <LogOut className="h-5 w-5" /> Đăng xuất

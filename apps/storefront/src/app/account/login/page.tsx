@@ -73,6 +73,7 @@ function LoginPageContent() {
       }
 
       localStorage.setItem('pts_user', JSON.stringify(data.user));
+      window.dispatchEvent(new Event('pts_auth_change'));
       router.push(redirectUrl);
     } catch (err: any) {
       setErrorMessage(err.message || 'Đăng nhập không thành công. Vui lòng thử lại.');
@@ -104,6 +105,7 @@ function LoginPageContent() {
           const data = responseData.data ?? responseData;
           if (data.user) {
             localStorage.setItem('pts_user', JSON.stringify(data.user));
+            window.dispatchEvent(new Event('pts_auth_change'));
             router.push(redirectUrl);
           }
         })
