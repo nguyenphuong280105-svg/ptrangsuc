@@ -7,26 +7,9 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthModal } from '@/components/AuthModal';
 import { CartDrawer } from '@/components/CartDrawer';
-import { Package, Clock, CheckCircle2, Truck, XCircle, Search, ArrowRight } from 'lucide-react';
+import { Package, Clock, CheckCircle2, Truck, XCircle, Search, ArrowRight, RefreshCw } from 'lucide-react';
 import { formatVND } from '@ptrangsuc/shared-types';
-import { lookupApiOrder } from '@/lib/api';
-
-const MOCK_ORDERS = [
-  {
-    id: 'PTS-2411-001',
-    date: '08/11/2026',
-    status: 'processing',
-    total: 8900000,
-    items: [{ name: 'Nhẫn Nguyệt Quang Vàng 18K Đính Ruby', qty: 1, price: 8900000 }],
-  },
-  {
-    id: 'PTS-2411-002',
-    date: '01/11/2026',
-    status: 'delivered',
-    total: 7200000,
-    items: [{ name: 'Nhẫn Ngọc Bích Mặt Vuông Vàng 14K', qty: 1, price: 7200000 }],
-  },
-];
+import { lookupApiOrder, getApiUserOrders } from '@/lib/api';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
   pending: { label: 'Chờ xác nhận', color: 'text-yellow-700 bg-yellow-50 border-yellow-200', icon: <Clock className="w-4 h-4" /> },
@@ -55,6 +38,21 @@ export default function DonHangPage() {
   const [lookupCode, setLookupCode] = useState('');
   const [lookupLoading, setLookupLoading] = useState(false);
   const [lookupError, setLookupError] = useState('');
+  const [myOrders, setMyOrders] = useState<any[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+
+  const loadMyOrders = React.useCallback(async () => {
+    setOrdersLoading(true);
+    try {
+      const { getApiUserOrders } = await import('@/lib/api');
+      const orders = await getApiUserOrders();
+      setMyOrders(orders);
+    } catch {
+      setMyOrders([]);
+    } finally {
+      setOrdersLoading(false);
+    }
+  }, []);
 
   const handleLookup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,7 +76,8 @@ export default function DonHangPage() {
   React.useEffect(() => {
     const savedUser = readJsonStorage<any>('pts_user');
     if (savedUser) setCurrentUser(savedUser);
-  }, []);
+    loadMyOrders();
+  }, [loadMyOrders]);
 
   const handleAuthSuccess = (user: any) => {
     setCurrentUser(user);
@@ -146,50 +145,90 @@ export default function DonHangPage() {
           )}
         </div>
 
-        {!currentUser ? (
-          <div className="text-center py-20">
-            <Package className="w-12 h-12 mx-auto mb-4 opacity-30" />
-            <p className="text-lg font-serif mb-2">Vui lòng đăng nhập để xem đơn hàng</p>
+        {/* Phần đơn hàng đã đặt */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-xl font-bold text-[#292820]">Đơn Hàng Đã Đặt</h2>
             <button
-              onClick={() => setIsAuthOpen(true)}
-              className="mt-4 px-8 py-3 bg-[#3A1512] text-[#F1E6D0] text-sm font-semibold hover:bg-[#5B2420] transition-colors cursor-pointer"
+              onClick={loadMyOrders}
+              disabled={ordersLoading}
+              className="flex items-center gap-1.5 text-xs text-[#56624A] hover:text-[#3A1512] transition-colors cursor-pointer disabled:opacity-50"
             >
-              Đăng nhập ngay
+              <RefreshCw className={`w-3.5 h-3.5 ${ordersLoading ? 'animate-spin' : ''}`} />
+              Làm mới
             </button>
           </div>
-        ) : (
-          <div className="space-y-4">
-            {MOCK_ORDERS.map((order) => {
-              const status = STATUS_CONFIG[order.status] || STATUS_CONFIG.pending;
+
+          {ordersLoading ? (
+            <div className="text-center py-16">
+              <RefreshCw className="w-8 h-8 mx-auto mb-3 opacity-40 animate-spin" />
+              <p className="text-sm text-[#777568]">Đang tải đơn hàng...</p>
+            </div>
+          ) : myOrders.length === 0 ? (
+            <div className="text-center py-16 bg-[#FBFAF6] border border-[#D9B672]/30">
+              <Package className="w-10 h-10 mx-auto mb-3 opacity-30" />
+              <p className="font-serif text-base mb-1">Bạn chưa có đơn hàng nào</p>
+              <p className="text-xs text-[#777568] mb-5">Hãy khám phá bộ sưu tập trang sức của chúng tôi</p>
+              <Link
+                href="/nhan"
+                className="inline-block px-6 py-2.5 bg-[#3A1512] text-[#F1E6D0] text-sm font-semibold hover:bg-[#5B2420] transition-colors"
+              >
+                Mua sắm ngay
+              </Link>
+            </div>
+          ) : (
+            myOrders.map((order) => {
+              const statusKey = order.status || 'pending';
+              const status = STATUS_CONFIG[statusKey] || STATUS_CONFIG.pending;
+              const orderDate = order.createdAt
+                ? new Date(order.createdAt).toLocaleDateString('vi-VN')
+                : '—';
+              const items: any[] = order.items || [];
+              const total = order.totalAmount ?? order.total ?? 0;
+              const orderNum = order.orderNumber || order.id || '—';
               return (
-                <div key={order.id} className="bg-white border border-[#D9B672]/30 p-6">
-                  <div className="flex items-start justify-between mb-4">
+                <div key={orderNum} className="bg-white border border-[#D9B672]/30 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
                     <div>
-                      <p className="font-semibold text-[#3A1512]">#{order.id}</p>
-                      <p className="text-xs text-[#7B5B46] mt-0.5">Đặt ngày {order.date}</p>
+                      <p className="font-semibold text-[#3A1512]">#{orderNum}</p>
+                      <p className="text-xs text-[#7B5B46] mt-0.5">Đặt ngày {orderDate}</p>
                     </div>
                     <span className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 border ${status.color}`}>
                       {status.icon}
                       {status.label}
                     </span>
                   </div>
-                  <div className="border-t border-[#D9B672]/20 pt-4">
-                    {order.items.map((item, i) => (
-                      <div key={i} className="flex justify-between text-sm py-1">
-                        <span>{item.name} × {item.qty}</span>
-                        <span className="whitespace-nowrap font-semibold">{formatVND(item.price)}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {items.length > 0 && (
+                    <div className="border-t border-[#D9B672]/20 pt-4 space-y-1">
+                      {items.map((item: any, i: number) => (
+                        <div key={i} className="flex justify-between text-sm py-0.5">
+                          <span className="flex-1 pr-3 line-clamp-2">
+                            {item.productName || item.name} × {item.quantity ?? item.qty ?? 1}
+                          </span>
+                          <span className="whitespace-nowrap font-semibold">
+                            {formatVND((item.unitPrice ?? item.price ?? 0) * (item.quantity ?? item.qty ?? 1))}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="border-t border-[#D9B672]/20 mt-3 pt-3 flex justify-between items-center">
                     <span className="text-sm text-[#7B5B46]">Tổng cộng</span>
-                    <span className="whitespace-nowrap font-bold text-[#3A1512]">{formatVND(order.total)}</span>
+                    <span className="whitespace-nowrap font-bold text-[#3A1512] text-base">{formatVND(total)}</span>
+                  </div>
+                  <div className="mt-3 text-right">
+                    <Link
+                      href={`/don-hang/${encodeURIComponent(orderNum)}`}
+                      className="inline-flex items-center gap-1 text-xs text-[#56624A] hover:text-[#3A1512] font-semibold underline underline-offset-2 transition-colors"
+                    >
+                      Xem chi tiết <ArrowRight className="w-3 h-3" />
+                    </Link>
                   </div>
                 </div>
               );
-            })}
-          </div>
-        )}
+            })
+          )}
+        </div>
       </main>
 
       <CartDrawer

@@ -146,6 +146,12 @@ export default function CheckoutPage() {
       const result = await createApiOrder(orderPayload);
       const orderNumber = result.orderNumber;
 
+      // Lưu số đơn vào danh sách đơn hàng của tôi
+      try {
+        const { saveOrderToMyOrders } = await import('@/lib/api');
+        saveOrderToMyOrders(orderNumber);
+      } catch { /* ignore */ }
+
       // Clear cart
       localStorage.removeItem('pts_cart');
       setCartItems([]);

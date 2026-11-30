@@ -194,6 +194,64 @@ export async function lookupApiOrder(code: string) {
   return fetchApi<any>(`/orders/lookup?code=${encodeURIComponent(code.trim())}`);
 }
 
+// ── MY ORDERS (client-side, dựa vào localStorage) ────────────────────────
+// Lưu số đơn hàng vào pts_my_orders khi khách đặt
+export function saveOrderToMyOrders(orderNumber: string) {
+  if (typeof window === 'undefined') return;
+  try {
+    const list: string[] = JSON.parse(localStorage.getItem('pts_my_orders') || '[]');
+    if (!list.includes(orderNumber)) {
+      list.unshift(orderNumber);
+      localStorage.setItem('pts_my_orders', JSON.stringify(list.slice(0, 50)));
+    }
+  } catch { /* ignore */ }
+}
+
+// Lấy danh sách đơn hàng đã đặt (kết hợp API + local fallback)
+export async function getApiUserOrders(): Promise<any[]> {
+  if (typeof window === 'undefined') return [];
+
+  // Đọc danh sách mã đơn từ localStorage
+  let orderNumbers: string[] = [];
+  try {
+    orderNumbers = JSON.parse(localStorage.getItem('pts_my_orders') || '[]');
+  } catch { /* ignore */ }
+
+  // Cũng đọc từ pts_local_orders (đơn tạo trong chế độ fallback)
+  let localOrders: Record<string, any> = {};
+  try {
+    localOrders = JSON.parse(localStorage.getItem('pts_local_orders') || '{}');
+    // Ghép tất cả số đơn local vào danh sách
+    for (const num of Object.keys(localOrders)) {
+      if (!orderNumbers.includes(num)) orderNumbers.push(num);
+    }
+  } catch { /* ignore */ }
+
+  if (orderNumbers.length === 0) return [];
+
+  const results: any[] = [];
+  await Promise.allSettled(
+    orderNumbers.map(async (num) => {
+      try {
+        const order = await getApiOrderByNumber(num);
+        if (order) results.push(order);
+      } catch {
+        // Dùng local nếu API không có
+        if (localOrders[num]) results.push(localOrders[num]);
+      }
+    })
+  );
+
+  // Sắp xếp theo ngày tạo mới nhất
+  results.sort((a, b) => {
+    const ta = new Date(a.createdAt || 0).getTime();
+    const tb = new Date(b.createdAt || 0).getTime();
+    return tb - ta;
+  });
+
+  return results;
+}
+
 // ── COUPONS ─────────────────────────────────────────────────────────────
 export async function validateApiCoupon(code: string, subtotal: number) {
   const normalized = code.trim().toUpperCase();
