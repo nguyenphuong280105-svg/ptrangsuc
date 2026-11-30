@@ -35,9 +35,10 @@ function upsertCategory(item) {
 
 function upsertProduct(item) {
   const payload = JSON.stringify(item);
+  const defaultStock = Number(item.stockQuantity) > 0 ? Number(item.stockQuantity) : 15;
   db.prepare(`
-    INSERT INTO products (id, slug, category, name, material, element, base_price, is_featured, description, images, payload)
-    VALUES (@id, @slug, @category, @name, @material, @element, @base_price, @is_featured, @description, @images, @payload)
+    INSERT INTO products (id, slug, category, name, material, element, base_price, is_featured, description, images, stock_quantity, payload)
+    VALUES (@id, @slug, @category, @name, @material, @element, @base_price, @is_featured, @description, @images, @stock_quantity, @payload)
     ON CONFLICT(id) DO UPDATE SET
       slug = excluded.slug,
       category = excluded.category,
@@ -48,6 +49,7 @@ function upsertProduct(item) {
       is_featured = excluded.is_featured,
       description = excluded.description,
       images = excluded.images,
+      stock_quantity = excluded.stock_quantity,
       payload = excluded.payload
   `).run({
     id: item.id,
@@ -60,6 +62,7 @@ function upsertProduct(item) {
     is_featured: item.isFeatured ? 1 : 0,
     description: item.description,
     images: JSON.stringify(item.images ?? []),
+    stock_quantity: defaultStock,
     payload,
   });
 }
@@ -220,6 +223,7 @@ function seed() {
 
   categories.forEach(upsertCategory);
   products.forEach(upsertProduct);
+  db.exec('UPDATE product_variants SET stock_quantity = 15 WHERE stock_quantity <= 0;');
   collections.forEach(upsertCollection);
   upsertGiftConfig(gifts);
   support.forEach(upsertSupport);

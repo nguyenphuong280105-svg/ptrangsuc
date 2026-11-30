@@ -77,7 +77,7 @@ function backfillProductVariants() {
   const insertVariant = db.prepare(`
     INSERT OR IGNORE INTO product_variants
       (id, product_id, sku, wrist_size_mm, bead_size_mm, stock_quantity, is_active, payload)
-    VALUES (?, ?, ?, ?, ?, 0, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const products = db.prepare('SELECT id, payload FROM products').all();
   for (const product of products) {
@@ -91,12 +91,14 @@ function backfillProductVariants() {
     if (!Array.isArray(payload.variants)) continue;
     for (const variant of payload.variants) {
       if (!variant?.id) continue;
+      const defaultVariantStock = Number(variant.stockQuantity) > 0 ? Number(variant.stockQuantity) : 15;
       insertVariant.run(
         String(variant.id),
         product.id,
         variant.sku ? String(variant.sku) : null,
         Number.isSafeInteger(Number(variant.wristSizeMm)) ? Number(variant.wristSizeMm) : null,
         Number.isFinite(Number(variant.beadSizeMm)) ? Number(variant.beadSizeMm) : null,
+        defaultVariantStock,
         variant.isActive === false ? 0 : 1,
         JSON.stringify(variant),
       );
