@@ -1,67 +1,191 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Phone, MessageSquare, X, Sparkles, ExternalLink } from 'lucide-react';
+import { Phone, MessageSquare, X } from 'lucide-react';
 
 const HOTLINE = '0865586210';
 const HOTLINE_DISPLAY = '0865 586 210';
 const ZALO_URL = `https://zalo.me/${HOTLINE}`;
 
+interface ChatMessage {
+  id: string;
+  sender: 'bot' | 'user';
+  text: string;
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+function buildAdvisorReply(input: string): Omit<ChatMessage, 'id' | 'sender'> {
+  const q = input.toLowerCase();
+  if (q.includes('tặng') || q.includes('quà')) {
+    return {
+      text: 'Dạ bên em có nhiều mẫu hộp quà sang trọng kèm thiệp và giấy kiểm định đá quý. Anh/chị xem gợi ý quà tặng hoặc nhắn Zalo để em tư vấn mẫu hợp người nhận nhé!',
+      linkHref: '/qua-tang',
+      linkLabel: 'Xem Bộ Sưu Tập Quà Tặng →',
+    };
+  }
+  if (q.includes('nhẫn')) {
+    return {
+      text: 'Dạ PTrangSuc có các mẫu Nhẫn Vàng 14K/18K, Nhẫn Bạc 925 đính Ruby, Sapphire và Ngọc Bích tự nhiên. Anh/chị xem mẫu nhẫn tại đây ạ:',
+      linkHref: '/nhan',
+      linkLabel: 'Xem các mẫu Nhẫn →',
+    };
+  }
+  if (q.includes('vòng') || q.includes('lắc')) {
+    return {
+      text: 'Dạ vòng tay bên em có đủ cỡ hạt 6mm–12mm và cỡ cổ tay 14–20cm, hoặc anh/chị có thể tự phối vòng 3D theo mệnh luôn ạ!',
+      linkHref: '/thiet-ke-3d',
+      linkLabel: 'Thử Tự Thiết Kế Vòng 3D →',
+    };
+  }
+  if (q.includes('dây chuyền') || q.includes('vòng cổ')) {
+    return {
+      text: 'Dạ mời anh/chị xem các mẫu Dây chuyền Ngọc Bích, Thạch Anh và Vàng 18K chế tác thủ công bên em ạ:',
+      linkHref: '/daychuyen',
+      linkLabel: 'Xem Dây Chuyền →',
+    };
+  }
+  if (q.includes('bông tai') || q.includes('khuyên')) {
+    return {
+      text: 'Dạ bên em có Bông tai Ngọc Trai Biển, Sapphire và Bạc 925 rất thanh lịch ạ:',
+      linkHref: '/bongtai',
+      linkLabel: 'Xem Bông Tai →',
+    };
+  }
+  if (q.includes('mệnh') || q.includes('phong thủy') || q.includes('kim') || q.includes('mộc') || q.includes('thủy') || q.includes('hỏa') || q.includes('thổ')) {
+    return {
+      text: 'Dạ anh/chị có thể xem ngay bảng gợi ý đá quý hợp Ngũ Hành theo năm sinh tại đây hoặc nhắn Zalo cho chuyên viên bên em ạ:',
+      linkHref: '/tu-van-ngu-hanh',
+      linkLabel: 'Tư Vấn Theo Ngũ Hành →',
+    };
+  }
+  if (q.includes('đơn') || q.includes('vận đơn') || q.includes('ship') || q.includes('giao')) {
+    return {
+      text: 'Dạ anh/chị nhập mã đơn hàng hoặc mã vận đơn tại trang Tra cứu để xem tiến trình giao hàng chi tiết nhé!',
+      linkHref: '/don-hang',
+      linkLabel: 'Tra Mã Vận Đơn →',
+    };
+  }
+  return {
+    text: `Dạ em đã ghi nhận nhu cầu của anh/chị! Để được tư vấn chi tiết & gửi ảnh thật sản phẩm ngay, anh/chị bấm Chat Zalo hoặc gọi ${HOTLINE_DISPLAY} giúp em nhé.`,
+    linkHref: ZALO_URL,
+    linkLabel: 'Chat Zalo với nhân viên ngay →',
+  };
+}
+
 export function FloatingContactWidget() {
   const [openQuickConsult, setOpenQuickConsult] = useState(false);
+  const [inputValue, setInputValue] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      id: 'welcome',
+      sender: 'bot',
+      text: 'Dạ em nghe đây. Anh/chị đang tìm trang sức cho mình, để tặng, hay để bày ở cửa hàng ạ?',
+    },
+  ]);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (openQuickConsult && listRef.current) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
+  }, [messages, openQuickConsult]);
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = inputValue.trim();
+    if (!text) return;
+    const userMsg: ChatMessage = { id: `u-${Date.now()}`, sender: 'user', text };
+    const reply = buildAdvisorReply(text);
+    const botMsg: ChatMessage = { id: `b-${Date.now() + 1}`, sender: 'bot', ...reply };
+    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setInputValue('');
+  };
 
   return (
     <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
-      {/* Hộp Tư Vấn Nhanh khi bấm nút thứ 3 */}
+      {/* Hộp chat Tư vấn trang sức giống mẫu */}
       {openQuickConsult && (
-        <div className="w-72 sm:w-80 bg-[#FAF8F3] border border-[#D9B672] shadow-2xl p-4 text-[#292820] animate-in fade-in slide-in-from-bottom-2 duration-200">
-          <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#DED9CC]">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#8A6420]" />
-              <h3 className="font-serif text-sm font-bold text-[#3A1512]">Tư Vấn Nhanh PTrangSuc</h3>
+        <div className="w-[330px] sm:w-[360px] rounded-2xl overflow-hidden shadow-2xl border border-rose-200 bg-[#FDF7FA] flex flex-col">
+          {/* Header hồng đậm + pill số điện thoại + nút đóng */}
+          <div className="bg-[#C20E58] px-4 py-3 flex items-center justify-between gap-2 text-white">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-sans text-sm font-bold whitespace-nowrap">Tư vấn trang sức</span>
+              <a
+                href={`tel:${HOTLINE}`}
+                className="inline-flex items-center gap-1 bg-white text-[#292820] text-xs font-bold px-2.5 py-1 rounded-full shadow-sm hover:bg-rose-50 transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-3 h-3 text-[#C20E58] fill-current" />
+                <span>{HOTLINE}</span>
+              </a>
             </div>
             <button
               type="button"
               onClick={() => setOpenQuickConsult(false)}
-              aria-label="Đóng tư vấn nhanh"
-              className="p-1 text-[#777568] hover:text-[#3A1512] cursor-pointer"
+              aria-label="Đóng tư vấn"
+              className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer flex-none"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 text-white" />
             </button>
           </div>
 
-          <p className="text-xs text-[#5A5240] leading-relaxed mb-3">
-            Cần chọn vòng theo mệnh, đo size cổ tay hoặc kiểm tra đơn hàng? Liên hệ nghệ nhân tư vấn ngay:
-          </p>
-
-          <div className="space-y-2">
-            <a
-              href={ZALO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#0068FF] hover:bg-[#0054CC] text-white text-xs font-semibold rounded-sm transition-colors"
-            >
-              <span>💬 Chat Zalo ngay ({HOTLINE_DISPLAY})</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-
-            <a
-              href={`tel:${HOTLINE}`}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#D93829] hover:bg-[#B82A1D] text-white text-xs font-semibold rounded-sm transition-colors"
-            >
-              <span>📞 Gọi điện ngay ({HOTLINE_DISPLAY})</span>
-              <Phone className="w-3.5 h-3.5" />
-            </a>
-
-            <Link
-              href="/tu-van-ngu-hanh"
-              onClick={() => setOpenQuickConsult(false)}
-              className="w-full flex items-center justify-center px-3.5 py-2 border border-[#B69A68] text-[#5B2420] hover:bg-[#F5EBD7] text-xs font-semibold rounded-sm transition-colors"
-            >
-              ✦ Xem gợi ý đá theo Ngũ Hành
-            </Link>
+          {/* Nội dung tin nhắn */}
+          <div ref={listRef} className="p-3.5 space-y-3 h-72 overflow-y-auto bg-[#FDF7FA]">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm ${
+                    msg.sender === 'user'
+                      ? 'bg-[#C20E58] text-white rounded-br-sm'
+                      : 'bg-white text-[#292820] border border-rose-100 rounded-tl-sm'
+                  }`}
+                >
+                  <p>{msg.text}</p>
+                  {msg.linkHref && msg.linkLabel && (
+                    msg.linkHref.startsWith('http') ? (
+                      <a
+                        href={msg.linkHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block mt-1.5 text-xs font-bold text-[#0068FF] hover:underline"
+                      >
+                        {msg.linkLabel}
+                      </a>
+                    ) : (
+                      <Link
+                        href={msg.linkHref}
+                        onClick={() => setOpenQuickConsult(false)}
+                        className="inline-block mt-1.5 text-xs font-bold text-[#C20E58] hover:underline"
+                      >
+                        {msg.linkLabel}
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
+
+          {/* Ô nhập & nút Gửi */}
+          <form onSubmit={handleSend} className="p-2.5 bg-white border-t border-rose-100 flex items-center gap-2">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Anh/chị cần tìm trang sức gì?"
+              className="flex-1 px-3.5 py-2 text-xs sm:text-[13px] bg-white border border-rose-200 rounded-full focus:outline-none focus:border-[#C20E58]"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-full bg-[#C20E58] hover:bg-[#A10B48] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Gửi
+            </button>
+          </form>
         </div>
       )}
 
