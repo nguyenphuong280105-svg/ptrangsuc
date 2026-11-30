@@ -232,9 +232,9 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* 1. Top Promo Banner (15px - 16px) */}
-      <div className="bg-[#3A1512] text-[#D8C6A6] text-[15px] sm:text-[16px] py-2.5 px-4 text-center tracking-wider font-light border-b border-[#D9B672]/30">
+      <div className="bg-[#3A1512] text-[#D8C6A6] text-[11px] sm:text-[15px] md:text-[16px] py-2 sm:py-2.5 px-3 sm:px-4 text-center tracking-wider font-light border-b border-[#D9B672]/30">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
-          <span>Giao nhanh toàn quốc · Đổi size miễn phí trong 7 ngày · Vàng 18K, Bạc 925 &amp; Ngọc thật có kiểm định</span>
+          <span className="line-clamp-2 sm:line-clamp-1">Giao nhanh toàn quốc · Đổi size miễn phí trong 7 ngày · Vàng 18K, Bạc 925 &amp; Ngọc thật có kiểm định</span>
         </div>
       </div>
 

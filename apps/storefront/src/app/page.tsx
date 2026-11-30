@@ -501,13 +501,13 @@ export default function HomePage() {
         />
 
         {/* Categories Bar: 8 groups including 3D Builder & Feng Shui */}
-        <section className="pt-16 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="danh-muc">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+        <section className="pt-10 sm:pt-16 pb-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="danh-muc">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8">
             <div>
-              <h2 className="font-serif text-[clamp(1.875rem,2.5vw+1rem,2.5rem)] font-semibold text-[#3F1713]">
+              <h2 className="font-serif text-[clamp(1.5rem,2.5vw+1rem,2.5rem)] font-semibold text-[#3F1713]">
                 Khám phá theo danh mục & trải nghiệm
               </h2>
-              <p className="text-sm text-[#7B5B46] mt-2 font-light">
+              <p className="text-xs sm:text-sm text-[#7B5B46] mt-2 font-light">
                 Trang sức vàng, bạc, ngọc truyền thống kết hợp trải nghiệm thiết kế 3D và tư vấn bản mệnh phong thủy.
               </p>
             </div>
@@ -527,17 +527,17 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={cat.href}
-                className={`p-4 text-center border-l first:border-l-0 border-[rgba(63,23,19,0.22)] transition-colors cursor-pointer group block ${
+                className={`p-3 sm:p-4 text-center border-l first:border-l-0 border-[rgba(63,23,19,0.22)] transition-colors cursor-pointer group block ${
                   cat.highlight
                     ? 'bg-[#FAF3E0] hover:bg-[#F3E6C4] ring-1 ring-inset ring-[#D9B672]/40'
                     : 'hover:bg-[#F7EFDF]'
                 }`}
               >
-                <b className={`font-serif text-xl sm:text-2xl font-semibold block ${cat.highlight ? 'text-[#8A6420]' : 'text-[#3F1713] group-hover:text-[#8A6420]'}`}>
+                <b className={`font-serif text-base sm:text-2xl font-semibold block ${cat.highlight ? 'text-[#8A6420]' : 'text-[#3F1713] group-hover:text-[#8A6420]'}`}>
                   {cat.name}
                 </b>
-                <span className="text-[15px] sm:text-[16px] text-[#7B5B46] mt-1.5 block">{cat.desc}</span>
-                <span className={`text-[14px] sm:text-[15px] font-semibold mt-2.5 block ${cat.highlight ? 'text-[#5B2420] underline underline-offset-2' : 'text-[#8A6420]'}`}>
+                <span className="text-[12px] sm:text-[16px] text-[#7B5B46] mt-1 sm:mt-1.5 block">{cat.desc}</span>
+                <span className={`text-[11px] sm:text-[15px] font-semibold mt-1.5 sm:mt-2.5 block ${cat.highlight ? 'text-[#5B2420] underline underline-offset-2' : 'text-[#8A6420]'}`}>
                   {cat.count}
                 </span>
               </Link>
@@ -554,7 +554,7 @@ export default function HomePage() {
         </div>
 
         {/* Product Catalog Section */}
-        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="san-pham">
+        <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="san-pham">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-[rgba(63,23,19,0.22)] gap-4">
             <div>
               <h2 className="font-serif text-[clamp(1.875rem,2.5vw+1rem,2.5rem)] font-semibold text-[#3F1713]">
@@ -590,7 +590,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mb-6 sm:mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             {[
               { id: 'all', label: 'Khuynh hướng', title: 'Tất cả sưu tập', desc: 'Lựa chọn từ mọi phong cách, phù hợp cả nữ giới và nam giới.' },
               { id: 'warm', label: 'Theo sắc màu', title: 'Nhiệt sắc', desc: 'Đỏ, hồng, vàng ấm – mang cảm giác năng lượng và sáng tạo.' },
@@ -617,7 +617,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6">
             {filteredProducts.map((prod) => (
               <ProductCard
                 key={prod.id}
@@ -630,7 +630,7 @@ export default function HomePage() {
         </section>
 
         {/* Flagship Collection Story: Nguyệt Quang */}
-        <section className="py-16 bg-[#E7D8BA]" id="bo-suu-tap">
+        <section className="py-10 sm:py-16 bg-[#E7D8BA]" id="bo-suu-tap">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 border border-[rgba(63,23,19,0.22)] bg-[#EFE4CE]">
               {/* Art Column (Links to collection page, stacks first on mobile) */}
@@ -758,7 +758,7 @@ export default function HomePage() {
         </section>
 
         {/* Budget Gift Section */}
-        <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="qua-tang">
+        <section className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="qua-tang">
           <div className="mb-8">
             <h2 className="font-serif text-[clamp(1.875rem,2.5vw+1rem,2.5rem)] font-semibold text-[#3F1713]">
               Quà tặng theo ngân sách
@@ -778,9 +778,9 @@ export default function HomePage() {
               <Link
                 key={i}
                 href={`/qua-tang?ngan-sach=${bud.slug}`}
-                className="relative block p-8 border-l first:border-l-0 border-[rgba(63,23,19,0.22)] transition-all duration-200 group cursor-pointer hover:bg-[#F7EFDF] hover:border-[#8A6420] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[rgba(63,23,19,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6420] focus-visible:ring-inset focus-visible:bg-[#F7EFDF]"
+                className="relative block p-5 sm:p-8 border-l first:border-l-0 border-t sm:border-t-0 first:border-t-0 border-[rgba(63,23,19,0.22)] transition-all duration-200 group cursor-pointer hover:bg-[#F7EFDF] hover:border-[#8A6420] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[rgba(63,23,19,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6420] focus-visible:ring-inset focus-visible:bg-[#F7EFDF]"
               >
-                <b className="font-serif text-3xl font-semibold text-[#3F1713] block">
+                <b className="font-serif text-2xl sm:text-3xl font-semibold text-[#3F1713] block">
                   {bud.label}
                 </b>
                 <span className="text-[15px] sm:text-[16px] text-[#7B5B46] mt-2 block font-light">

@@ -104,10 +104,10 @@ export function FloatingContactWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-16 sm:bottom-5 right-3 sm:right-6 z-50 flex flex-col items-end gap-2 sm:gap-3">
       {/* Hộp chat Tư vấn trang sức đồng bộ tông màu PTrangSuc */}
       {openQuickConsult && (
-        <div className="w-[330px] sm:w-[360px] rounded-lg overflow-hidden shadow-2xl border border-[#D9B672] bg-[#FAF8F3] flex flex-col">
+        <div className="w-[calc(100vw-1.5rem)] max-w-[360px] rounded-lg overflow-hidden shadow-2xl border border-[#D9B672] bg-[#FAF8F3] flex flex-col">
           {/* Header nâu đỏ rượu vang + viền vàng đồng */}
           <div className="bg-[#3A1512] border-b border-[#D9B672] px-4 py-3 flex items-center justify-between gap-2 text-[#F1E6D0]">
             <div className="flex items-center gap-2 min-w-0">
@@ -194,10 +194,10 @@ export function FloatingContactWidget() {
         href={`tel:${HOTLINE}`}
         aria-label={`Gọi điện ngay ${HOTLINE_DISPLAY}`}
         title={`Gọi điện ngay: ${HOTLINE_DISPLAY}`}
-        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#E53935] hover:bg-[#C62828] text-white shadow-lg transition-transform hover:scale-105"
+        className="group relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#E53935] hover:bg-[#C62828] text-white shadow-lg transition-transform hover:scale-105"
       >
         <span className="absolute inset-0 rounded-full bg-[#E53935] opacity-35 animate-ping" />
-        <Phone className="w-5 h-5 relative z-10 fill-current" />
+        <Phone className="w-4 h-4 sm:w-5 sm:h-5 relative z-10 fill-current" />
         <span className="pointer-events-none hidden sm:block absolute right-14 whitespace-nowrap bg-[#2E100D] text-[#F1E6D0] text-xs px-2.5 py-1 border border-[#D9B672]/40 opacity-0 group-hover:opacity-100 transition-opacity shadow">
           Gọi ngay: {HOTLINE_DISPLAY}
         </span>
@@ -210,7 +210,7 @@ export function FloatingContactWidget() {
         rel="noopener noreferrer"
         aria-label="Chat Zalo tư vấn"
         title="Chat Zalo ngay"
-        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#1E7CF2] hover:bg-[#0D65D9] text-white shadow-lg transition-transform hover:scale-105"
+        className="group relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1E7CF2] hover:bg-[#0D65D9] text-white shadow-lg transition-transform hover:scale-105"
       >
         <span className="font-sans text-[11px] font-extrabold tracking-tight border-2 border-white rounded-lg px-1 py-0.5 leading-none">
           Zalo
@@ -226,7 +226,7 @@ export function FloatingContactWidget() {
         onClick={() => setOpenQuickConsult((prev) => !prev)}
         aria-label="Tư vấn nhanh"
         title="Tư vấn nhanh"
-        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#3A1512] hover:bg-[#5B2420] text-[#EBCB8B] border border-[#D9B672] shadow-lg transition-transform hover:scale-105 cursor-pointer"
+        className="group relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#3A1512] hover:bg-[#5B2420] text-[#EBCB8B] border border-[#D9B672] shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
         <MessageSquare className="w-5 h-5 fill-current" />
         <span className="pointer-events-none hidden sm:block absolute right-14 whitespace-nowrap bg-[#2E100D] text-[#F1E6D0] text-xs px-2.5 py-1 border border-[#D9B672]/40 opacity-0 group-hover:opacity-100 transition-opacity shadow">

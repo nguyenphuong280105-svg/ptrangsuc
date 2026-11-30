@@ -114,75 +114,75 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenCustomizer }) => {
 
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-10" />
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 items-center">
         {/* Copy text */}
         <div className="max-w-xl">
-          <div className="inline-flex items-center gap-2 border border-[#D9B672]/40 px-3.5 py-1.5 mb-6 text-[14px] text-[#EBCB8B] tracking-[0.08em] uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#D9B672]/40 px-2.5 sm:px-3.5 py-1 sm:py-1.5 mb-4 sm:mb-6 text-[12px] sm:text-[14px] text-[#EBCB8B] tracking-[0.08em] uppercase">
             <span>PTRANSUC · TINH HOA KIM HOÀN THỦ CÔNG</span>
           </div>
 
-          <h1 className="font-serif text-[clamp(2.5rem,4vw+1rem,4rem)] text-[#F1E6D0] font-bold leading-[1.15] tracking-tight">
+          <h1 className="font-serif text-[clamp(1.75rem,4vw+0.5rem,4rem)] text-[#F1E6D0] font-bold leading-[1.15] tracking-tight">
             Ánh trăng rằm, đeo theo mỗi ngày
           </h1>
 
-          <p className="mt-6 text-[18px] sm:text-[20px] text-[#D8C6A6] font-light leading-[1.6]">
+          <p className="mt-3 sm:mt-6 text-[15px] sm:text-[18px] md:text-[20px] text-[#D8C6A6] font-light leading-[1.6]">
             Nhẫn, dây chuyền, vòng tay và bông tai chế tác từ vàng 18K, bạc 925 và ngọc tự nhiên.
             Chọn món vừa tay, phối theo bản mệnh hoặc tự thiết kế tác phẩm mang dấu ấn riêng.
           </p>
 
           {/* Action buttons (square corners, no rounded pills) */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               onClick={onExplore}
-              className="px-8 py-3.5 bg-[#D9B672] text-[#3A1512] text-[16px] sm:text-[17px] font-semibold tracking-wide hover:bg-[#EBCB8B] transition-colors border border-[#D9B672] cursor-pointer"
+              className="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-[#D9B672] text-[#3A1512] text-[14px] sm:text-[17px] font-semibold tracking-wide hover:bg-[#EBCB8B] transition-colors border border-[#D9B672] cursor-pointer"
             >
               Mua sắm ngay
             </button>
             <Link
               href="/thiet-ke-3d"
-              className="px-8 py-3.5 bg-transparent text-[#F1E6D0] text-[16px] sm:text-[17px] font-light tracking-wide hover:border-[#EBCB8B] hover:text-[#EBCB8B] transition-colors border border-[#D9B672]/60 cursor-pointer inline-block"
+              className="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-transparent text-[#F1E6D0] text-[14px] sm:text-[17px] font-light tracking-wide hover:border-[#EBCB8B] hover:text-[#EBCB8B] transition-colors border border-[#D9B672]/60 cursor-pointer inline-block"
             >
               Tự phối vòng 3D
             </Link>
             <Link
               href="/trac-nghiem-phong-thuy"
-              className="px-2 py-3.5 bg-transparent text-[#D8C6A6] text-[16px] sm:text-[17px] font-light hover:text-[#EBCB8B] transition-colors cursor-pointer underline underline-offset-4 inline-block"
+              className="px-2 py-2.5 sm:py-3.5 bg-transparent text-[#D8C6A6] text-[14px] sm:text-[17px] font-light hover:text-[#EBCB8B] transition-colors cursor-pointer underline underline-offset-4 inline-block"
             >
               Trắc nghiệm phong thủy →
             </Link>
           </div>
 
           {/* Proof facts */}
-          <div className="mt-12 flex flex-wrap border border-[#D9B672]/30 max-w-lg">
-            <div className="flex-1 min-w-[140px] p-4 border-r border-[#D9B672]/30 last:border-r-0">
-              <span className="font-serif text-2xl font-bold text-[#EBCB8B] block leading-tight">
+          <div className="mt-8 sm:mt-12 flex flex-wrap border border-[#D9B672]/30 max-w-lg">
+            <div className="flex-1 min-w-[100px] sm:min-w-[140px] p-2.5 sm:p-4 border-r border-[#D9B672]/30 last:border-r-0">
+              <span className="font-serif text-lg sm:text-2xl font-bold text-[#EBCB8B] block leading-tight">
                 Vàng 18K
               </span>
-              <span className="text-[15px] text-[#D8C6A6] mt-1 block">
+              <span className="text-[12px] sm:text-[15px] text-[#D8C6A6] mt-1 block">
                 Dấu kiểm định trên từng món
               </span>
             </div>
-            <div className="flex-1 min-w-[140px] p-4 border-r border-[#D9B672]/30 last:border-r-0">
-              <span className="font-serif text-2xl font-bold text-[#EBCB8B] block leading-tight">
+            <div className="flex-1 min-w-[100px] sm:min-w-[140px] p-2.5 sm:p-4 border-r border-[#D9B672]/30 last:border-r-0">
+              <span className="font-serif text-lg sm:text-2xl font-bold text-[#EBCB8B] block leading-tight">
                 Bạc 925
               </span>
-              <span className="text-[15px] text-[#D8C6A6] mt-1 block">
+              <span className="text-[12px] sm:text-[15px] text-[#D8C6A6] mt-1 block">
                 Xi bảo vệ, giữ sáng bền lâu
               </span>
             </div>
-            <div className="flex-1 min-w-[140px] p-4">
-              <span className="font-serif text-2xl font-bold text-[#EBCB8B] block leading-tight">
+            <div className="flex-1 min-w-[100px] sm:min-w-[140px] p-2.5 sm:p-4">
+              <span className="font-serif text-lg sm:text-2xl font-bold text-[#EBCB8B] block leading-tight">
                 Ngọc thật
               </span>
-              <span className="text-[15px] text-[#D8C6A6] mt-1 block">
+              <span className="text-[12px] sm:text-[15px] text-[#D8C6A6] mt-1 block">
                 Kèm giấy chứng nhận đá quý
               </span>
             </div>
           </div>
         </div>
 
-        {/* Art Visual: Moon & Swaying Jade Pendant */}
-        <div className="relative w-full max-w-lg mx-auto lg:ml-auto">
+        {/* Art Visual: Moon & Swaying Jade Pendant - hidden on small mobile, visible from sm */}
+        <div className="relative w-full max-w-xs sm:max-w-lg mx-auto lg:ml-auto hidden sm:block">
           <svg viewBox="0 0 600 600" role="img" aria-label="Dây chuyền mặt ngọc bích đung đưa trước vầng trăng rằm" className="w-full h-auto overflow-visible">
             <defs>
               <radialGradient id="glow" cx=".5" cy=".5" r=".5">
