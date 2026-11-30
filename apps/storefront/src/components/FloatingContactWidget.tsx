@@ -105,18 +105,18 @@ export function FloatingContactWidget() {
 
   return (
     <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
-      {/* Hộp chat Tư vấn trang sức giống mẫu */}
+      {/* Hộp chat Tư vấn trang sức đồng bộ tông màu PTrangSuc */}
       {openQuickConsult && (
-        <div className="w-[330px] sm:w-[360px] rounded-2xl overflow-hidden shadow-2xl border border-rose-200 bg-[#FDF7FA] flex flex-col">
-          {/* Header hồng đậm + pill số điện thoại + nút đóng */}
-          <div className="bg-[#C20E58] px-4 py-3 flex items-center justify-between gap-2 text-white">
+        <div className="w-[330px] sm:w-[360px] rounded-lg overflow-hidden shadow-2xl border border-[#D9B672] bg-[#FAF8F3] flex flex-col">
+          {/* Header nâu đỏ rượu vang + viền vàng đồng */}
+          <div className="bg-[#3A1512] border-b border-[#D9B672] px-4 py-3 flex items-center justify-between gap-2 text-[#F1E6D0]">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-sans text-sm font-bold whitespace-nowrap">Tư vấn trang sức</span>
+              <span className="font-serif text-sm font-bold tracking-wide text-[#EBCB8B] whitespace-nowrap">Tư vấn trang sức</span>
               <a
                 href={`tel:${HOTLINE}`}
-                className="inline-flex items-center gap-1 bg-white text-[#292820] text-xs font-bold px-2.5 py-1 rounded-full shadow-sm hover:bg-rose-50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 bg-[#FAF4E8] text-[#3A1512] border border-[#D9B672] text-xs font-bold px-2.5 py-1 rounded-full shadow-sm hover:bg-[#D9B672] transition-colors whitespace-nowrap"
               >
-                <Phone className="w-3 h-3 text-[#C20E58] fill-current" />
+                <Phone className="w-3 h-3 text-[#5B2420] fill-current" />
                 <span>{HOTLINE}</span>
               </a>
             </div>
@@ -124,24 +124,24 @@ export function FloatingContactWidget() {
               type="button"
               onClick={() => setOpenQuickConsult(false)}
               aria-label="Đóng tư vấn"
-              className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer flex-none"
+              className="w-7 h-7 rounded-full bg-[#5B2420] hover:bg-[#732F2A] border border-[#D9B672]/50 flex items-center justify-center transition-colors cursor-pointer flex-none"
             >
-              <X className="w-4 h-4 text-white" />
+              <X className="w-4 h-4 text-[#F1E6D0]" />
             </button>
           </div>
 
           {/* Nội dung tin nhắn */}
-          <div ref={listRef} className="p-3.5 space-y-3 h-72 overflow-y-auto bg-[#FDF7FA]">
+          <div ref={listRef} className="p-3.5 space-y-3 h-72 overflow-y-auto bg-[#FAF8F3]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm ${
+                  className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm ${
                     msg.sender === 'user'
-                      ? 'bg-[#C20E58] text-white rounded-br-sm'
-                      : 'bg-white text-[#292820] border border-rose-100 rounded-tl-sm'
+                      ? 'bg-[#5B2420] text-[#F4E9D2] border border-[#D9B672]/40'
+                      : 'bg-white text-[#292820] border border-[#DED9CC]'
                   }`}
                 >
                   <p>{msg.text}</p>
@@ -159,7 +159,7 @@ export function FloatingContactWidget() {
                       <Link
                         href={msg.linkHref}
                         onClick={() => setOpenQuickConsult(false)}
-                        className="inline-block mt-1.5 text-xs font-bold text-[#C20E58] hover:underline"
+                        className="inline-block mt-1.5 text-xs font-bold text-[#8A6420] hover:underline"
                       >
                         {msg.linkLabel}
                       </Link>
@@ -171,17 +171,17 @@ export function FloatingContactWidget() {
           </div>
 
           {/* Ô nhập & nút Gửi */}
-          <form onSubmit={handleSend} className="p-2.5 bg-white border-t border-rose-100 flex items-center gap-2">
+          <form onSubmit={handleSend} className="p-2.5 bg-[#F3F0E8] border-t border-[#DED9CC] flex items-center gap-2">
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Anh/chị cần tìm trang sức gì?"
-              className="flex-1 px-3.5 py-2 text-xs sm:text-[13px] bg-white border border-rose-200 rounded-full focus:outline-none focus:border-[#C20E58]"
+              className="flex-1 px-3.5 py-2 text-xs sm:text-[13px] bg-white text-[#292820] border border-[#DED9CC] rounded-md focus:outline-none focus:border-[#B69A68]"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-full bg-[#C20E58] hover:bg-[#A10B48] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 rounded-md bg-[#5B2420] hover:bg-[#3A1512] text-[#F1E6D0] border border-[#D9B672]/60 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
               Gửi
             </button>
@@ -226,7 +226,7 @@ export function FloatingContactWidget() {
         onClick={() => setOpenQuickConsult((prev) => !prev)}
         aria-label="Tư vấn nhanh"
         title="Tư vấn nhanh"
-        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#26C6DA] hover:bg-[#00ACC1] text-white shadow-lg transition-transform hover:scale-105 cursor-pointer"
+        className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#3A1512] hover:bg-[#5B2420] text-[#EBCB8B] border border-[#D9B672] shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
         <MessageSquare className="w-5 h-5 fill-current" />
         <span className="pointer-events-none hidden sm:block absolute right-14 whitespace-nowrap bg-[#2E100D] text-[#F1E6D0] text-xs px-2.5 py-1 border border-[#D9B672]/40 opacity-0 group-hover:opacity-100 transition-opacity shadow">
