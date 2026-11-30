@@ -238,13 +238,13 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* 2. Main Sticky Navigation Bar (Height: 82px) */}
+      {/* 2. Main Sticky Navigation Bar (Height: 64px mobile, 82px desktop) */}
       <header className="sticky top-0 z-40 border-b border-[#D9B672]/30 bg-[#3A1512] text-[#F1E6D0] shadow-md">
-        <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between gap-2 min-[1100px]:gap-4 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[64px] sm:h-[82px] max-w-7xl items-center justify-between gap-1 sm:gap-2 min-[1100px]:gap-4 px-2.5 sm:px-6 lg:px-8">
           
           {/* Zone 1: Logo & Tagline */}
-          <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-3" aria-label="PTrangSuc - Trang chủ">
-            <svg className="h-9 w-9 sm:h-10 sm:w-10 min-[1100px]:h-11 min-[1100px]:w-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 42 42" aria-hidden="true">
+          <Link href="/" className="group flex shrink-0 items-center gap-1.5 sm:gap-3" aria-label="PTrangSuc - Trang chủ">
+            <svg className="h-8 w-8 sm:h-10 sm:w-10 min-[1100px]:h-11 min-[1100px]:w-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 42 42" aria-hidden="true">
               <rect x="1.5" y="1.5" width="39" height="39" fill="none" stroke="#D9B672" strokeWidth="1.4" />
               <rect x="5" y="5" width="32" height="32" fill="none" stroke="#D9B672" strokeOpacity=".4" strokeWidth=".8" />
               <path d="M15 12v19" stroke="#EBCB8B" strokeWidth="2.2" strokeLinecap="square" fill="none" />
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
               <path d="M23.5 8.2l3 3.4-3 3.4-3-3.4z" fill="#EBCB8B" />
             </svg>
             <span className="flex flex-col leading-none">
-              <span className="whitespace-nowrap font-serif text-[24px] sm:text-[27px] min-[1100px]:text-[30px] font-semibold tracking-wide text-[#F1E6D0]">
+              <span className="whitespace-nowrap font-serif text-[20px] sm:text-[27px] min-[1100px]:text-[30px] font-semibold tracking-wide text-[#F1E6D0]">
                 PTrangSuc
               </span>
               <span className="mt-1 hidden whitespace-nowrap text-[14px] sm:text-[15px] font-medium tracking-[0.06em] text-[#D9B672] min-[1100px]:block">
@@ -280,16 +280,16 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Zone 3: Utility Icons (24px-26px icons, ~20px even spacing on desktop) */}
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 min-[1100px]:gap-5">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2.5 min-[1100px]:gap-5">
             {/* Search Icon */}
             <button
               type="button"
               onClick={() => setSearchOpen(!searchOpen)}
-              className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B]"
+              className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B]"
               aria-label="Tìm kiếm"
               aria-expanded={searchOpen}
             >
-              <Search className="h-[22px] w-[22px] sm:h-[25px] sm:w-[25px]" />
+              <Search className="h-[20px] w-[20px] sm:h-[25px] sm:w-[25px]" />
             </button>
 
             {/* 3D Design Icon Dropdown (>= 1100px) */}
@@ -370,12 +370,12 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenCart}
-              className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B]"
+              className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B]"
               aria-label={`Giỏ hàng${cartCount > 0 ? `, ${cartCount} sản phẩm` : ''}`}
             >
-              <ShoppingBag className="h-[22px] w-[22px] sm:h-[25px] sm:w-[25px]" />
+              <ShoppingBag className="h-[20px] w-[20px] sm:h-[25px] sm:w-[25px]" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#D9B672] px-1 text-[13px] font-bold text-[#3A1512] leading-none shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex h-[18px] min-w-[18px] sm:h-[22px] sm:min-w-[22px] items-center justify-center rounded-full bg-[#D9B672] px-1 text-[11px] sm:text-[13px] font-bold text-[#3A1512] leading-none shadow-sm">
                   {cartCount > 9 ? '9+' : cartCount}
                 </span>
               )}
@@ -385,12 +385,12 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B] min-[1100px]:hidden"
+              className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center text-[#F1E6D0] transition-colors hover:text-[#EBCB8B] min-[1100px]:hidden"
               aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="header-mobile-menu"
             >
-              {mobileMenuOpen ? <X className="h-[24px] w-[24px] sm:h-[26px] sm:w-[26px]" /> : <Menu className="h-[24px] w-[24px] sm:h-[26px] sm:w-[26px]" />}
+              {mobileMenuOpen ? <X className="h-[22px] w-[22px] sm:h-[26px] sm:w-[26px]" /> : <Menu className="h-[22px] w-[22px] sm:h-[26px] sm:w-[26px]" />}
             </button>
           </div>
         </div>

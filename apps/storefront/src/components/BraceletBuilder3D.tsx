@@ -740,6 +740,8 @@ export const BraceletBuilder3D: React.FC<BraceletBuilderProps> = ({ onAddToCart 
           max-width: 1020px;
           margin: 0 auto;
           width: 100%;
+          min-width: 0;
+          overflow: hidden;
           color: var(--b3d-ink);
           font-family: "Times New Roman", Times, serif;
           line-height: 1.55;
@@ -763,6 +765,11 @@ export const BraceletBuilder3D: React.FC<BraceletBuilderProps> = ({ onAddToCart 
           grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
           gap: 18px;
           align-items: start;
+          width: 100%;
+        }
+        .b3d-grid > section {
+          min-width: 0;
+          width: 100%;
         }
         .b3d-stagewrap {
           border-radius: 14px;
@@ -1104,13 +1111,25 @@ export const BraceletBuilder3D: React.FC<BraceletBuilderProps> = ({ onAddToCart 
         }
         @media (max-width: 900px) {
           .b3d-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .b3d-panel {
+            padding: 14px;
           }
           .b3d-hint {
             display: none;
           }
           .b3d-sw {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .b3d-chm {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .b3d-sw button,
+          .b3d-chm button {
+            min-width: 0;
+            padding: 7px 8px;
+            font-size: 12px;
           }
         }
       `}</style>

@@ -483,7 +483,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F3F0E8] text-[#292820]">
+    <div className="flex flex-col min-h-screen bg-[#F3F0E8] text-[#292820] overflow-x-clip">
       {/* Header */}
       <Header
         cartCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
@@ -714,7 +714,7 @@ export default function HomePage() {
                 <div className="mt-8">
                   <Link
                     href={collectionConfig.buttonLink || '/bo-suu-tap/nguyet-quang'}
-                    className="group inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#5B2420] hover:bg-[#702F2A] text-[#F4E9D2] hover:text-[#D9B672] text-[16px] sm:text-[17px] font-semibold tracking-wide transition-all duration-200 border border-[#D9B672]/30 hover:border-[#D9B672] shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D9B672] focus:ring-offset-2 focus:ring-offset-[#EFE4CE]"
+                    className="group inline-flex items-center gap-2 px-5 sm:px-8 py-3 sm:py-3.5 bg-[#5B2420] hover:bg-[#702F2A] text-[#F4E9D2] hover:text-[#D9B672] text-[14px] sm:text-[17px] font-semibold tracking-wide transition-all duration-200 border border-[#D9B672]/30 hover:border-[#D9B672] shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#D9B672] focus:ring-offset-2 focus:ring-offset-[#EFE4CE]"
                   >
                     <span>{collectionConfig.buttonLabel || 'Xem Toàn Bộ Bộ Sưu Tập'}</span>
                     <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>

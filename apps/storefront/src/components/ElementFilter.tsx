@@ -62,26 +62,26 @@ export const ElementFilter: React.FC<ElementFilterProps> = ({ selectedElement, o
 
   return (
     <div className="py-8" id="ngu-hanh">
-      <div className="text-center max-w-2xl mx-auto mb-8">
-        <span className="text-xs tracking-[0.25em] text-[#8A6420] uppercase font-medium">
+      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+        <span className="text-xs tracking-[0.2em] sm:tracking-[0.25em] text-[#8A6420] uppercase font-medium">
           Triết Lý Âm Dương Ngũ Hành
         </span>
-        <h2 className="text-3xl sm:text-4xl font-serif text-[#3F1713] mt-1 font-semibold">
+        <h2 className="text-2xl sm:text-4xl font-serif text-[#3F1713] mt-1 font-semibold">
           Chọn Trang Sức Theo Bản Mệnh
         </h2>
-        <p className="text-sm text-[#7B5B46] mt-2 font-light">
+        <p className="text-xs sm:text-sm text-[#7B5B46] mt-2 font-light">
           Mỗi hành tương ứng với những tần số năng lượng và sắc đá ngọc tự nhiên đặc trưng, hỗ trợ bồi đắp sinh khí.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border border-[rgba(63,23,19,0.22)]">
-        {elements.map((el, idx) => {
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-t border-l border-[rgba(63,23,19,0.22)]">
+        {elements.map((el) => {
           const isSelected = selectedElement === el.id;
           return (
             <button
               key={el.id}
               onClick={() => onSelect(el.id as any)}
-              className={`p-4 text-left transition-colors cursor-pointer border-l first:border-l-0 border-[rgba(63,23,19,0.22)] ${
+              className={`p-3 sm:p-4 text-left transition-colors cursor-pointer border-r border-b border-[rgba(63,23,19,0.22)] ${
                 isSelected
                   ? `bg-[#5B2420] text-[#F4E9D2]`
                   : `bg-[#F7EFDF] text-[#3F1713] hover:bg-[#E7D8BA]`

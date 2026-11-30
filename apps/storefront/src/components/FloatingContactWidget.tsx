@@ -104,7 +104,7 @@ export function FloatingContactWidget() {
   };
 
   return (
-    <div className="fixed bottom-16 sm:bottom-5 right-3 sm:right-6 z-50 flex flex-col items-end gap-2 sm:gap-3">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-6 z-50 flex flex-col items-end gap-2 sm:gap-3">
       {/* Hộp chat Tư vấn trang sức đồng bộ tông màu PTrangSuc */}
       {openQuickConsult && (
         <div className="w-[calc(100vw-1.5rem)] max-w-[360px] rounded-lg overflow-hidden shadow-2xl border border-[#D9B672] bg-[#FAF8F3] flex flex-col">
@@ -189,6 +189,7 @@ export function FloatingContactWidget() {
         </div>
       )}
 
+      <div className="flex flex-row sm:flex-col items-center gap-2 sm:gap-3">
       {/* 1. Gọi điện ngay */}
       <a
         href={`tel:${HOTLINE}`}
@@ -233,6 +234,7 @@ export function FloatingContactWidget() {
           Tư vấn nhanh
         </span>
       </button>
+      </div>
     </div>
   );
 }
