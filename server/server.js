@@ -1713,10 +1713,10 @@ async function handlePaymentWebhook(req, res) {
   console.log(`[SEPAY WEBHOOK] Nhận yêu cầu: ${req.method} ${req.originalUrl}`);
   const paymentConfig = getPaymentConfig();
   if (!req.isPaymentSimulator) {
-    const expectedSecret = process.env.SEPAY_API_KEY || process.env.PAYMENT_WEBHOOK_SECRET;
+    const expectedSecret = String(process.env.SEPAY_API_KEY || process.env.PAYMENT_WEBHOOK_SECRET || '').trim();
     const authorization = req.get('authorization') || '';
-    const apiKey = authorization.replace(/^Apikey\s+/i, '').trim();
-    const secretHeader = req.get('x-sepay-secret') || req.get('x-api-key') || '';
+    const apiKey = authorization.replace(/^(Apikey|Bearer)\s+/i, '').trim();
+    const secretHeader = String(req.get('x-sepay-secret') || req.get('x-api-key') || '').trim();
     const isValidKey = Boolean(expectedSecret && (apiKey || secretHeader) && verifyWebhookSecret(apiKey || secretHeader, expectedSecret));
 
     if (!isValidKey) {
