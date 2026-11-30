@@ -44,7 +44,6 @@ export default function DonHangPage() {
   const loadMyOrders = React.useCallback(async () => {
     setOrdersLoading(true);
     try {
-      const { getApiUserOrders } = await import('@/lib/api');
       const orders = await getApiUserOrders();
       setMyOrders(orders);
     } catch {
@@ -74,19 +73,36 @@ export default function DonHangPage() {
   };
 
   React.useEffect(() => {
-    const savedUser = readJsonStorage<any>('pts_user');
-    if (savedUser) setCurrentUser(savedUser);
-    loadMyOrders();
+    const syncAuthAndOrders = () => {
+      const savedUser = readJsonStorage<any>('pts_user');
+      setCurrentUser(savedUser);
+      if (savedUser) {
+        loadMyOrders();
+      } else {
+        setMyOrders([]);
+      }
+    };
+    syncAuthAndOrders();
+    window.addEventListener('pts_auth_change', syncAuthAndOrders);
+    window.addEventListener('storage', syncAuthAndOrders);
+    return () => {
+      window.removeEventListener('pts_auth_change', syncAuthAndOrders);
+      window.removeEventListener('storage', syncAuthAndOrders);
+    };
   }, [loadMyOrders]);
 
   const handleAuthSuccess = (user: any) => {
     setCurrentUser(user);
     try { localStorage.setItem('pts_user', JSON.stringify(user)); } catch {}
+    window.dispatchEvent(new Event('pts_auth_change'));
+    loadMyOrders();
   };
 
   const handleLogout = () => {
     setCurrentUser(null);
+    setMyOrders([]);
     try { localStorage.removeItem('pts_user'); } catch {}
+    window.dispatchEvent(new Event('pts_auth_change'));
   };
 
   return (
@@ -146,6 +162,19 @@ export default function DonHangPage() {
         </div>
 
         {/* Phần đơn hàng đã đặt */}
+        {!currentUser ? (
+          <div className="text-center py-16 bg-[#FBFAF6] border border-[#D9B672]/30">
+            <Package className="w-12 h-12 mx-auto mb-4 opacity-30" />
+            <p className="text-lg font-serif mb-2">Vui lòng đăng nhập để xem đơn hàng của bạn</p>
+            <p className="text-xs text-[#777568] mb-5">Hoặc sử dụng khung tra cứu mã đơn hàng / mã vận đơn ở trên.</p>
+            <button
+              onClick={() => setIsAuthOpen(true)}
+              className="px-8 py-3 bg-[#3A1512] text-[#F1E6D0] text-sm font-semibold hover:bg-[#5B2420] transition-colors cursor-pointer"
+            >
+              Đăng nhập ngay
+            </button>
+          </div>
+        ) : (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-xl font-bold text-[#292820]">Đơn Hàng Đã Đặt</h2>
@@ -229,6 +258,7 @@ export default function DonHangPage() {
             })
           )}
         </div>
+        )}
       </main>
 
       <CartDrawer

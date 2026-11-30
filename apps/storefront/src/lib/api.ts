@@ -14,7 +14,7 @@ export async function fetchApi<T>(endpoint: string, options?: RequestInit): Prom
     throw new Error('API mode is disabled. Set NEXT_PUBLIC_DATA_SOURCE=api to use the backend.');
   }
   const controller = new AbortController();
-  const timeoutMs = options?.method === 'POST' ? 4000 : 3000;
+  const timeoutMs = options?.method === 'POST' ? 10000 : 12000;
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
@@ -88,6 +88,8 @@ export async function createApiOrder(orderPayload: {
     district: string;
     city: string;
   };
+  customerEmail?: string;
+  customerPhone?: string;
   paymentMethod: 'COD' | 'BANK_TRANSFER' | 'VNPAY' | 'MOMO';
   shippingMethod?: 'standard' | 'express';
   couponCode?: string;
@@ -149,6 +151,8 @@ export async function createApiOrder(orderPayload: {
     paymentStatus: orderPayload.paymentMethod === 'BANK_TRANSFER' ? 'pending' : 'pending_cod',
     paymentMethod: orderPayload.paymentMethod,
     shippingAddress: orderPayload.shippingAddress,
+    customerEmail: String(orderPayload.customerEmail || orderPayload.shippingAddress?.email || '').trim().toLowerCase(),
+    customerPhone: String(orderPayload.customerPhone || orderPayload.shippingAddress?.phone || '').trim().replace(/\D/g, ''),
     items: orderPayload.items,
     note: orderPayload.note || '',
     couponCode: orderPayload.couponCode || null,
@@ -207,57 +211,54 @@ export function saveOrderToMyOrders(orderNumber: string) {
   } catch { /* ignore */ }
 }
 
-// Lấy đơn hàng theo email/phone từ server (ưu tiên), fallback localStorage
+  // Lấy đơn hàng theo email/phone từ server (ưu tiên), kết hợp local fallback cùng tài khoản
 export async function getApiUserOrders(): Promise<any[]> {
   if (typeof window === 'undefined') return [];
 
-  // Thử lấy từ server theo email/phone của user đang đăng nhập
+  let currentUser: any = null;
   try {
     const userRaw = localStorage.getItem('pts_user');
-    if (userRaw) {
-      const user = JSON.parse(userRaw);
-      const email = user.email || '';
-      const phone = user.phone || '';
-      if (email || phone) {
-        const q = new URLSearchParams();
-        if (email) q.set('email', email);
-        if (phone) q.set('phone', phone);
-        const serverOrders = await fetchApi<any[]>(`/orders/my?${q.toString()}`);
-        if (Array.isArray(serverOrders) && serverOrders.length > 0) {
-          return serverOrders;
-        }
-      }
-    }
-  } catch { /* fallback to localStorage */ }
-
-  // Fallback: đọc từ localStorage
-  let orderNumbers: string[] = [];
-  try {
-    orderNumbers = JSON.parse(localStorage.getItem('pts_my_orders') || '[]');
+    if (userRaw) currentUser = JSON.parse(userRaw);
   } catch { /* ignore */ }
 
+  if (!currentUser) return [];
+
+  const userEmail = String(currentUser.email || '').trim().toLowerCase();
+  const userPhone = String(currentUser.phone || '').trim().replace(/\D/g, '');
+  const byOrderNumber = new Map<string, any>();
+
+  // 1. Lấy từ server theo email/phone của tài khoản đang đăng nhập
+  if (userEmail || userPhone) {
+    try {
+      const q = new URLSearchParams();
+      if (userEmail) q.set('email', userEmail);
+      if (userPhone) q.set('phone', userPhone);
+      const serverOrders = await fetchApi<any[]>(`/orders/my?${q.toString()}`);
+      if (Array.isArray(serverOrders)) {
+        for (const o of serverOrders) {
+          if (o?.orderNumber) byOrderNumber.set(o.orderNumber, o);
+        }
+      }
+    } catch { /* fallback to localStorage */ }
+  }
+
+  // 2. Kết hợp thêm từ localStorage (chỉ lấy đơn khớp email/phone của user hiện tại)
   let localOrders: Record<string, any> = {};
   try {
     localOrders = JSON.parse(localStorage.getItem('pts_local_orders') || '{}');
-    for (const num of Object.keys(localOrders)) {
-      if (!orderNumbers.includes(num)) orderNumbers.push(num);
+    for (const o of Object.values(localOrders)) {
+      if (!o?.orderNumber || byOrderNumber.has(o.orderNumber)) continue;
+      const oEmail = String(o.customerEmail || o.shippingAddress?.email || '').trim().toLowerCase();
+      const oPhone = String(o.customerPhone || o.shippingAddress?.phone || '').trim().replace(/\D/g, '');
+      const emailMatch = userEmail && oEmail && oEmail === userEmail;
+      const phoneMatch = userPhone && oPhone && oPhone === userPhone;
+      if (emailMatch || phoneMatch) {
+        byOrderNumber.set(o.orderNumber, o);
+      }
     }
   } catch { /* ignore */ }
 
-  if (orderNumbers.length === 0) return [];
-
-  const results: any[] = [];
-  await Promise.allSettled(
-    orderNumbers.map(async (num) => {
-      try {
-        const order = await getApiOrderByNumber(num);
-        if (order) results.push(order);
-      } catch {
-        if (localOrders[num]) results.push(localOrders[num]);
-      }
-    })
-  );
-
+  const results = Array.from(byOrderNumber.values());
   results.sort((a, b) => {
     const ta = new Date(a.createdAt || 0).getTime();
     const tb = new Date(b.createdAt || 0).getTime();
