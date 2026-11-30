@@ -61,6 +61,7 @@ export function AdminControlPanel({
   >(adminRole === 'staff' ? 'products' : 'dashboard');
 
   const [notification, setNotification] = useState<string | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [mustChangePassword, setMustChangePassword] = useState(initialMustChangePassword);
   const [showPasswordDialog, setShowPasswordDialog] = useState(initialMustChangePassword);
   const [currentPassword, setCurrentPassword] = useState('');
@@ -134,40 +135,49 @@ export function AdminControlPanel({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F0E8] text-[#2A2820] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F5F0E8] text-[#2A2820] flex flex-col font-sans overflow-x-clip">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed top-5 right-5 z-50 bg-[#3F1713] text-[#F1E6D0] border border-[#D9B672] px-4 py-2.5 shadow-xl text-xs font-medium flex items-center gap-2 animate-fade-in">
-          <Check className="w-4 h-4 text-[#EBCB8B]" />
+        <div className="fixed top-5 right-3 sm:right-5 z-50 max-w-[calc(100vw-1.5rem)] bg-[#3F1713] text-[#F1E6D0] border border-[#D9B672] px-4 py-2.5 shadow-xl text-xs font-medium flex items-center gap-2 animate-fade-in">
+          <Check className="w-4 h-4 shrink-0 text-[#EBCB8B]" />
           <span>{notification}</span>
         </div>
       )}
 
       {/* Top Admin Header */}
-      <header className="h-16 bg-[#3F1713] text-[#F1E6D0] border-b border-[#D9B672]/30 px-6 flex items-center justify-between shrink-0 sticky top-0 z-40">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="font-serif text-2xl font-bold tracking-wider text-[#EBCB8B]">ptrangsuc</span>
-            <span className="text-[10px] bg-[#B8965A] text-[#2A2820] px-2 py-0.5 font-bold uppercase tracking-widest">
+      <header className="h-14 sm:h-16 bg-[#3F1713] text-[#F1E6D0] border-b border-[#D9B672]/30 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 sticky top-0 z-40">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileSidebarOpen((prev) => !prev)}
+            className="lg:hidden flex items-center justify-center w-9 h-9 text-[#EBCB8B] hover:bg-[#5B2420] border border-[#D9B672]/30 shrink-0 cursor-pointer"
+            aria-label={mobileSidebarOpen ? 'Đóng menu quản trị' : 'Mở menu quản trị'}
+          >
+            {mobileSidebarOpen ? <X className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
+          </button>
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <span className="font-serif text-lg sm:text-2xl font-bold tracking-wider text-[#EBCB8B] whitespace-nowrap">ptrangsuc</span>
+            <span className="hidden md:inline-block text-[10px] bg-[#B8965A] text-[#2A2820] px-2 py-0.5 font-bold uppercase tracking-widest whitespace-nowrap">
               Bảng điều khiển quản trị
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <a
             href={process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3088'}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 text-xs font-medium bg-[#5B2420] hover:bg-[#8A6420] text-[#EBCB8B] px-3.5 py-1.5 border border-[#D9B672]/40 transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium bg-[#5B2420] hover:bg-[#8A6420] text-[#EBCB8B] px-2.5 sm:px-3.5 py-1.5 border border-[#D9B672]/40 transition-colors whitespace-nowrap"
             title="Mở cửa hàng trong thẻ mới"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#EBCB8B]" />
-            <span>Xem cửa hàng</span>
+            <span className="hidden sm:inline">Xem cửa hàng</span>
+            <span className="sm:hidden">Cửa hàng</span>
             <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
           </a>
 
-          <div className="flex items-center gap-2 pl-3 border-l border-[#D9B672]/20 text-xs text-[#D8C6A6]">
+          <div className="hidden md:flex items-center gap-2 pl-3 border-l border-[#D9B672]/20 text-xs text-[#D8C6A6]">
             <Shield className="w-4 h-4 text-[#D9B672]" />
             <span className="font-medium text-[#F1E6D0]">{adminName}</span>
             {mustChangePassword && (
@@ -176,21 +186,41 @@ export function AdminControlPanel({
               </span>
             )}
           </div>
-          <button type="button" onClick={() => setShowPasswordDialog(true)} className="text-xs text-[#EBCB8B] hover:underline">
+          <button type="button" onClick={() => setShowPasswordDialog(true)} className="hidden sm:inline-block text-xs text-[#EBCB8B] hover:underline whitespace-nowrap cursor-pointer">
             Đổi mật khẩu
           </button>
-          <button type="button" onClick={() => void handleLogout()} className="text-xs text-[#EBCB8B] hover:underline">
+          <button type="button" onClick={() => void handleLogout()} className="text-xs text-[#EBCB8B] hover:underline whitespace-nowrap cursor-pointer">
             Đăng xuất
           </button>
         </div>
       </header>
 
       {/* Main Workspace: Sidebar + Module Content */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* WordPress / Joomla Style Left Sidebar */}
-        <aside className="w-64 bg-[#FFFFFF] border-r border-[#E5E0D5] flex flex-col shrink-0 overflow-y-auto">
-          <div className="p-3 border-b border-[#E5E0D5] text-[11px] font-semibold uppercase tracking-wider text-[#8A8578]">
-            Quản trị hệ thống
+      <div className="flex flex-1 relative min-w-0">
+        {/* Mobile backdrop */}
+        {mobileSidebarOpen && (
+          <div
+            className="fixed inset-0 top-14 bg-black/40 z-30 lg:hidden"
+            onClick={() => setMobileSidebarOpen(false)}
+          />
+        )}
+
+        {/* WordPress / Joomla Style Left Sidebar (Drawer on mobile, fixed column on desktop) */}
+        <aside
+          className={`fixed lg:static inset-y-0 left-0 top-14 sm:top-16 lg:top-0 z-40 w-72 lg:w-64 bg-[#FFFFFF] border-r border-[#E5E0D5] flex flex-col shrink-0 overflow-y-auto transition-transform duration-200 ${
+            mobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'
+          }`}
+        >
+          <div className="p-3 border-b border-[#E5E0D5] flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#8A8578]">
+            <span>Quản trị hệ thống</span>
+            <button
+              type="button"
+              onClick={() => setMobileSidebarOpen(false)}
+              className="lg:hidden text-[#8A8578] hover:text-[#2A2820] p-1 cursor-pointer"
+              aria-label="Đóng thanh bên"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
           <nav className="flex-1 p-2 space-y-0.5 text-xs font-medium">
             {[
@@ -220,7 +250,10 @@ export function AdminControlPanel({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveModule(item.id as any)}
+                  onClick={() => {
+                    setActiveModule(item.id as any);
+                    setMobileSidebarOpen(false);
+                  }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 transition-colors cursor-pointer text-left rounded-none ${
                     isActive
                       ? 'bg-[#4A5240] text-[#FFFFFF] font-semibold'
@@ -233,10 +266,27 @@ export function AdminControlPanel({
               );
             })}
           </nav>
+          {/* Mobile-only account & password actions in sidebar footer */}
+          <div className="sm:hidden p-3 border-t border-[#E5E0D5] bg-[#FAF8F3] space-y-2 text-xs">
+            <div className="flex items-center gap-2 text-[#5B473B]">
+              <Shield className="w-4 h-4 text-[#8A6420]" />
+              <span className="font-semibold truncate">{adminName}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileSidebarOpen(false);
+                setShowPasswordDialog(true);
+              }}
+              className="w-full py-2 px-3 border border-[#D9B672] text-[#3F1713] font-medium text-left bg-white cursor-pointer"
+            >
+              Đổi mật khẩu
+            </button>
+          </div>
         </aside>
 
         {/* Content Area */}
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+        <main className="flex-1 min-w-0 overflow-y-auto p-3 sm:p-6 lg:p-8">
           {activeModule === 'dashboard' && <DashboardModule onNavigate={setActiveModule} />}
           {activeModule === 'products' && <ProductsModule onToast={showToast} canManageInventory={adminRole !== 'staff'} />}
           {activeModule === 'gemstones' && <GemstonesModule onToast={showToast} />}
