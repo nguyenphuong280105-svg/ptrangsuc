@@ -1,0 +1,935 @@
+[
+  {
+    "id": "prod-024",
+    "category": "nhan",
+    "collection": "hoang-kim",
+    "name": "Nhẫn Hoàng Kim Vàng 18K Khắc Họa Tiết Rồng Mây",
+    "slug": "nhan-hoang-kim-vang-18k-rong-may",
+    "basePrice": 11800000,
+    "element": "METAL",
+    "material": "Vàng 18K đúc nguyên khối, chạm khắc thủ công hoa văn rồng mây",
+    "stoneType": "Bạch ngọc",
+    "primaryColor": "Vàng kim",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Khắc tay hoa văn rồng cuộn mây biểu trưng cho quyền uy và công danh rực rỡ. Vành trong mài vát êm tay, hoàn thiện bóng gương sang trọng.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nam",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "truyen-thong",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-025",
+    "category": "nhan",
+    "collection": "hoang-kim",
+    "name": "Nhẫn Vàng 14K Đính Thạch Anh Vàng Citrine Chiêu Tài",
+    "slug": "nhan-vang-14k-thach-anh-vang-citrine",
+    "basePrice": 6900000,
+    "element": "EARTH",
+    "material": "Vàng 14K, đá thạch anh vàng Citrine giác cắt oval",
+    "stoneType": "Citrine",
+    "primaryColor": "Vàng mật ong",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Viên Citrine màu vàng mật ong hút tài lộc được bao bọc bởi 4 chấu vàng 14K chắc chắn. Thiết kế thanh thoát phù hợp đeo hàng ngày và dự tiệc.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "hien-dai",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "cong-so",
+      "du-tiec"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-026",
+    "category": "nhan",
+    "collection": "hoang-kim",
+    "name": "Nhẫn Bạc 925 Mạ Vàng 18K Đính Ruby Giọt Sương",
+    "slug": "nhan-bac-925-ma-vang-18k-ruby",
+    "basePrice": 1450000,
+    "element": "FIRE",
+    "material": "Bạc 925 cao cấp mạ vàng 18K 3 lớp, đá ruby tự nhiên",
+    "stoneType": "Ruby",
+    "primaryColor": "Đỏ ruby",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Vành nhẫn thanh mảnh ôm trọn viên ruby đỏ thắm như giọt sương mai. Lớp mạ vàng 18K công nghệ điện phân giữ độ bóng bền màu theo thời gian.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-027",
+    "category": "daychuyen",
+    "collection": "hoang-kim",
+    "name": "Dây Chuyền Hoàng Kim Vàng 24K Mặt Phượng Hoàng Lửa",
+    "slug": "day-chuyen-hoang-kim-vang-24k-phuong-hoang",
+    "basePrice": 16500000,
+    "element": "FIRE",
+    "material": "Vàng 24K nguyên chất 99.9%, chạm khắc phụng hoàng lửa",
+    "stoneType": "Hồng ngọc",
+    "primaryColor": "Vàng rực",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Tác phẩm đại diện cho vẻ đẹp vương giả và khí chất kiêu hãnh của phụ nữ thành đạt. Từng đường lông đuôi phượng được mài thủ công sắc sảo.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "co-dien",
+      "truyen-thong"
+    ],
+    "suitableOccasions": [
+      "cuoi-hoi",
+      "du-tiec"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-028",
+    "category": "daychuyen",
+    "collection": "hoang-kim",
+    "name": "Dây Chuyền Bạc 925 Mạ Vàng Mặt Kim Tiền Chiêu Vận",
+    "slug": "day-chuyen-bac-925-ma-vang-kim-tien",
+    "basePrice": 1150000,
+    "element": "METAL",
+    "material": "Bạc 925 mạ vàng 18K, mặt dây đồng xu kim tiền cổ",
+    "stoneType": "Kim tiền",
+    "primaryColor": "Vàng kim",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Thiết kế đồng xu may mắn xâu chuỗi mang lại thuận lợi trong kinh doanh và buôn bán. Sợi dây mảnh khảnh tôn vinh xương quai xanh thanh tú.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "thanh-lich",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-029",
+    "category": "vongtay",
+    "collection": "hoang-kim",
+    "name": "Vòng Tay Vàng 18K Đính Đá Mắt Hổ Hoàng Gia",
+    "slug": "vong-tay-vang-18k-da-mat-ho-hoang-gia",
+    "basePrice": 8800000,
+    "element": "EARTH",
+    "material": "Vàng 18K, đá mắt hổ vàng nâu thiên nhiên",
+    "stoneType": "Mắt hổ",
+    "primaryColor": "Vàng nâu",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Hạt đá mắt hổ ánh lụa tự nhiên kết hợp cùng các khoen charm vàng 18K chạm khắc tinh tế. Đem lại sự tự tin, quyết đoán và nguồn năng lượng bảo hộ bình an.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nam",
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "cong-so",
+      "binh-an"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160,
+    "beadSizeMm": 10
+  },
+  {
+    "id": "prod-030",
+    "category": "vongtay",
+    "collection": "hoang-kim",
+    "name": "Vòng Tay Thạch Anh Dâu Tây Xanh & Khoen Vàng 10K",
+    "slug": "vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k",
+    "basePrice": 3200000,
+    "element": "WOOD",
+    "material": "Vàng 10K, thạch anh dâu tây xanh thiên nhiên 8mm",
+    "stoneType": "Thạch anh dâu tây",
+    "primaryColor": "Xanh lục dịu",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Sắc xanh trong trẻo của thạch anh dâu tây phối hợp ăn ý với hạt charm vàng 10K. Mang lại sinh khí dồi dào, xua tan căng thẳng và bồi đắp nhiệt huyết làm việc.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "binh-an"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 155,
+    "beadSizeMm": 8
+  },
+  {
+    "id": "prod-031",
+    "category": "bongtai",
+    "collection": "hoang-kim",
+    "name": "Bông Tai Vàng 14K Thả Dài Sapphire Xanh Hoàng Gia",
+    "slug": "bong-tai-vang-14k-tha-dai-sapphire",
+    "basePrice": 5600000,
+    "element": "WATER",
+    "material": "Vàng 14K, đá sapphire xanh dương đậm thiên nhiên",
+    "stoneType": "Sapphire",
+    "primaryColor": "Xanh lam đậm",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Dáng thả dài thanh thoát giúp gương mặt thêm thon gọn và rạng rỡ dưới ánh đèn dạ tiệc. Sapphire xanh thăm thẳm mang năng lượng thông tuệ và sâu sắc.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "nu-tinh"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-032",
+    "category": "bongtai",
+    "collection": "hoang-kim",
+    "name": "Bông Tai Bạc 925 Mạ Vàng Nụ Ngọc Trai Trắng",
+    "slug": "bong-tai-bac-925-ma-vang-ngoc-trai",
+    "basePrice": 980000,
+    "element": "WATER",
+    "material": "Bạc 925 mạ vàng 18K, ngọc trai nước ngọt 7mm",
+    "stoneType": "Ngọc trai",
+    "primaryColor": "Trắng ngà",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Thiết kế nụ hoa tối giản ôm sát dái tai, điểm xuyết viên ngọc trai ánh xà cừ trắng ngà. Thích hợp phối cùng trang phục công sở lẫn trang phục dạo phố cuối tuần.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "nu-tinh"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-033",
+    "category": "lactay",
+    "collection": "hoang-kim",
+    "name": "Lắc Tay Vàng 10K Dây Mì Charm Cỏ Bốn Lá Ngọc Bích",
+    "slug": "lac-tay-vang-10k-charm-co-bon-la-ngoc-bich",
+    "basePrice": 4350000,
+    "element": "WOOD",
+    "material": "Vàng 10K, ngọc bích tự nhiên chạm hình cỏ 4 lá",
+    "stoneType": "Ngọc bích",
+    "primaryColor": "Xanh lục",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Dây mì vàng 10K mềm mại ôm trọn cổ tay, nâng niu mặt cỏ bốn lá ngọc bích biểu trưng cho hy vọng, niềm tin, tình yêu và may mắn vẹn tròn.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160
+  },
+  {
+    "id": "prod-034",
+    "category": "nhan",
+    "collection": "bich-ngoc",
+    "name": "Nhẫn Phỉ Thúy Bản Liền Mài Giác Tròn",
+    "slug": "nhan-phi-thuy-ban-lien-mai-giac",
+    "basePrice": 7800000,
+    "element": "WOOD",
+    "material": "Ngọc phỉ thúy tự nhiên nguyên khối loại A",
+    "stoneType": "Phỉ thúy",
+    "primaryColor": "Xanh ngọc",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Tiện từ khối phỉ thúy tự nhiên vân mây trong vắt, mài nhẵn hai mặt trong ngoài mang lại cảm giác mát lạnh và êm ái khi đeo. Màu xanh ngọc càng đeo càng lên nước bóng.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "truyen-thong"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "binh-an"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-035",
+    "category": "nhan",
+    "collection": "bich-ngoc",
+    "name": "Nhẫn Ngọc Bích Vàng 18K Khắc Chữ Phúc Cổ Truyền",
+    "slug": "nhan-ngoc-bich-vang-18k-chu-phuc",
+    "basePrice": 11200000,
+    "element": "WOOD",
+    "material": "Vàng 18K, ngọc bích xanh thẫm đài hoa sen",
+    "stoneType": "Ngọc bích",
+    "primaryColor": "Xanh thẫm",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Đế vàng 18K đúc hình cánh hoa sen nâng niu phiến ngọc bích khắc chữ Phúc mang ý nghĩa phúc trạch vô biên. Món quà đẳng cấp dành cho người trân quý chữ tâm chữ phúc.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nam",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "truyen-thong"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-036",
+    "category": "nhan",
+    "collection": "bich-ngoc",
+    "name": "Nhẫn Bạc 925 Đính Đá Thạch Anh Trắng Tinh Khiết",
+    "slug": "nhan-bac-925-thach-anh-trang-tinh-khiet",
+    "basePrice": 850000,
+    "element": "METAL",
+    "material": "Bạc 925 xi mạ bạch kim, thạch anh trắng mài tròn",
+    "stoneType": "Thạch anh trắng",
+    "primaryColor": "Trắng tinh khiết",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Viên thạch anh trắng trong suốt như pha lê phản chiếu ánh sáng lấp lánh trên vành nhẫn bạc sáng. Tượng trưng cho tâm hồn trong sáng và trực giác nhạy bén.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-037",
+    "category": "daychuyen",
+    "collection": "bich-ngoc",
+    "name": "Dây Chuyền Ngọc Bích Phỉ Thúy Mặt Khóa Trường Thọ Vàng 18K",
+    "slug": "day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k",
+    "basePrice": 14800000,
+    "element": "WOOD",
+    "material": "Vàng 18K, ngọc bích phỉ thúy chạm khắc khóa trường thọ",
+    "stoneType": "Phỉ thúy",
+    "primaryColor": "Xanh ngọc bích",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Mặt ngọc chạm khắc biểu tượng khóa như ý trường thọ cổ truyền mang lại bình an, trường thọ và hóa giải tà khí. Khuy cài vàng 18K đúc dập tinh xảo.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "truyen-thong"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "cuoi-hoi"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-038",
+    "category": "daychuyen",
+    "collection": "bich-ngoc",
+    "name": "Dây Chuyền Bạc 925 Mặt Ngọc Bích Giọt Nước Thanh Nhã",
+    "slug": "day-chuyen-bac-925-ngoc-bich-giot-nuoc",
+    "basePrice": 1650000,
+    "element": "WOOD",
+    "material": "Bạc 925 xi rodium, ngọc bích tự nhiên hình giọt nước",
+    "stoneType": "Ngọc bích",
+    "primaryColor": "Xanh lục thẫm",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Giọt ngọc xanh lục thẫm đung đưa dịu dàng theo từng nhịp bước chân, tạo điểm nhấn tao nhã cho chiếc áo dài truyền thống hay đầm cổ chữ V.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "cong-so"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-039",
+    "category": "vongtay",
+    "collection": "bich-ngoc",
+    "name": "Vòng Tay Lục Phỉ Thúy Hoa Sen Vàng 14K",
+    "slug": "vong-tay-luc-phi-thuy-hoa-sen-vang-14k",
+    "basePrice": 8900000,
+    "element": "WOOD",
+    "material": "Ngọc phỉ thúy lục thiên nhiên 10mm, charm hoa sen vàng 14K",
+    "stoneType": "Phỉ thúy",
+    "primaryColor": "Xanh lục đế vương",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Chuỗi hạt ngọc phỉ thúy tuyển chọn đều màu, tâm điểm là đóa sen vàng 14K tỏa hương thanh khiết. Giúp dưỡng tâm an lạc, bảo hộ người đeo trước sóng gió cuộc đời.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "binh-an",
+      "cong-so"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160,
+    "beadSizeMm": 10
+  },
+  {
+    "id": "prod-040",
+    "category": "vongtay",
+    "collection": "bich-ngoc",
+    "name": "Chuỗi Vòng Tay Hắc Thạch Obsidian & Bi Bạc 925",
+    "slug": "chuoi-vong-tay-hac-thach-obsidian-bi-bac-925",
+    "basePrice": 1200000,
+    "element": "WATER",
+    "material": "Đá obsidian núi lửa đen tuyền 10mm, bi bạc 925",
+    "stoneType": "Obsidian",
+    "primaryColor": "Đen tuyền",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Đá thủy tinh núi lửa đen huyền bí hấp thụ năng lượng tiêu cực và xua tan âu lo phiền muộn. Thiết kế unisex mạnh mẽ phù hợp cho cả nam và nữ.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nam",
+      "unisex"
+    ],
+    "styles": [
+      "hien-dai",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "binh-an"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 165,
+    "beadSizeMm": 10
+  },
+  {
+    "id": "prod-041",
+    "category": "bongtai",
+    "collection": "bich-ngoc",
+    "name": "Bông Tai Hoàng Phỉ Thúy Vàng 14K Giác Vuông Đón Tài",
+    "slug": "bong-tai-hoang-phi-thuy-vang-14k-giac-vuong",
+    "basePrice": 4200000,
+    "element": "EARTH",
+    "material": "Vàng 14K, ngọc hoàng phỉ thúy vàng mật ong thiên nhiên loại A",
+    "stoneType": "Hoàng phỉ thúy",
+    "primaryColor": "Vàng mật ong",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Sắc vàng mật ong quý hiếm của hoàng phỉ thúy thuộc hành Thổ mang năng lượng tích tài, được nâng đỡ bởi chấu vàng 14K thanh lịch.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "cong-so",
+      "du-tiec"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-042",
+    "category": "bongtai",
+    "collection": "bich-ngoc",
+    "name": "Bông Tai Vàng 14K Đính Đá Garnet Đỏ Mận",
+    "slug": "bong-tai-vang-14k-da-garnet-do-man",
+    "basePrice": 3850000,
+    "element": "FIRE",
+    "material": "Vàng 14K, đá ngọc hồng lựu Garnet đỏ thẫm thiên nhiên",
+    "stoneType": "Garnet",
+    "primaryColor": "Đỏ mận",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Sắc đỏ đằm thắm của Garnet tượng trưng cho tình yêu chung thủy và nguồn sinh lực dồi dào. Khóa chốt ôm sát dái tai chắc chắn và dễ tháo mở.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "hang-ngay"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-043",
+    "category": "lactay",
+    "collection": "bich-ngoc",
+    "name": "Lắc Tay Bạc 925 Charm Ngọc Bích Bát Quái Bình An",
+    "slug": "lac-tay-bac-925-charm-ngoc-bich-bat-quai",
+    "basePrice": 2150000,
+    "element": "METAL",
+    "material": "Bạc 925 nguyên chất, ngọc bích phỉ thúy khắc bát quái",
+    "stoneType": "Ngọc bích",
+    "primaryColor": "Bạc sáng & Xanh ngọc",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Từng mắt xích bạc liên hoàn giữ vững mặt charm ngọc bích bát quái mini tinh xảo. Điểm tựa phong thủy bảo trợ bình an trên mọi nẻo đường di chuyển.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "co-dien",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "binh-an"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160
+  },
+  {
+    "id": "prod-044",
+    "category": "nhan",
+    "collection": "hy-lac",
+    "name": "Nhẫn Cặp Đôi Vàng 14K Khắc Lời Thề Nguyện Hỷ Lạc",
+    "slug": "nhan-cap-doi-vang-14k-the-nguyen-hy-lac",
+    "basePrice": 7900000,
+    "element": "FIRE",
+    "material": "Vàng 14K hai màu (vàng vàng & vàng hồng), đính kim cương tấm",
+    "stoneType": "Kim cương tấm",
+    "primaryColor": "Vàng hồng",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Thiết kế nhẫn đôi biểu trưng cho hai tâm hồn đồng điệu hòa quyện. Mặt trong vành nhẫn được mài phẳng mịn màng và hỗ trợ khắc tên miễn phí.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "unisex",
+      "nu",
+      "nam"
+    ],
+    "styles": [
+      "thanh-lich",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "cuoi-hoi",
+      "du-tiec"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-045",
+    "category": "nhan",
+    "collection": "hy-lac",
+    "name": "Nhẫn Hoa Mai Vàng 18K Đính Đá Citrine Tươi Sáng",
+    "slug": "nhan-hoa-mai-vang-18k-citrine-tuoi-sang",
+    "basePrice": 9400000,
+    "element": "EARTH",
+    "material": "Vàng 18K, đá thạch anh vàng Citrine 5 cánh hoa mai",
+    "stoneType": "Citrine",
+    "primaryColor": "Vàng ấm",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Đóa hoa mai 5 cánh vàng ươm nở rộ đón mùa xuân sum vầy, mang lại thịnh vượng, tài khí và niềm vui bất tận cho chủ nhân.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "co-dien"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-046",
+    "category": "nhan",
+    "collection": "hy-lac",
+    "name": "Nhẫn Bạc 925 Nút Thắt Vô Tận Tình Duyên",
+    "slug": "nhan-bac-925-nut-that-vo-tan-tinh-duyen",
+    "basePrice": 790000,
+    "element": "WATER",
+    "material": "Bạc 925 xi mạ bạch kim, hình nút thắt vô tận",
+    "stoneType": "Bạc tinh khiết",
+    "primaryColor": "Bạc sáng",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Biểu tượng nút thắt vô tận tượng trưng cho sự gắn bó keo sơn, tình duyên viên mãn và sự kết nối không bao giờ chia lìa.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-047",
+    "category": "daychuyen",
+    "collection": "hy-lac",
+    "name": "Set Dây Chuyền Trái Tim Song Hỷ Vàng 18K & Ruby",
+    "slug": "set-day-chuyen-trai-tim-song-hy-vang-18k-ruby",
+    "basePrice": 13900000,
+    "element": "FIRE",
+    "material": "Vàng 18K, ruby thiên nhiên đỏ giọt lệ kèm hộp quà nhung",
+    "stoneType": "Ruby",
+    "primaryColor": "Đỏ thắm",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Món quà cầu hôn và kỷ niệm ngày cưới trọn vẹn nhất. Hai trái tim lồng vào nhau điểm viên ruby đỏ rực tựa lời thề non hẹn biển.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "cuoi-hoi",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-048",
+    "category": "daychuyen",
+    "collection": "hy-lac",
+    "name": "Dây Chuyền Bạc 925 Mặt Tròn Khắc Chữ An Nhiên",
+    "slug": "day-chuyen-bac-925-mat-tron-chu-an-nhien",
+    "basePrice": 1350000,
+    "element": "METAL",
+    "material": "Bạc 925 nguyên chất xi bạch kim, khắc thư pháp chữ An",
+    "stoneType": "Bạc 925",
+    "primaryColor": "Bạc sáng",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Mặt tròn bạc mài bóng viền ngoài, tâm điểm là chữ \"An\" thư pháp mộc mạc. Lời chúc bình an, tâm trí an định dành tặng bản thân và người thân.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu",
+      "unisex"
+    ],
+    "styles": [
+      "thanh-lich",
+      "co-dien"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "binh-an"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-049",
+    "category": "vongtay",
+    "collection": "hy-lac",
+    "name": "Hộp Quà Vòng Tay Thạch Anh Tóc Vàng & Dầu Gỗ Thơm",
+    "slug": "hop-qua-vong-tay-thach-anh-toc-vang-tram-huong",
+    "basePrice": 4800000,
+    "element": "EARTH",
+    "material": "Thạch anh tóc vàng tự nhiên 9mm, gỗ trầm hương tự nhiên",
+    "stoneType": "Thạch anh tóc vàng",
+    "primaryColor": "Vàng kim",
+    "isFeatured": true,
+    "needsPhoto": true,
+    "description": "Set quà tặng cao cấp kết hợp sợi tóc vàng ánh kim quyền quý và hương trầm an yên. Đi kèm hộp gỗ sơn mài lót lụa và thiệp viết tay thiêng liêng.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "unisex",
+      "nam",
+      "nu"
+    ],
+    "styles": [
+      "co-dien",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "binh-an",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160,
+    "beadSizeMm": 9
+  },
+  {
+    "id": "prod-050",
+    "category": "vongtay",
+    "collection": "hy-lac",
+    "name": "Vòng Tay Thạch Anh Tím Hạt Tròn & Charm Bạc 925",
+    "slug": "vong-tay-thach-anh-tim-charm-bac-925",
+    "basePrice": 2850000,
+    "element": "FIRE",
+    "material": "Đá thạch anh tím Amethyst tự nhiên 8mm, charm bạc 925",
+    "stoneType": "Thạch anh tím",
+    "primaryColor": "Tím oải hương",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Thạch anh tím đại diện cho sự trí tuệ, bình tĩnh và hóa giải mọi bất an lo nghĩ. Giúp giấc ngủ sâu hơn và tâm trí minh mẫn suốt ngày dài.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "binh-an"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 155,
+    "beadSizeMm": 8
+  },
+  {
+    "id": "prod-051",
+    "category": "bongtai",
+    "collection": "hy-lac",
+    "name": "Bông Tai Bạc 925 Mạ Vàng Đính Đá Aquamarine Biển Sâu",
+    "slug": "bong-tai-bac-925-da-aquamarine-bien-sau",
+    "basePrice": 1890000,
+    "element": "WATER",
+    "material": "Bạc 925 mạ vàng trắng, đá Aquamarine xanh nước biển 6mm",
+    "stoneType": "Aquamarine",
+    "primaryColor": "Xanh nước biển",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Ánh xanh trong vắt như làn nước đại dương xoa dịu cảm xúc và mang lại năng lượng tĩnh tại. Món quà tinh tế dành tặng người phụ nữ yêu nét đẹp thuần khiết.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "thanh-lich"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-052",
+    "category": "bongtai",
+    "collection": "hy-lac",
+    "name": "Bông Tai Vàng 18K Đính Ngọc Trai Nuôi & Kim Cương Tấm",
+    "slug": "bong-tai-vang-18k-ngoc-trai-kim-cuong-tam",
+    "basePrice": 8500000,
+    "element": "METAL",
+    "material": "Vàng 18K, ngọc trai biển Akoya 8mm, kim cương tấm tự nhiên",
+    "stoneType": "Ngọc trai Akoya",
+    "primaryColor": "Trắng xà cừ",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Đôi bông tai sang trọng dành cho người mẹ, người vợ trong những dịp kỷ niệm trang trọng. Viên ngọc trai Akoya bóng bẩy cùng chấu vàng 18K sáng lấp lánh.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "thanh-lich",
+      "co-dien"
+    ],
+    "suitableOccasions": [
+      "du-tiec",
+      "cuoi-hoi"
+    ],
+    "isHypoallergenic": true
+  },
+  {
+    "id": "prod-053",
+    "category": "lactay",
+    "collection": "hy-lac",
+    "name": "Lắc Tay Bạc 925 Chuỗi Hạt Ngọc Bích & Khóa Trái Tim",
+    "slug": "lac-tay-bac-925-ngoc-bich-khoa-trai-tim",
+    "basePrice": 3450000,
+    "element": "WOOD",
+    "material": "Bạc 925 xi rodium, ngọc bích thiên nhiên 6mm, khóa tim",
+    "stoneType": "Ngọc bích",
+    "primaryColor": "Xanh ngọc",
+    "isFeatured": false,
+    "needsPhoto": true,
+    "description": "Lắc tay xinh xắn kết từng viên ngọc bích nhỏ nhắn, điểm xuyết ổ khóa trái tim khắc hoa văn tinh xảo. Lời nguyện ước tình yêu bền chặt và bình yên mỗi ngày.",
+    "images": [
+      "/images/products/placeholder-jewelry.svg"
+    ],
+    "targetGenders": [
+      "nu"
+    ],
+    "styles": [
+      "nu-tinh",
+      "hien-dai"
+    ],
+    "suitableOccasions": [
+      "hang-ngay",
+      "sinh-nhat"
+    ],
+    "isHypoallergenic": true,
+    "wristSizeMm": 160
+  }
+]

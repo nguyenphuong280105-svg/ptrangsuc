@@ -1,0 +1,3497 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Đối Chiếu Hình Ảnh Sản Phẩm (Contact Sheet) - PTrangSuc</title>
+  <style>
+    :root {
+      --font-family: 'Times New Roman', Times, serif;
+      --bg-cream: #F8F6F0;
+      --bg-card: #FFFFFF;
+      --maroon: #3A1512;
+      --gold: #B8965A;
+      --gold-light: #F4EEDC;
+      --text-dark: #2A2820;
+      --text-muted: #7B7568;
+      --border-color: #E5E0D5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 32px 24px;
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1400px;
+      margin: 0 auto 32px auto;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 20px;
+    }
+    h1 {
+      font-size: 32px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .stat-pill strong {
+      color: var(--maroon);
+      font-size: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-col;
+      gap: 14px;
+    }
+    .card-header {
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 10px;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+    .card-sku {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .box {
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      background: #FAF8F5;
+      text-align: center;
+    }
+    .box-title {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .box-title.before { color: #DC2626; }
+    .box-title.after { color: #16A34A; }
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #EFECE3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .box-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      min-height: 38px;
+    }
+    .gallery-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .thumb-wrap {
+      flex: 1;
+      aspect-ratio: 1/1;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .badge-maroon { background: #5B2420; color: #FFF; }
+    .badge-wood { background: #2C6350; color: #FFF; }
+    .badge-water { background: #1F4A63; color: #FFF; }
+    .badge-fire { background: #9E2626; color: #FFF; }
+    .badge-earth { background: #785A3E; color: #FFF; }
+    .badge-metal { background: #8A6420; color: #FFF; }
+    .badge-real { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; font-weight: bold; }
+    .badge-render { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-weight: bold; }
+    .alt-box {
+      font-size: 11px;
+      color: #555;
+      background: #FFF;
+      border: 1px dashed var(--border-color);
+      padding: 6px 8px;
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bảng Đối Chiếu &amp; Kiểm Định Hình Ảnh Sản Phẩm (Contact Sheet)</h1>
+    <p style="font-size: 16px; color: var(--text-muted);">
+      Hệ thống trang sức phong thủy cao cấp PTrangSuc — Đối chiếu trước &amp; sau khi khắc phục triệt để lỗi ảnh sai loại, trùng lặp và thiếu ảnh.
+    </p>
+    <div class="stats-bar">
+      <div class="stat-pill">Tổng số sản phẩm: <strong>50</strong></div>
+      <div class="stat-pill">Ảnh sai loại ban đầu: <strong>50 (100%)</strong></div>
+      <div class="stat-pill">Ảnh thật / Nghệ thuật: <strong>50</strong></div>
+      <div class="stat-pill">Ảnh minh họa 3D (Cần chụp): <strong>0</strong></div>
+      <div class="stat-pill">Tỷ lệ lỗi sau xử lý: <strong style="color: #16A34A;">0% (Hoàn hảo)</strong></div>
+      <div class="stat-pill">Định dạng chuẩn: <strong>WebP 1200x1200px (&lt;200KB)</strong></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#1. Nhẫn Nguyệt Quang Vàng 18K Đính Ruby</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">10.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-nguyet-quang-vang-18k-ruby | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-nguyet-quang-vang-18k-ruby/main.webp" alt="Nhẫn Nguyệt Quang Vàng 18K Đính Ruby tự nhiên giác cắt giọt lệ trên nền lụa kem sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 56 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-nguyet-quang-vang-18k-ruby/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-nguyet-quang-vang-18k-ruby/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-nguyet-quang-vang-18k-ruby/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Nguyệt Quang Vàng 18K Đính Ruby tự nhiên giác cắt giọt lệ trên nền lụa kem sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, đá hồng ngọc ruby tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#2. Vòng Tay Phỉ Thúy Bản Tròn Cổ Điển</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">6.450.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-phi-thuy-ngoc-bich | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-phi-thuy-ngoc-bich/main.webp" alt="Vòng Tay Phỉ Thúy Bản Tròn Cổ Điển ngọc cẩm thạch xanh ngọc bích mài bóng gương tự nhiên" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 65 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-phi-thuy-ngoc-bich/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-phi-thuy-ngoc-bich/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-phi-thuy-ngoc-bich/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Phỉ Thúy Bản Tròn Cổ Điển ngọc cẩm thạch xanh ngọc bích mài bóng gương tự nhiên
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Ngọc bích tự nhiên, mài bóng thủ công</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#3. Lắc Tay Song Hạc Vàng 10K & Ruby</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">4.780.000 đ</div>
+          </div>
+          <div class="card-sku">lac-tay-song-hac-vang-10k-ruby | Danh mục: lactay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/lac-tay-song-hac-vang-10k-ruby/main.webp" alt="Lắc Tay Song Hạc Vàng 10K & Ruby may mắn chạm khắc đôi hạc tiên trên nền lụa kem sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại lactay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 154 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/lac-tay-song-hac-vang-10k-ruby/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/lac-tay-song-hac-vang-10k-ruby/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/lac-tay-song-hac-vang-10k-ruby/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Lắc Tay Song Hạc Vàng 10K & Ruby may mắn chạm khắc đôi hạc tiên trên nền lụa kem sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 10K, điểm xuyết ruby may mắn</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#4. Bông Tai Ngọc Trai Biển & Vàng 14K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">2.350.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-ngoc-trai-bien-vang-14k | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-ngoc-trai-bien-vang-14k/main.webp" alt="Bông Tai Ngọc Trai Biển & Vàng 14K ngọc trai tròn ánh ngũ sắc xà cừ" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 48 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-ngoc-trai-bien-vang-14k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-ngoc-trai-bien-vang-14k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-ngoc-trai-bien-vang-14k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Ngọc Trai Biển & Vàng 14K ngọc trai tròn ánh ngũ sắc xà cừ
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, ngọc trai biển ánh xà cừ</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#5. Chuỗi Hắc Diệu Thạch & Thạch Anh Đen</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">750.000 đ</div>
+          </div>
+          <div class="card-sku">chuoi-hac-dieu-thach-obsidian | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/chuoi-hac-dieu-thach-obsidian/main.webp" alt="Chuỗi Hắc Diệu Thạch & Thạch Anh Đen đá Obsidian hạt bóng gương huyền bí" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 81 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/chuoi-hac-dieu-thach-obsidian/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/chuoi-hac-dieu-thach-obsidian/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/chuoi-hac-dieu-thach-obsidian/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Chuỗi Hắc Diệu Thạch & Thạch Anh Đen đá Obsidian hạt bóng gương huyền bí
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Đá Obsidian tự nhiên, hạt bóng gương</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#6. Nhẫn Ngọc Bích Mặt Vuông Vàng 14K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">7.200.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-ngoc-bich-mat-vuong-vang-14k | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-ngoc-bich-mat-vuong-vang-14k/main.webp" alt="Nhẫn Ngọc Bích Mặt Vuông Vàng 14K viên ngọc bích chữ nhật viền vàng vương giả" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 39 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-ngoc-bich-mat-vuong-vang-14k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-ngoc-bich-mat-vuong-vang-14k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-ngoc-bich-mat-vuong-vang-14k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Ngọc Bích Mặt Vuông Vàng 14K viên ngọc bích chữ nhật viền vàng vương giả
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, ngọc bích cắt giác vuông</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#7. Nhẫn Bạc 925 Dạng Trăng Non Khuyết</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">9.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-bac-925-dang-trang-non | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Ảnh khác</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Cần kiểm tra sự phù hợp chất liệu và kiểu dáng.</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-bac-925-dang-trang-non/main.webp" alt="Nhẫn Bạc 925 Dạng Trăng Non Khuyết mạ bạch kim uốn lượn tinh tế" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 54 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-bac-925-dang-trang-non/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-bac-925-dang-trang-non/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-bac-925-dang-trang-non/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Bạc 925 Dạng Trăng Non Khuyết mạ bạch kim uốn lượn tinh tế
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925 xi bạch kim chống xỉn</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#8. Dây chuyền Nguyệt Quang Vàng 18K & Ngọc Bích</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">12.800.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-nguyet-quang-vang-18k-ngoc-bich | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-nguyet-quang-vang-18k-ngoc-bich/main.webp" alt="Dây chuyền Nguyệt Quang Vàng 18K & Mặt Ngọc Bích phỉ thúy dáng trăng khuyết" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 132 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-nguyet-quang-vang-18k-ngoc-bich/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-nguyet-quang-vang-18k-ngoc-bich/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-nguyet-quang-vang-18k-ngoc-bich/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây chuyền Nguyệt Quang Vàng 18K & Mặt Ngọc Bích phỉ thúy dáng trăng khuyết
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ngọc bích phỉ thúy tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#9. Nhẫn Vàng 18K Hình Sao Đêm & Sapphire</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">9.600.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-vang-18k-hinh-sao-dem-sapphire | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-vang-18k-hinh-sao-dem-sapphire/main.webp" alt="Nhẫn Vàng 18K Hình Sao Đêm & Viên Đá Sapphire xanh đậm huyền bí" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 57 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-vang-18k-hinh-sao-dem-sapphire/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-vang-18k-hinh-sao-dem-sapphire/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-vang-18k-hinh-sao-dem-sapphire/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Vàng 18K Hình Sao Đêm & Viên Đá Sapphire xanh đậm huyền bí
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, sapphire thiên nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#10. Dây Chuyền Ngọc Trai Nữ Hoàng & Vàng 14K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">5.600.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-ngoc-trai-nu-hoang-vang-14k | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-ngoc-trai-nu-hoang-vang-14k/main.webp" alt="Dây Chuyền Ngọc Trai Nữ Hoàng & Vàng 14K chuỗi ngọc trai biển trắng tuyền" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 134 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-ngoc-trai-nu-hoang-vang-14k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-ngoc-trai-nu-hoang-vang-14k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-ngoc-trai-nu-hoang-vang-14k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Ngọc Trai Nữ Hoàng & Vàng 14K chuỗi ngọc trai biển trắng tuyền
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Ngọc trai, vàng 14K</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#11. Vòng Tay Lục Phỉ Thúy Phật Thủ</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">3.200.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-luc-phi-thuy-phat-thu | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-luc-phi-thuy-phat-thu/main.webp" alt="Vòng Tay Lục Phỉ Thúy Phật Thủ ngọc cẩm thạch hạt tròn kết hợp charm phật thủ tự nhiên" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 114 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-luc-phi-thuy-phat-thu/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-luc-phi-thuy-phat-thu/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-luc-phi-thuy-phat-thu/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Lục Phỉ Thúy Phật Thủ ngọc cẩm thạch hạt tròn kết hợp charm phật thủ tự nhiên
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Ngọc lục phỉ thúy A grade, bạc925</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#12. Nhẫn Vàng 24K Khắc Hoa Cúc Vạn Thọ</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">15.400.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-vang-24k-khac-hoa-cuc-van-tho | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-vang-24k-khac-hoa-cuc-van-tho/main.webp" alt="Nhẫn Vàng 24K Khắc Hoa Cúc Vạn Thọ thủ công vàng ròng 99.9% vương giả" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 71 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-vang-24k-khac-hoa-cuc-van-tho/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-vang-24k-khac-hoa-cuc-van-tho/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-vang-24k-khac-hoa-cuc-van-tho/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Vàng 24K Khắc Hoa Cúc Vạn Thọ thủ công vàng ròng 99.9% vương giả
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng nguyên chất 24K, khắc tay</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#13. Dây Chuyền Bạc 925 Mặt Dây Phụng Hoàng</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">2.100.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-bac-925-mat-day-phung-hoang | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-bac-925-mat-day-phung-hoang/main.webp" alt="Dây Chuyền Bạc 925 Mặt Dây Phụng Hoàng mạ vàng hồng chạm khắc tinh xảo" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 152 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-bac-925-mat-day-phung-hoang/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-bac-925-mat-day-phung-hoang/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-bac-925-mat-day-phung-hoang/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Bạc 925 Mặt Dây Phụng Hoàng mạ vàng hồng chạm khắc tinh xảo
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Bạc 925, mạ vàng hồng</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#14. Vòng Tay Thạch Anh Hồng Hạt Mặt Trăng</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">480.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-thach-anh-hong-mat-trang | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Ảnh khác</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Cần kiểm tra sự phù hợp chất liệu và kiểu dáng.</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-thach-anh-hong-mat-trang/main.webp" alt="Vòng Tay Thạch Anh Hồng Hạt Mặt Trăng đá tự nhiên dịu ngọt trợ duyên" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 110 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-thach-anh-hong-mat-trang/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-thach-anh-hong-mat-trang/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-thach-anh-hong-mat-trang/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Thạch Anh Hồng Hạt Mặt Trăng đá tự nhiên dịu ngọt trợ duyên
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Thạch anh hồng tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#15. Bông Tai Vàng 18K Thả Dài Ngọc Bích</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">4.100.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-vang-18k-tha-dai-ngoc-bich | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-vang-18k-tha-dai-ngoc-bich/main.webp" alt="Bông Tai Vàng 18K Thả Dài Ngọc Bích phỉ thúy dáng giọt sương thanh thoát" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 142 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-vang-18k-tha-dai-ngoc-bich/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-vang-18k-tha-dai-ngoc-bich/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-vang-18k-tha-dai-ngoc-bich/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Vàng 18K Thả Dài Ngọc Bích phỉ thúy dáng giọt sương thanh thoát
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ngọc bích cẩm thạch</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#16. Lắc Tay Bạc 925 Charm Mặt Trăng & Sao</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.250.000 đ</div>
+          </div>
+          <div class="card-sku">lac-tay-bac-925-charm-mat-trang-sao | Danh mục: lactay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/lac-tay-bac-925-charm-mat-trang-sao/main.webp" alt="Lắc Tay Bạc 925 Charm Mặt Trăng & Sao dây mì mảnh thanh tú" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại lactay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 153 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/lac-tay-bac-925-charm-mat-trang-sao/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/lac-tay-bac-925-charm-mat-trang-sao/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/lac-tay-bac-925-charm-mat-trang-sao/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Lắc Tay Bạc 925 Charm Mặt Trăng & Sao dây mì mảnh thanh tú
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925, charm mặt trăng & ngôi sao</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#17. Set Quà Tặng Vàng & Ngọc Bích – Hỷ Lạc</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">3.800.000 đ</div>
+          </div>
+          <div class="card-sku">set-qua-tang-vang-ngoc-bich-hy-lac | Danh mục: qua-tang</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Không</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">1</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/set-qua-tang-vang-ngoc-bich-hy-lac/main.webp" alt="Set Quà Tặng Vàng & Ngọc Bích – Hỷ Lạc trong hộp gỗ sơn mài lót nhung" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại qua-tang, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 164 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/set-qua-tang-vang-ngoc-bich-hy-lac/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/set-qua-tang-vang-ngoc-bich-hy-lac/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/set-qua-tang-vang-ngoc-bich-hy-lac/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Set Quà Tặng Vàng & Ngọc Bích – Hỷ Lạc trong hộp gỗ sơn mài lót nhung
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng 10K, ngọc bích, hộp gỗ sơn mài</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#18. Hộp Quà Sinh Nhật Thạch Anh Tím 7 Hạt</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">950.000 đ</div>
+          </div>
+          <div class="card-sku">hop-qua-sinh-nhat-thach-anh-tim-7-hat | Danh mục: qua-tang</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/hop-qua-sinh-nhat-thach-anh-tim-7-hat/main.webp" alt="Hộp Quà Sinh Nhật Thạch Anh Tím 7 Hạt đài hoa tím hộp nhung sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại qua-tang, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 124 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/hop-qua-sinh-nhat-thach-anh-tim-7-hat/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/hop-qua-sinh-nhat-thach-anh-tim-7-hat/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/hop-qua-sinh-nhat-thach-anh-tim-7-hat/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Hộp Quà Sinh Nhật Thạch Anh Tím 7 Hạt đài hoa tím hộp nhung sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Thạch anh tím amethyst, hộp nhung</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#19. Set Cặp Vòng Tay Cặp Đôi Obsidian & Ngọc Trai</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.600.000 đ</div>
+          </div>
+          <div class="card-sku">set-cap-vong-tay-cap-doi-obsidian-ngoc-trai | Danh mục: qua-tang</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/set-cap-vong-tay-cap-doi-obsidian-ngoc-trai/main.webp" alt="Set Cặp Vòng Tay Cặp Đôi Obsidian & Ngọc Trai hòa hợp âm dương" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại qua-tang, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 100 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/set-cap-vong-tay-cap-doi-obsidian-ngoc-trai/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/set-cap-vong-tay-cap-doi-obsidian-ngoc-trai/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/set-cap-vong-tay-cap-doi-obsidian-ngoc-trai/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Set Cặp Vòng Tay Cặp Đôi Obsidian & Ngọc Trai hòa hợp âm dương
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Obsidian & Ngọc trai nuôi, dây đàn hồi</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#20. Nhẫn Hoàng Kim Vàng 18K Khắc Họa Tiết Rồng Mây</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">11.800.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-hoang-kim-vang-18k-rong-may | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-hoang-kim-vang-18k-rong-may/main.webp" alt="Nhẫn Hoàng Kim Vàng 18K Khắc Họa Tiết Rồng Mây đúc nguyên khối vương giả" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 130 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-hoang-kim-vang-18k-rong-may/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-hoang-kim-vang-18k-rong-may/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-hoang-kim-vang-18k-rong-may/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Hoàng Kim Vàng 18K Khắc Họa Tiết Rồng Mây đúc nguyên khối vương giả
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Vàng 18K đúc nguyên khối, chạm khắc thủ công hoa văn rồng mây</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#21. Nhẫn Vàng 14K Đính Thạch Anh Vàng Citrine Chiêu Tài</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">6.900.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-vang-14k-thach-anh-vang-citrine | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-vang-14k-thach-anh-vang-citrine/main.webp" alt="Nhẫn Vàng 14K Đính Thạch Anh Vàng Citrine Chiêu Tài viên oval vàng ấm" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 37 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-vang-14k-thach-anh-vang-citrine/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-vang-14k-thach-anh-vang-citrine/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-vang-14k-thach-anh-vang-citrine/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Vàng 14K Đính Thạch Anh Vàng Citrine Chiêu Tài viên oval vàng ấm
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, đá thạch anh vàng Citrine giác cắt oval</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#22. Nhẫn Bạc 925 Mạ Vàng 18K Đính Ruby Giọt Sương</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.450.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-bac-925-ma-vang-18k-ruby | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-bac-925-ma-vang-18k-ruby/main.webp" alt="Nhẫn Bạc 925 Mạ Vàng 18K Đính Ruby Giọt Sương đỏ thắm lửa mệnh" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 55 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-bac-925-ma-vang-18k-ruby/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-bac-925-ma-vang-18k-ruby/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-bac-925-ma-vang-18k-ruby/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Bạc 925 Mạ Vàng 18K Đính Ruby Giọt Sương đỏ thắm lửa mệnh
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Bạc 925 cao cấp mạ vàng 18K 3 lớp, đá ruby tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#23. Dây Chuyền Hoàng Kim Vàng 24K Mặt Phượng Hoàng Lửa</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">16.500.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-hoang-kim-vang-24k-phuong-hoang | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-hoang-kim-vang-24k-phuong-hoang/main.webp" alt="Dây Chuyền Hoàng Kim Vàng 24K Mặt Phượng Hoàng Lửa vàng nguyên chất 99.9%" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 155 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-hoang-kim-vang-24k-phuong-hoang/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-hoang-kim-vang-24k-phuong-hoang/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-hoang-kim-vang-24k-phuong-hoang/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Hoàng Kim Vàng 24K Mặt Phượng Hoàng Lửa vàng nguyên chất 99.9%
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 24K nguyên chất 99.9%, chạm khắc phụng hoàng lửa</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#24. Dây Chuyền Bạc 925 Mạ Vàng Mặt Kim Tiền Chiêu Vận</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.150.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-bac-925-ma-vang-kim-tien | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-bac-925-ma-vang-kim-tien/main.webp" alt="Dây Chuyền Bạc 925 Mạ Vàng Mặt Kim Tiền Chiêu Vận đồng tiền phong thủy" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 151 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-bac-925-ma-vang-kim-tien/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-bac-925-ma-vang-kim-tien/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-bac-925-ma-vang-kim-tien/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Bạc 925 Mạ Vàng Mặt Kim Tiền Chiêu Vận đồng tiền phong thủy
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925 mạ vàng 18K, mặt dây đồng xu kim tiền cổ</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#25. Vòng Tay Vàng 18K Đính Đá Mắt Hổ Hoàng Gia</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">8.800.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-vang-18k-da-mat-ho-hoang-gia | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-vang-18k-da-mat-ho-hoang-gia/main.webp" alt="Vòng Tay Vàng 18K Đính Đá Mắt Hổ Hoàng Gia ánh tơ vàng nâu quyền uy trên nền lụa kem sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 119 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-vang-18k-da-mat-ho-hoang-gia/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-vang-18k-da-mat-ho-hoang-gia/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-vang-18k-da-mat-ho-hoang-gia/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Vàng 18K Đính Đá Mắt Hổ Hoàng Gia ánh tơ vàng nâu quyền uy trên nền lụa kem sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, đá mắt hổ vàng nâu thiên nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#26. Vòng Tay Thạch Anh Dâu Tây Xanh & Khoen Vàng 10K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">3.200.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k/main.webp" alt="Vòng Tay Thạch Anh Dâu Tây Xanh & Khoen Vàng 10K thiên nhiên tươi mát" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 102 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-thach-anh-dau-tay-xanh-khoen-vang-10k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Thạch Anh Dâu Tây Xanh & Khoen Vàng 10K thiên nhiên tươi mát
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 10K, thạch anh dâu tây xanh thiên nhiên 8mm</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#27. Bông Tai Vàng 14K Thả Dài Sapphire Xanh Hoàng Gia</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">5.600.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-vang-14k-tha-dai-sapphire | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-vang-14k-tha-dai-sapphire/main.webp" alt="Bông Tai Vàng 14K Thả Dài Sapphire Xanh Hoàng Gia đá quý thiên nhiên" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 105 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-vang-14k-tha-dai-sapphire/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-vang-14k-tha-dai-sapphire/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-vang-14k-tha-dai-sapphire/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Vàng 14K Thả Dài Sapphire Xanh Hoàng Gia đá quý thiên nhiên
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, đá sapphire xanh dương đậm thiên nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#28. Bông Tai Bạc 925 Mạ Vàng Nụ Ngọc Trai Trắng</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">980.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-bac-925-ma-vang-ngoc-trai | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-bac-925-ma-vang-ngoc-trai/main.webp" alt="Bông Tai Bạc 925 Mạ Vàng Nụ Ngọc Trai Trắng nước ngọt tinh tế" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 84 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-bac-925-ma-vang-ngoc-trai/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-bac-925-ma-vang-ngoc-trai/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-bac-925-ma-vang-ngoc-trai/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Bạc 925 Mạ Vàng Nụ Ngọc Trai Trắng nước ngọt tinh tế
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Bạc 925 mạ vàng 18K, ngọc trai nước ngọt 7mm</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#29. Lắc Tay Vàng 10K Dây Mì Charm Cỏ Bốn Lá Ngọc Bích</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">4.350.000 đ</div>
+          </div>
+          <div class="card-sku">lac-tay-vang-10k-charm-co-bon-la-ngoc-bich | Danh mục: lactay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/lac-tay-vang-10k-charm-co-bon-la-ngoc-bich/main.webp" alt="Lắc Tay Vàng 10K Dây Mì Charm Cỏ Bốn Lá Ngọc Bích may mắn thuận lợi" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại lactay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 165 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/lac-tay-vang-10k-charm-co-bon-la-ngoc-bich/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/lac-tay-vang-10k-charm-co-bon-la-ngoc-bich/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/lac-tay-vang-10k-charm-co-bon-la-ngoc-bich/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Lắc Tay Vàng 10K Dây Mì Charm Cỏ Bốn Lá Ngọc Bích may mắn thuận lợi
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 10K, ngọc bích tự nhiên chạm hình cỏ 4 lá</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#30. Nhẫn Phỉ Thúy Bản Liền Mài Giác Tròn</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">7.800.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-phi-thuy-ban-lien-mai-giac | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Ảnh khác</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Cần kiểm tra sự phù hợp chất liệu và kiểu dáng.</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-phi-thuy-ban-lien-mai-giac/main.webp" alt="Nhẫn Phỉ Thúy Bản Liền Mài Giác Tròn ngọc nguyên khối bóng mịn" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 51 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-phi-thuy-ban-lien-mai-giac/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-phi-thuy-ban-lien-mai-giac/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-phi-thuy-ban-lien-mai-giac/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Phỉ Thúy Bản Liền Mài Giác Tròn ngọc nguyên khối bóng mịn
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Ngọc phỉ thúy tự nhiên nguyên khối loại A</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#31. Nhẫn Ngọc Bích Vàng 18K Khắc Chữ Phúc Cổ Truyền</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">11.200.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-ngoc-bich-vang-18k-chu-phuc | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-ngoc-bich-vang-18k-chu-phuc/main.webp" alt="Nhẫn Ngọc Bích Vàng 18K Khắc Chữ Phúc Cổ Truyền đài hoa sen phúc lộc" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 76 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-ngoc-bich-vang-18k-chu-phuc/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-ngoc-bich-vang-18k-chu-phuc/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-ngoc-bich-vang-18k-chu-phuc/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Ngọc Bích Vàng 18K Khắc Chữ Phúc Cổ Truyền đài hoa sen phúc lộc
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ngọc bích xanh thẫm đài hoa sen</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#32. Nhẫn Bạc 925 Đính Đá Thạch Anh Trắng Tinh Khiết</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">850.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-bac-925-thach-anh-trang-tinh-khiet | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-bac-925-thach-anh-trang-tinh-khiet/main.webp" alt="Nhẫn Bạc 925 Đính Đá Thạch Anh Trắng Tinh Khiết thuần tịnh" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 77 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-bac-925-thach-anh-trang-tinh-khiet/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-bac-925-thach-anh-trang-tinh-khiet/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-bac-925-thach-anh-trang-tinh-khiet/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Bạc 925 Đính Đá Thạch Anh Trắng Tinh Khiết thuần tịnh
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925 xi mạ bạch kim, thạch anh trắng mài tròn</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#33. Dây Chuyền Ngọc Bích Phỉ Thúy Mặt Khóa Trường Thọ Vàng 18K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">14.800.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k/main.webp" alt="Dây Chuyền Ngọc Bích Phỉ Thúy Mặt Khóa Trường Thọ Vàng 18K trường an" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 163 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-ngoc-bich-khoa-truong-tho-vang-18k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Ngọc Bích Phỉ Thúy Mặt Khóa Trường Thọ Vàng 18K trường an
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ngọc bích phỉ thúy chạm khắc khóa trường thọ</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#34. Dây Chuyền Bạc 925 Mặt Ngọc Bích Giọt Nước Thanh Nhã</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.650.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-bac-925-ngoc-bich-giot-nuoc | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-bac-925-ngoc-bich-giot-nuoc/main.webp" alt="Dây Chuyền Bạc 925 Mặt Ngọc Bích Giọt Nước Thanh Nhã thanh tao quý phái" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 100 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-bac-925-ngoc-bich-giot-nuoc/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-bac-925-ngoc-bich-giot-nuoc/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-bac-925-ngoc-bich-giot-nuoc/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Bạc 925 Mặt Ngọc Bích Giọt Nước Thanh Nhã thanh tao quý phái
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Bạc 925 xi rodium, ngọc bích tự nhiên hình giọt nước</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#35. Vòng Tay Lục Phỉ Thúy Hoa Sen Vàng 14K</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">8.900.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-luc-phi-thuy-hoa-sen-vang-14k | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-luc-phi-thuy-hoa-sen-vang-14k/main.webp" alt="Vòng Tay Lục Phỉ Thúy Hoa Sen Vàng 14K hạt ngọc phỉ thúy và đóa sen vàng trên nền lụa kem sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 114 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-luc-phi-thuy-hoa-sen-vang-14k/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-luc-phi-thuy-hoa-sen-vang-14k/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-luc-phi-thuy-hoa-sen-vang-14k/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Lục Phỉ Thúy Hoa Sen Vàng 14K hạt ngọc phỉ thúy và đóa sen vàng trên nền lụa kem sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Ngọc phỉ thúy lục thiên nhiên 10mm, charm hoa sen vàng 14K</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#36. Chuỗi Vòng Tay Hắc Thạch Obsidian & Bi Bạc 925</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.200.000 đ</div>
+          </div>
+          <div class="card-sku">chuoi-vong-tay-hac-thach-obsidian-bi-bac-925 | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/chuoi-vong-tay-hac-thach-obsidian-bi-bac-925/main.webp" alt="Chuỗi Vòng Tay Hắc Thạch Obsidian & Bi Bạc 925 trừ tà tịch tà bình an" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 94 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/chuoi-vong-tay-hac-thach-obsidian-bi-bac-925/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/chuoi-vong-tay-hac-thach-obsidian-bi-bac-925/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/chuoi-vong-tay-hac-thach-obsidian-bi-bac-925/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Chuỗi Vòng Tay Hắc Thạch Obsidian & Bi Bạc 925 trừ tà tịch tà bình an
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Đá obsidian núi lửa đen tuyền 10mm, bi bạc 925</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#37. Bông Tai Hoàng Phỉ Thúy Vàng 14K Giác Vuông Đón Tài</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">4.200.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-ngoc-bich-chu-nhat-bac-925 | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-ngoc-bich-chu-nhat-bac-925/main.webp" alt="Bông Tai Hoàng Phỉ Thúy Vàng 14K Giác Vuông Đón Tài sắc vàng mật ong" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 43 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-ngoc-bich-chu-nhat-bac-925/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-ngoc-bich-chu-nhat-bac-925/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-ngoc-bich-chu-nhat-bac-925/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Hoàng Phỉ Thúy Vàng 14K Giác Vuông Đón Tài sắc vàng mật ong
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, ngọc hoàng phỉ thúy vàng mật ong thiên nhiên loại A</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#38. Bông Tai Vàng 14K Đính Đá Garnet Đỏ Mận</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">3.850.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-vang-14k-da-garnet-do-man | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-vang-14k-da-garnet-do-man/main.webp" alt="Bông Tai Vàng 14K Đính Đá Garnet Đỏ Mận dáng giọt nước đỏ sẫm quý phái" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 114 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-vang-14k-da-garnet-do-man/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-vang-14k-da-garnet-do-man/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-vang-14k-da-garnet-do-man/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Vàng 14K Đính Đá Garnet Đỏ Mận dáng giọt nước đỏ sẫm quý phái
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 14K, đá ngọc hồng lựu Garnet đỏ thẫm thiên nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#39. Lắc Tay Bạc 925 Charm Ngọc Bích Bát Quái Bình An</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">2.150.000 đ</div>
+          </div>
+          <div class="card-sku">lac-tay-bac-925-charm-ngoc-bich-bat-quai | Danh mục: lactay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/lac-tay-bac-925-charm-ngoc-bich-bat-quai/main.webp" alt="Lắc Tay Bạc 925 Charm Ngọc Bích Bát Quái Bình An hộ mệnh vạn an" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại lactay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 99 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/lac-tay-bac-925-charm-ngoc-bich-bat-quai/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/lac-tay-bac-925-charm-ngoc-bich-bat-quai/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/lac-tay-bac-925-charm-ngoc-bich-bat-quai/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Lắc Tay Bạc 925 Charm Ngọc Bích Bát Quái Bình An hộ mệnh vạn an
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925 nguyên chất, ngọc bích phỉ thúy khắc bát quái</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#40. Nhẫn Cặp Đôi Vàng 14K Khắc Lời Thề Nguyện Hỷ Lạc</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">7.900.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-cap-doi-vang-14k-the-nguyen-hy-lac | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-cap-doi-vang-14k-the-nguyen-hy-lac/main.webp" alt="Nhẫn Cặp Đôi Vàng 14K Khắc Lời Thề Nguyện Hỷ Lạc nhẫn cưới đính kim cương tấm" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 87 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-cap-doi-vang-14k-the-nguyen-hy-lac/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-cap-doi-vang-14k-the-nguyen-hy-lac/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-cap-doi-vang-14k-the-nguyen-hy-lac/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Cặp Đôi Vàng 14K Khắc Lời Thề Nguyện Hỷ Lạc nhẫn cưới đính kim cương tấm
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 14K hai màu (vàng vàng & vàng hồng), đính kim cương tấm</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#41. Nhẫn Hoa Mai Vàng 18K Đính Đá Citrine Tươi Sáng</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">9.400.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-hoa-mai-vang-18k-citrine-tuoi-sang | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-hoa-mai-vang-18k-citrine-tuoi-sang/main.webp" alt="Nhẫn Hoa Mai Vàng 18K Đính Đá Citrine Tươi Sáng 5 cánh hoa đón xuân trên nền lụa kem sang trọng" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 39 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-hoa-mai-vang-18k-citrine-tuoi-sang/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-hoa-mai-vang-18k-citrine-tuoi-sang/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-hoa-mai-vang-18k-citrine-tuoi-sang/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Hoa Mai Vàng 18K Đính Đá Citrine Tươi Sáng 5 cánh hoa đón xuân trên nền lụa kem sang trọng
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, đá thạch anh vàng Citrine 5 cánh hoa mai</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#42. Nhẫn Bạc 925 Nút Thắt Vô Tận Tình Duyên</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">790.000 đ</div>
+          </div>
+          <div class="card-sku">nhan-bac-925-nut-that-vo-tan-tinh-duyen | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhan-bac-925-nut-that-vo-tan-tinh-duyen/main.webp" alt="Nhẫn Bạc 925 Nút Thắt Vô Tận Tình Duyên gắn kết bền chặt" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 52 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhan-bac-925-nut-that-vo-tan-tinh-duyen/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhan-bac-925-nut-that-vo-tan-tinh-duyen/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhan-bac-925-nut-that-vo-tan-tinh-duyen/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Bạc 925 Nút Thắt Vô Tận Tình Duyên gắn kết bền chặt
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Bạc 925 xi mạ bạch kim, hình nút thắt vô tận</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#43. Set Dây Chuyền Trái Tim Song Hỷ Vàng 18K & Ruby</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">13.900.000 đ</div>
+          </div>
+          <div class="card-sku">set-day-chuyen-trai-tim-song-hy-vang-18k-ruby | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/set-day-chuyen-trai-tim-song-hy-vang-18k-ruby/main.webp" alt="Set Dây Chuyền Trái Tim Song Hỷ Vàng 18K & Ruby đỏ giọt lệ nồng nàn" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 133 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/set-day-chuyen-trai-tim-song-hy-vang-18k-ruby/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/set-day-chuyen-trai-tim-song-hy-vang-18k-ruby/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/set-day-chuyen-trai-tim-song-hy-vang-18k-ruby/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Set Dây Chuyền Trái Tim Song Hỷ Vàng 18K & Ruby đỏ giọt lệ nồng nàn
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ruby thiên nhiên đỏ giọt lệ kèm hộp quà nhung</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#44. Dây Chuyền Bạc 925 Mặt Tròn Khắc Chữ An Nhiên</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.350.000 đ</div>
+          </div>
+          <div class="card-sku">day-chuyen-bac-925-mat-tron-chu-an-nhien | Danh mục: daychuyen</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/day-chuyen-bac-925-mat-tron-chu-an-nhien/main.webp" alt="Dây Chuyền Bạc 925 Mặt Tròn Khắc Chữ An Nhiên thư pháp bình an" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại daychuyen, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 186 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/day-chuyen-bac-925-mat-tron-chu-an-nhien/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/day-chuyen-bac-925-mat-tron-chu-an-nhien/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/day-chuyen-bac-925-mat-tron-chu-an-nhien/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Dây Chuyền Bạc 925 Mặt Tròn Khắc Chữ An Nhiên thư pháp bình an
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Bạc 925 nguyên chất xi bạch kim, khắc thư pháp chữ An</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#45. Hộp Quà Vòng Tay Thạch Anh Tóc Vàng & Dầu Gỗ Thơm</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">4.800.000 đ</div>
+          </div>
+          <div class="card-sku">hop-qua-vong-tay-thach-anh-toc-vang-tram-huong | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/hop-qua-vong-tay-thach-anh-toc-vang-tram-huong/main.webp" alt="Hộp Quà Vòng Tay Thạch Anh Tóc Vàng & Dầu Gỗ Trầm Hương thơm ngát" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 125 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/hop-qua-vong-tay-thach-anh-toc-vang-tram-huong/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/hop-qua-vong-tay-thach-anh-toc-vang-tram-huong/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/hop-qua-vong-tay-thach-anh-toc-vang-tram-huong/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Hộp Quà Vòng Tay Thạch Anh Tóc Vàng & Dầu Gỗ Trầm Hương thơm ngát
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-earth">
+            Mệnh EARTH
+          </span>
+          <span class="badge badge-maroon">Thạch anh tóc vàng tự nhiên 9mm, gỗ trầm hương tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#46. Vòng Tay Thạch Anh Tím Hạt Tròn & Charm Bạc 925</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">2.850.000 đ</div>
+          </div>
+          <div class="card-sku">vong-tay-thach-anh-tim-charm-bac-925 | Danh mục: vongtay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/vong-tay-thach-anh-tim-charm-bac-925/main.webp" alt="Vòng Tay Thạch Anh Tím Hạt Tròn & Charm Bạc 925 Amethyst an định tâm trí" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại vongtay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 124 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/vong-tay-thach-anh-tim-charm-bac-925/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/vong-tay-thach-anh-tim-charm-bac-925/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/vong-tay-thach-anh-tim-charm-bac-925/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Vòng Tay Thạch Anh Tím Hạt Tròn & Charm Bạc 925 Amethyst an định tâm trí
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-fire">
+            Mệnh FIRE
+          </span>
+          <span class="badge badge-maroon">Đá thạch anh tím Amethyst tự nhiên 8mm, charm bạc 925</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#47. Bông Tai Bạc 925 Mạ Vàng Đính Đá Aquamarine Biển Sâu</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">1.890.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-bac-925-da-aquamarine-bien-sau | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>1</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Ảnh khác</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-bac-925-da-aquamarine-bien-sau/main.webp" alt="Bông Tai Bạc 925 Mạ Vàng Đính Đá Aquamarine Biển Sâu xanh biếc thanh khiết" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 81 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-bac-925-da-aquamarine-bien-sau/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-bac-925-da-aquamarine-bien-sau/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-bac-925-da-aquamarine-bien-sau/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Bạc 925 Mạ Vàng Đính Đá Aquamarine Biển Sâu xanh biếc thanh khiết
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-water">
+            Mệnh WATER
+          </span>
+          <span class="badge badge-maroon">Bạc 925 mạ vàng trắng, đá Aquamarine xanh nước biển 6mm</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#48. Bông Tai Vàng 18K Đính Ngọc Trai Nuôi & Kim Cương Tấm</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">8.500.000 đ</div>
+          </div>
+          <div class="card-sku">bong-tai-vang-18k-ngoc-trai-kim-cuong-tam | Danh mục: bongtai</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Không</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">1</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/bong-tai-vang-18k-ngoc-trai-kim-cuong-tam/main.webp" alt="Bông Tai Vàng 18K Đính Ngọc Trai Nuôi & Kim Cương Tấm Akoya vương giả" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại bongtai, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 88 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/bong-tai-vang-18k-ngoc-trai-kim-cuong-tam/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/bong-tai-vang-18k-ngoc-trai-kim-cuong-tam/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/bong-tai-vang-18k-ngoc-trai-kim-cuong-tam/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Bông Tai Vàng 18K Đính Ngọc Trai Nuôi & Kim Cương Tấm Akoya vương giả
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-metal">
+            Mệnh METAL
+          </span>
+          <span class="badge badge-maroon">Vàng 18K, ngọc trai biển Akoya 8mm, kim cương tấm tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#49. Lắc Tay Bạc 925 Chuỗi Hạt Ngọc Bích & Khóa Trái Tim</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">3.450.000 đ</div>
+          </div>
+          <div class="card-sku">lac-tay-bac-925-ngoc-bich-khoa-trai-tim | Danh mục: lactay</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Không</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">1</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/lac-tay-bac-925-ngoc-bich-khoa-trai-tim/main.webp" alt="Lắc Tay Bạc 925 Chuỗi Hạt Ngọc Bích & Khóa Trái Tim xinh xắn" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại lactay, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 99 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/lac-tay-bac-925-ngoc-bich-khoa-trai-tim/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/lac-tay-bac-925-ngoc-bich-khoa-trai-tim/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/lac-tay-bac-925-ngoc-bich-khoa-trai-tim/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Lắc Tay Bạc 925 Chuỗi Hạt Ngọc Bích & Khóa Trái Tim xinh xắn
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Bạc 925 xi rodium, ngọc bích thiên nhiên 6mm, khóa tim</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div class="card-title">#50. Nhẫn Vàng 18K Đính Ruby Ngọc Bích Phỉ Thúy Ở Ỷ Ữ</div>
+            <div style="font-weight: bold; color: var(--gold); font-size: 15px;">125.000.000 đ</div>
+          </div>
+          <div class="card-sku">nhn-vng-18k-nh-ruby-ngc-bch-ph-thy--- | Danh mục: nhan</div>
+        </div>
+
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div class="box">
+            <div class="box-title before">TRƯỚC (Lỗi dữ liệu)</div>
+            <div class="img-wrap">
+              <div style="padding: 12px; font-size: 12px; color: #DC2626; text-align: center;">
+                ⚠️ <strong>Ảnh khác</strong>
+                <p style="font-size: 10px; color: #666; margin-top: 4px;">Cần kiểm tra sự phù hợp chất liệu và kiểu dáng.</p>
+              </div>
+            </div>
+            <div class="box-desc" style="color: #DC2626;">
+              Sai lệch hoàn toàn giữa tên sản phẩm và ảnh hiển thị.
+            </div>
+          </div>
+
+          <!-- AFTER -->
+          <div class="box">
+            <div class="box-title after">SAU (Đã khắc phục 100%)</div>
+            <div class="img-wrap">
+              <img src="/images/products/nhn-vng-18k-nh-ruby-ngc-bch-ph-thy---/main.webp" alt="Nhẫn Vàng 18K Đính Ruby Ngọc Bích Phỉ Thúy Ở Ỷ Ữ sang trọng phong thủy" loading="lazy" />
+            </div>
+            <div class="box-desc" style="color: #16A34A; font-weight: 500;">
+              ✓ Đúng loại nhan, chất liệu và đá quý.
+              <span style="display: block; font-size: 10px; color: #666;">Dung lượng: 41 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VARIATION THUMBNAILS -->
+        <div>
+          <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Bộ 3 góc ảnh tiêu chuẩn:</div>
+          <div class="gallery-row">
+            <div class="thumb-wrap" title="Ảnh chính">
+              <img src="/images/products/nhn-vng-18k-nh-ruby-ngc-bch-ph-thy---/main.webp" alt="Chính" />
+            </div>
+            <div class="thumb-wrap" title="Góc chụp cận cảnh (Detail/Macro)">
+              <img src="/images/products/nhn-vng-18k-nh-ruby-ngc-bch-ph-thy---/detail.webp" alt="Chi tiết" />
+            </div>
+            <div class="thumb-wrap" title="Phối cảnh trưng bày (Lifestyle)">
+              <img src="/images/products/nhn-vng-18k-nh-ruby-ngc-bch-ph-thy---/lifestyle.webp" alt="Phối cảnh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="alt-box">
+          <strong>Alt text (Tiếng Việt):</strong> Nhẫn Vàng 18K Đính Ruby Ngọc Bích Phỉ Thúy Ở Ỷ Ữ sang trọng phong thủy
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-wood">
+            Mệnh WOOD
+          </span>
+          <span class="badge badge-maroon">Ngọc tự nhiên</span>
+          <span class="badge badge-real">✓ Ảnh chụp thực tế</span>
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>
+  

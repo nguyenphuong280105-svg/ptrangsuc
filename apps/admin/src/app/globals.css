@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-main: "Times New Roman", Times, "Liberation Serif", serif;
+  --fs-root: 16px;
+  --fs-body: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  font-family: var(--font-main);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+option,
+label,
+table,
+th,
+td {
+  font-family: var(--font-main);
+  font-size: 16px;
+}
+
+body {
+  background-color: #F4F5F2;
+  color: #222521;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif, .font-sans {
+  font-family: var(--font-main);
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "size",
+    "title": "Hướng dẫn size",
+    "summary": "Cách đo kích thước và chọn size phù hợp cho nhẫn, vòng tay và dây chuyền.",
+    "content": [
+      {
+        "type": "table",
+        "title": "Bảng size nhẫn cơ bản",
+        "columns": ["Kích thước", "Đường kính (mm)", "Chu vi (mm)"],
+        "rows": [
+          ["5", "15.9", "50"],
+          ["6", "16.3", "51"],
+          ["7", "16.7", "52"],
+          ["8", "17.1", "54"],
+          ["9", "17.5", "55"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warranty",
+    "title": "Bảo hành",
+    "summary": "Chính sách bảo hành và chăm sóc kim loại và đá quý.",
+    "content": [
+      {
+        "type": "list",
+        "items": [
+          "Bảo hành 12 tháng với lỗi kỹ thuật từ nhà sản xuất.",
+          "Bảo hành không áp dụng cho hư hỏng do va đập hoặc sử dụng sai cách.",
+          "Miễn phí vệ sinh và xi bạc định kỳ 6 tháng/lần."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "returns",
+    "title": "Đổi trả",
+    "summary": "Chính sách đổi trả và hoàn hàng trong 7 ngày đầu.",
+    "content": [
+      {
+        "type": "list",
+        "items": [
+          "Hỗ trợ đổi size miễn phí trong 7 ngày nếu sản phẩm chưa qua sử dụng.",
+          "Đổi trả do lỗi từ shop sẽ được xử lý nhanh trong 48h.",
+          "Mọi yêu cầu cần kèm phiếu giao hàng và hình ảnh thực tế."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shipping",
+    "title": "Vận chuyển",
+    "summary": "Thời gian và phương thức giao hàng trong nước.",
+    "content": [
+      {
+        "type": "table",
+        "title": "Thời gian giao hàng",
+        "columns": ["Khu vực", "Thời gian"],
+        "rows": [
+          ["Hà Nội, TP.HCM", "1-2 ngày"],
+          ["Tỉnh thành khác", "3-5 ngày"],
+          ["Miền núi / vùng xa", "5-7 ngày"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "care",
+    "title": "Chăm sóc",
+    "summary": "Cách bảo quản sản phẩm để giữ độ sáng và sắc đẹp lâu hơn.",
+    "content": [
+      {
+        "type": "list",
+        "items": [
+          "Không đeo khi tắm hoặc bơi.",
+          "Tránh va chạm với hóa chất và nước mưa.",
+          "Vệ sinh bằng khăn mềm, không xoa bằng cọ cứng."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contact",
+    "title": "Liên hệ",
+    "summary": "Thông tin liên hệ mẫu để khách hàng có thể hỏi thêm.",
+    "content": [
+      {
+        "type": "list",
+        "items": [
+          "Email: hello@sample.local",
+          "Điện thoại: 0900 000 000",
+          "Địa chỉ: 123 Đường Mẫu, Quận 1, TP.HCM",
+          "Giờ làm việc: 9:00 - 18:00 (Thứ Hai - Thứ Bảy)"
+        ]
+      }
+    ]
+  }
+]

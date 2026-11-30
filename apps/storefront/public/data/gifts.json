@@ -1,0 +1,29 @@
+{
+  "recipients": [
+    "Mẹ",
+    "Cha",
+    "Bạn trai",
+    "Bạn gái",
+    "Người yêu",
+    "Khách hàng",
+    "Đồng nghiệp"
+  ],
+  "budgetRanges": [
+    { "label": "Dưới 1 triệu", "min": 0, "max": 1000000 },
+    { "label": "1 - 3 triệu", "min": 1000000, "max": 3000000 },
+    { "label": "3 - 10 triệu", "min": 3000000, "max": 10000000 },
+    { "label": "Trên 10 triệu", "min": 10000000, "max": 999999999 }
+  ],
+  "steps": [
+    "Chọn món quà theo mệnh và đối tượng nhận.",
+    "Chọn ngân sách và phong cách phù hợp.",
+    "Gói quà theo phong cách sang trọng, sạch sẽ.",
+    "Thêm thiệp ghi nhận ý nghĩa phong thủy.",
+    "Giao hàng toàn quốc hoặc đặt tại cửa hàng."
+  ],
+  "faq": [
+    { "question": "Có thể đổi quà không?", "answer": "Có hỗ trợ đổi size hoặc đổi sản phẩm trong vòng 7 ngày với sản phẩm chưa sử dụng." },
+    { "question": "Quà tặng có kèm thiệp không?", "answer": "Tất cả set quà đều đi kèm thiệp và hộp gói mẫu." },
+    { "question": "Có thể đặt riêng theo nhu cầu không?", "answer": "Có, vui lòng liên hệ bộ phận tư vấn để tạo set quà theo ngân sách và phong thủy." }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "collection-01",
+    "slug": "elegant",
+    "name": "Elegant",
+    "description": "Phong cách thanh lịch, phù hợp công sở và tối giản.",
+    "accent": "#B69B72"
+  },
+  {
+    "id": "collection-02",
+    "slug": "warm",
+    "name": "Warm",
+    "description": "Tông ấm, phù hợp tặng người thân và dịp quan trọng.",
+    "accent": "#C68C63"
+  },
+  {
+    "id": "collection-03",
+    "slug": "cool",
+    "name": "Cool",
+    "description": "Tông mát, mang đến cảm giác cân bằng và thư giãn.",
+    "accent": "#6D8C8F"
+  },
+  {
+    "id": "collection-04",
+    "slug": "earthy",
+    "name": "Earthy",
+    "description": "Chất liệu đất và đá phong thủy, mạnh mẽ và sâu lắng.",
+    "accent": "#8A6A4D"
+  }
+]

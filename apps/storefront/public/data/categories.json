@@ -1,0 +1,56 @@
+[
+  {
+    "id": "nhan",
+    "slug": "nhan",
+    "name": "Nhẫn",
+    "description": "Nhẫn phong thủy dành cho sự ổn định, thăng tiến và gắn kết gia đình.",
+    "intro": "Bộ sưu tập nhẫn vàng 18K, bạc 925 và ngọc tự nhiên được chế tác thủ công.",
+    "sizes": ["5", "6", "7", "8", "9"],
+    "sizeName": "Kích thước nhẫn"
+  },
+  {
+    "id": "daychuyen",
+    "slug": "daychuyen",
+    "name": "Dây chuyền",
+    "description": "Dây chuyền tinh tế, phù hợp làm quà tặng và đề cao phong cách công sở.",
+    "intro": "Dây chuyền thân thuộc với sự kết hợp giữa ngọc bích, ngọc trai và vàng 14K-18K.",
+    "sizes": ["42cm", "45cm", "50cm", "55cm"],
+    "sizeName": "Chiều dài dây"
+  },
+  {
+    "id": "vongtay",
+    "slug": "vongtay",
+    "name": "Vòng tay",
+    "description": "Vòng tay thủ công với đá phong thủy giúp cân bằng năng lượng và giữ tâm trạng tốt.",
+    "intro": "Không gian thanh lịch của các vòng tay đá thiên nhiên, điện khí và ngọc bích.",
+    "sizes": ["14cm", "15cm", "16cm", "17cm"],
+    "sizeName": "Chu vi cổ tay"
+  },
+  {
+    "id": "bongtai",
+    "slug": "bongtai",
+    "name": "Bông tai",
+    "description": "Bông tai nhẹ nhàng, phù hợp các dịp lễ, đám cưới và chúc mừng.",
+    "intro": "Thiết kế bông tai tối giản nhưng có điểm nhấn đá và kim loại quý.",
+    "sizes": ["S", "M", "L"],
+    "sizeName": "Kích thước"
+  },
+  {
+    "id": "lactay",
+    "slug": "lactay",
+    "name": "Lắc tay",
+    "description": "Lắc tay với charm và hình motif phong thủy, dễ phối nhiều trang phục.",
+    "intro": "Thiết kế lắc tay mảnh, nhẹ và có sự hiện diện rõ ràng trong mọi phong cách.",
+    "sizes": ["15cm", "16cm", "17cm", "18cm"],
+    "sizeName": "Độ dài"
+  },
+  {
+    "id": "qua-tang",
+    "slug": "qua-tang",
+    "name": "Quà tặng",
+    "description": "Bộ quà tặng mang ý nghĩa phong thủy, phù hợp tặng bạn bè, gia đình và đối tác.",
+    "intro": "Set quà tặng kèm hộp sang trọng và lời nhắn tinh tế.",
+    "sizes": ["Mini", "Standard", "Premium"],
+    "sizeName": "Phân khúc"
+  }
+]

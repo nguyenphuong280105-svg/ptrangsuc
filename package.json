@@ -1,0 +1,46 @@
+{
+  "name": "ptrangsuc-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ptrangsuc - Handmade Gemstone Jewelry E-commerce Platform",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "server:install": "npm --prefix server install --no-audit --no-fund",
+    "server:seed": "npm --prefix server run seed",
+    "server:start": "npm --prefix server run start",
+    "server:dev": "npm --prefix server run dev",
+    "server:reset": "npm --prefix server run reset",
+    "prisma:generate": "prisma generate --schema=./prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=./prisma/schema.prisma",
+    "prisma:seed": "node ./prisma/seed.js",
+    "prisma:studio": "prisma studio --schema=./prisma/schema.prisma",
+    "seed:admin": "pnpm exec prisma generate --schema=./prisma/schema.prisma && pnpm exec prisma migrate deploy --schema=./prisma/schema.prisma && node ./apps/api/scripts/admin-account.cjs seed",
+    "admin:create": "node ./apps/api/scripts/admin-account.cjs create",
+    "admin:reset-password": "node ./apps/api/scripts/admin-account.cjs reset-password",
+    "admin:reset-password:env": "node ./apps/api/scripts/admin-account.cjs seed --reset-password",
+    "test:admin-auth": "node ./apps/api/scripts/test-admin-auth.cjs",
+    "test:bracelet-design": "node --experimental-strip-types --test ./apps/storefront/src/lib/bracelet-design.test.mjs",
+    "test:personality-quiz": "node --experimental-strip-types --test ./apps/storefront/src/lib/quiz-scoring.test.mjs",
+    "test:payments": "node --test ./server/services/payment-core.test.js ./server/tests/payment-integration.test.cjs",
+    "test:report": "node ./scripts/test-report.cjs",
+    "test:e2e": "playwright test --config=playwright.config.cjs",
+    "check:encoding": "node ./scripts/check-vietnamese-encoding.mjs",
+    "seed:products": "node server/seed-products.js",
+    "test:email": "node scripts/test-email.cjs",
+    "fix:product-images": "node scripts/fix-product-images.cjs",
+    "smoke": "node ./smoke-test/check-routes.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "prettier": "^3.4.2",
+    "prisma": "^6.3.0",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

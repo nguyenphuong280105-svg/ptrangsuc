@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-11-16T02:17:51.111Z",
+  "environment": {
+    "node": "v24.20.0",
+    "database": "SQLite tạm riêng, được tạo trong thư mục hệ điều hành tạm và xóa sau khi chạy",
+    "paymentProvider": "Webhook SePay giả lập trên PAYMENT_MODE=sandbox; khóa thử nghiệm",
+    "emailProvider": "Mock filesystem trong thư mục tạm; không gửi email thật",
+    "browser": "Playwright với Chromium",
+    "seededVouchers": [
+      "PTS10",
+      "FREESHIP",
+      "SINHNHAT"
+    ],
+    "testCommand": "npm run test:report"
+  },
+  "summary": {
+    "total": 12,
+    "passed": 11,
+    "failed": 0,
+    "notRunnable": 1
+  },
+  "fixesApplied": [
+    "FREESHIP kiểm tra ngưỡng 1.000.000 đồng cả khi xác thực mã và khi tạo đơn.",
+    "Webhook yêu cầu khóa hợp lệ; không chấp nhận chỉ vì khớp số tài khoản và không ghi toàn bộ headers/body vào nhật ký.",
+    "Giao dịch chuyển thừa tiền được đưa vào danh sách cần xử lý, không tự động xác nhận.",
+    "API trạng thái thanh toán yêu cầu đúng token truy cập của đơn.",
+    "Đăng nhập quản trị khóa 15 phút sau 5 lần sai và ghi audit log.",
+    "Lược đồ SQLite mới có cột needs_photo; truy vấn kiểm tra voucher dùng literal SQLite hợp lệ.",
+    "Bổ sung API xuất CSV danh sách sản phẩm với BOM UTF-8.",
+    "Thêm import attribute JSON để bộ test Node 24 chạy được module vòng 3D.",
+    "Mailer hỗ trợ EMAIL_PREVIEW_DIR để test email trong thư mục tạm, không ghi vào dữ liệu ứng dụng.",
+    "Bổ sung tồn kho sản phẩm/biến thể, lượt giữ chỗ, ledger biến động và xuất/hoàn kho trong giao dịch.",
+    "Bổ sung migration Prisma cho PostgreSQL, điều chỉnh tồn kho có lý do và phân quyền admin.",
+    "Sửa getOrder để trả alias status; lỗi tạo đơn hoặc cập nhật trạng thái trong DB không bị biến thành thành công giả.",
+    "Sửa TC07 để so sánh từng cột của bản ghi SQLite (có prototype null), không bỏ qua bất kỳ giá trị nghiệp vụ nào.",
+    "Sửa kiểm tra reservation trong tích hợp để lọc theo đúng đơn; đơn thử khác trên cùng sản phẩm giữ chỗ hợp lệ.",
+    "payment-core.test.js kỳ vọng cả baseShippingFee và shippingDiscount vì calculateOrderTotals cố ý trả tổng phí/giảm phí giao hàng.",
+    "Bổ sung TC14 Playwright Chromium chạy admin/storefront trên SQLite riêng, dùng tài khoản thử được seed riêng và chụp ảnh các bước."
+  ],
+  "cases": [
+    {
+      "id": "TC03",
+      "scenario": "Đăng ký email mới và phát hành mã ưu đãi",
+      "expected": "Thông báo thành công, mã PTS-XXXX-XXXX duy nhất hết hạn sau 30 ngày; email giả nhận 1 thư có mã; API không trả mã",
+      "actual": "201; PTS-8PHN-8QUV; hạn còn khoảng 30 ngày; 1 thư mock; mã không xuất hiện trong JSON",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 63
+    },
+    {
+      "id": "TC04",
+      "scenario": "Đăng ký lại cùng email, khác cách viết hoa và khoảng trắng",
+      "expected": "Báo “Email này đã nhận mã ưu đãi trước đó”, không tạo voucher hoặc gửi thêm email",
+      "actual": "200; \"Email này đã nhận mã ưu đãi trước đó.\"; voucher và email không tăng",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 9
+    },
+    {
+      "id": "TC05",
+      "scenario": "Áp dụng PTS10 cho đơn 0 đồng và đơn 2.000.000 đồng",
+      "expected": "Đơn 0 đồng giảm 0; đơn 2.000.000 đồng giảm 10%; đơn tạo dùng giá máy chủ, bỏ qua giá trình duyệt",
+      "actual": "0 đồng giảm 0; 2.000.000 đồng giảm 200.000; giá trình duyệt 1 đồng bị bỏ qua",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 56
+    },
+    {
+      "id": "TC06",
+      "scenario": "Áp dụng FREESHIP dưới ngưỡng và đúng 1.000.000 đồng",
+      "expected": "Dưới ngưỡng bị từ chối với thông báo đơn chưa đạt tối thiểu; đúng ngưỡng giảm 30.000 đồng phí giao hàng",
+      "actual": "Dưới ngưỡng bị từ chối; đúng 1.000.000 đồng phí giao hàng 0 đồng",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 51
+    },
+    {
+      "id": "TC07",
+      "scenario": "Đối soát webhook hợp lệ và ghi nhận các tác động sau thanh toán",
+      "expected": "Đơn đã thanh toán; số lượng tồn kho giảm; voucher dùng; email xác nhận và audit log được tạo",
+      "actual": "Đơn paid; tồn 10→8, giữ chỗ 2→0, một movement ORDER_DEDUCT −2; voucher USED; email mock và audit log đều có. Danh sách admin: Tồn kho 8 · Đang giữ 0 · Còn bán được 8",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 117
+    },
+    {
+      "id": "TC08",
+      "scenario": "Gửi lại cùng webhook có cùng mã giao dịch",
+      "expected": "Webhook lặp chỉ giảm số lượng tồn kho một lần, gửi một email và tạo một payment record",
+      "actual": "Hai webhook song song: tồn 10→8 đúng một lần; một payment record, một email và một movement ORDER_DEDUCT",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 46
+    },
+    {
+      "id": "TC09",
+      "scenario": "Sai số tiền, mã đơn và khóa webhook",
+      "expected": "Sai khóa trả 401/403; sai số tiền hoặc mã đơn không trả paid và xuất hiện trong danh sách Cần xử lý",
+      "actual": "Sai khóa 401; thiếu/thừa tiền và mã đơn sai đều pending review; đơn chưa paid; chủ đơn được xem trạng thái còn khách khác nhận 403",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 229
+    },
+    {
+      "id": "TC10",
+      "scenario": "Đơn hết hạn và webhook đến muộn",
+      "expected": "Đơn chuyển Đã hủy, giữ hàng được trả, webhook đến muộn không tự động đánh dấu đã thanh toán",
+      "actual": "Đơn cancelled/expired; giữ hàng RELEASED; webhook muộn vào danh sách xử lý",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 58
+    },
+    {
+      "id": "TC11",
+      "scenario": "Bảo vệ trang và API quản trị với phiên thiếu/hết hạn/không đủ quyền",
+      "expected": "Trang chuyển /admin/login; API trả 401/403 không lộ dữ liệu; staff bị chặn ở settings/staff; khách không thấy thanh chỉnh sửa",
+      "actual": "22 API route: thiếu/hết phiên đều 401 và không lộ dữ liệu; staff settings/staff 403; /admin và /admin/products chuyển tới /admin/login; HTML storefront khách không có liên kết admin hoặc thanh chỉnh sửa",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 38744
+    },
+    {
+      "id": "TC12",
+      "scenario": "Khóa đăng nhập sau năm lần sai và lưu nhật ký xác thực",
+      "expected": "Năm lần sai báo lỗi chung; lần thứ sáu bị khóa 15 phút; có audit log; mật khẩu băm; production từ chối mật khẩu yếu",
+      "actual": "Đã khóa 15 phút sau 5 lần sai (còn khoảng 15 phút); mật khẩu lưu dạng scrypt; có audit log; production từ chối mật khẩu yếu",
+      "status": "Đạt",
+      "file": "scripts/test-report.cjs",
+      "durationMs": 610
+    },
+    {
+      "id": "TC13",
+      "scenario": "Không có nội dung mô tả TC13 trong danh sách ca kiểm thử được cung cấp",
+      "expected": "Có kịch bản và kết quả mong đợi để kiểm thử",
+      "actual": "Không thể tạo kết quả thực tế vì yêu cầu không nêu mã/kịch bản TC13.",
+      "status": "Không chạy được",
+      "file": "Không có tệp test",
+      "durationMs": 0
+    },
+    {
+      "id": "TC14",
+      "scenario": "Lưu tên sản phẩm tiếng Việt, kiểm tra API quản trị, giao diện storefront và CSV",
+      "expected": "Tên giữ nguyên mọi dấu ở danh sách/form sửa quản trị, trang sản phẩm storefront và CSV/export; không có ký tự thay thế",
+      "actual": "Đã xác nhận tên chính xác tại danh sách quản trị, biểu mẫu sửa, trang sản phẩm, danh mục Nhẫn và CSV; kiểm tra đủ nhãn giao diện tiếng Việt ở 1440 px. Ảnh: reports/e2e/01-admin-login.png, reports/e2e/02-admin-products-1440.png, reports/e2e/03-product-create-form.png, reports/e2e/04-admin-product-list-reloaded.png, reports/e2e/05-product-edit-form.png, reports/e2e/06-public-product-page.png, reports/e2e/07-storefront-category-list.png, reports/e2e/08-csv-export.png",
+      "status": "Đạt",
+      "file": "tests/e2e/tc14.spec.cjs",
+      "durationMs": 21715
+    }
+  ],
+  "inventoryCases": [
+    {
+      "scenario": "TC07: Thanh toán QR cho 2 sản phẩm A, tồn đầu 10",
+      "expected": "Thanh toán thành công; tồn 8, giữ chỗ 0; movement xuất kho -2; voucher, email và audit log được ghi",
+      "actual": "Đơn paid; tồn 10→8, giữ chỗ 2→0, một movement ORDER_DEDUCT −2; voucher USED; email mock và audit log đều có. Danh sách admin: Tồn kho 8 · Đang giữ 0 · Còn bán được 8",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "TC08: Gửi đồng thời hai webhook cùng giao dịch",
+      "expected": "Chỉ xuất kho một lần; một payment record, một email và một movement",
+      "actual": "Hai webhook song song: tồn 10→8 đúng một lần; một payment record, một email và một movement ORDER_DEDUCT",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Tạo đơn vượt tồn có sẵn",
+      "expected": "Đơn bị từ chối, không tạo giữ chỗ vượt mức tồn.",
+      "actual": "Đạt: HTTP 409; tồn sản phẩm B vẫn 1; không có lượt giữ chỗ.",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Hai đơn đồng thời tranh sản phẩm B cuối cùng",
+      "expected": "Chính xác một đơn thành công và một đơn bị từ chối.",
+      "actual": "Đạt: một phản hồi HTTP 201, một phản hồi HTTP 409; chỉ giữ đúng một sản phẩm.",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Đơn hết hạn và webhook đến muộn",
+      "expected": "Đơn bị hủy; lượt giữ được trả; webhook muộn không trừ kho và vào danh sách cần xử lý.",
+      "actual": "Đạt: trạng thái expired/cancelled; reservation RELEASED; webhook muộn được yêu cầu xử lý.",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Hủy đơn đã thanh toán",
+      "expected": "Tồn kho được hoàn lại đúng một lần và có movement hoàn kho.",
+      "actual": "Đạt: tồn 9→10; một movement CANCEL_RESTORE +1.",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Hoàn tiền đơn đã thanh toán",
+      "expected": "Đơn chuyển sang refunded; tồn kho được hoàn lại đúng một lần.",
+      "actual": "Đạt: tồn 9→10; paymentStatus refunded; một movement CANCEL_RESTORE +1.",
+      "status": "Đạt"
+    },
+    {
+      "scenario": "Webhook thiếu tiền",
+      "expected": "Đơn không được đánh dấu paid và không giảm tồn.",
+      "actual": "Đạt: paymentStatus review_required; không phát sinh movement xuất kho.",
+      "status": "Đạt"
+    }
+  ],
+  "commands": [
+    {
+      "label": "Ma trận hàm bản mệnh",
+      "command": "node --experimental-strip-types --input-type=module",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 140,
+      "output": "[{\"year\":1985,\"lunarYear\":1985,\"canChi\":\"Ất Sửu\",\"napAm\":\"Hải Trung Kim\",\"element\":\"METAL\"},{\"year\":1988,\"lunarYear\":1988,\"canChi\":\"Mậu Thìn\",\"napAm\":\"Đại Lâm Mộc\",\"element\":\"WOOD\"},{\"year\":1990,\"lunarYear\":1990,\"canChi\":\"Canh Ngọ\",\"napAm\":\"Lộ Bàng Thổ\",\"element\":\"EARTH\"},{\"year\":1992,\"lunarYear\":1992,\"canChi\":\"Nhâm Thân\",\"napAm\":\"Kiếm Phong Kim\",\"element\":\"METAL\"},{\"year\":1995,\"lunarYear\":1995,\"canChi\":\"Ất Hợi\",\"napAm\":\"Sơn Đầu Hỏa\",\"element\":\"FIRE\"},{\"year\":1996,\"lunarYear\":1996,\"canChi\":\"Bính Tý\",\"napAm\":\"Giản Hạ Thủy\",\"element\":\"WATER\"},{\"year\":1998,\"lunarYear\":1998,\"canChi\":\"Mậu Dần\",\"napAm\":\"Thành Đầu Thổ\",\"element\":\"EARTH\"},{\"year\":2000,\"lunarYear\":2000,\"canChi\":\"Canh Thìn\",\"napAm\":\"Bạch Lạp Kim\",\"element\":\"METAL\"},{\"year\":2002,\"lunarYear\":2002,\"canChi\":\"Nhâm Ngọ\",\"napAm\":\"Dương Liễu Mộc\",\"element\":\"WOOD\"},{\"date\":\"1990-01-20\",\"lunarYear\":1989,\"canChi\":\"Kỷ Tỵ\",\"napAm\":\"Đại Lâm Mộc\",\"element\":\"WOOD\"}]\n(node:9976) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/nguye/.gemini/antigravity/scratch/zenora/apps/storefront/src/lib/lunar-fengshui.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to \\\\?\\C:\\Users\\nguye\\.gemini\\antigravity\\scratch\\zenora\\apps\\storefront\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "label": "Ma trận số hạt vòng",
+      "command": "node --experimental-strip-types --input-type=module",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 239,
+      "output": "[{\"wristCm\":14,\"counts\":[{\"beadSizeMm\":6,\"count\":25},{\"beadSizeMm\":8,\"count\":19},{\"beadSizeMm\":10,\"count\":15},{\"beadSizeMm\":12,\"count\":13}]},{\"wristCm\":16,\"counts\":[{\"beadSizeMm\":6,\"count\":29},{\"beadSizeMm\":8,\"count\":22},{\"beadSizeMm\":10,\"count\":17},{\"beadSizeMm\":12,\"count\":14}]},{\"wristCm\":18,\"counts\":[{\"beadSizeMm\":6,\"count\":32},{\"beadSizeMm\":8,\"count\":24},{\"beadSizeMm\":10,\"count\":19},{\"beadSizeMm\":12,\"count\":16}]},{\"wristCm\":20,\"counts\":[{\"beadSizeMm\":6,\"count\":32},{\"beadSizeMm\":8,\"count\":27},{\"beadSizeMm\":10,\"count\":21},{\"beadSizeMm\":12,\"count\":18}]}]\n(node:22344) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/nguye/.gemini/antigravity/scratch/zenora/apps/storefront/src/lib/bracelet-design.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to \\\\?\\C:\\Users\\nguye\\.gemini\\antigravity\\scratch\\zenora\\apps\\storefront\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "label": "Kiểm thử logic và tích hợp thanh toán",
+      "command": "node --test ./server/services/payment-core.test.js ./server/tests/payment-integration.test.cjs",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 6187,
+      "output": "✔ tính tổng đơn từ giá đã xác minh và phí giao hàng phía máy chủ (1.9475ms)\n✔ tính giá vòng 3D bằng bảng giá dùng chung, không nhận giá do trình duyệt gửi (0.5529ms)\n✔ xác thực khóa webhook và token riêng của từng đơn (0.8909ms)\n✔ chỉ chấp nhận giao dịch đúng tiền, đúng trạng thái và chưa hết hạn (1.4844ms)\n▶ đối soát VietQR và tồn kho: tính tiền, quyền xem đơn, giữ chỗ, xuất kho, hoàn kho và hết hạn\n  ✔ từ chối đơn vượt tồn kho (37.6229ms)\n  ✔ chỉ một trong hai đơn đồng thời giữ được sản phẩm cuối (78.6087ms)\n  ✔ hủy đơn đã thanh toán hoàn lại tồn kho đúng một lần (96.842ms)\n  ✔ hoàn tiền đơn đã thanh toán hoàn lại tồn kho đúng một lần (91.1931ms)\n✔ đối soát VietQR và tồn kho: tính tiền, quyền xem đơn, giữ chỗ, xuất kho, hoàn kho và hết hạn (5830.9796ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6115.7023"
+    },
+    {
+      "label": "Kiểm thử vòng 3D",
+      "command": "node --experimental-strip-types --test ./apps/storefront/src/lib/bracelet-design.test.mjs",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 197,
+      "output": "(node:33452) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/nguye/.gemini/antigravity/scratch/zenora/apps/storefront/src/lib/bracelet-design.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to \\\\?\\C:\\Users\\nguye\\.gemini\\antigravity\\scratch\\zenora\\apps\\storefront\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ giữ đúng số hạt và bán kính theo công thức của bộ thiết kế (0.6751ms)\n✔ tính đúng số đá chủ đạo, đá phụ và tổng giá có charm, công chế tác (0.3606ms)\n✔ đếm hạt đúng khi một hạt được đổi riêng (0.1297ms)\n✔ mã hóa và giải mã thiết kế chia sẻ mà không mất dữ liệu (1.7159ms)\n✔ từ chối liên kết thiết kế bị lỗi hoặc vượt giới hạn (0.6578ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 133.6354"
+    },
+    {
+      "label": "Kiểm thử trắc nghiệm phong thủy",
+      "command": "node --experimental-strip-types --test ./apps/storefront/src/lib/quiz-scoring.test.mjs",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 192,
+      "output": "(node:9256) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/nguye/.gemini/antigravity/scratch/zenora/apps/storefront/src/lib/quiz-scoring.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to \\\\?\\C:\\Users\\nguye\\.gemini\\antigravity\\scratch\\zenora\\apps\\storefront\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ câu hỏi và lựa chọn khớp nguyên văn với bộ câu hỏi đã duyệt (1.8748ms)\n✔ cả năm kiểu tính cách đều có thể đạt được từ câu trả lời (11.3486ms)\n✔ điểm bằng nhau được ưu tiên theo câu 8 trước, sau đó câu 9 (0.196ms)\n✔ kết quả có cả hành chính và hành phụ theo điểm cao nhất (0.1046ms)\n✔ năm sinh không bắt buộc và không ảnh hưởng điểm tính cách (1.6305ms)\n✔ mã chia sẻ giữ đủ câu trả lời nhưng không đưa năm sinh vào liên kết (2.4514ms)\n✔ từ chối bộ câu trả lời chưa hoàn chỉnh hoặc không hợp lệ (3.5221ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 138.4776"
+    },
+    {
+      "label": "Kiểm tra UTF-8",
+      "command": "node ./scripts/check-vietnamese-encoding.mjs",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 259,
+      "output": "Đã kiểm tra UTF-8 và dấu tiếng Việt trong mã nguồn, dữ liệu ứng dụng, seed và lược đồ."
+    },
+    {
+      "label": "Kiểm thử xác thực quản trị PostgreSQL",
+      "command": "node ./apps/api/scripts/test-admin-auth.cjs",
+      "status": "Không chạy được",
+      "exitCode": null,
+      "durationMs": 0,
+      "output": "Không chạy trong báo cáo vì bộ test này cần PostgreSQL riêng và hiện localhost:5432 không khả dụng; không kết nối hoặc ghi vào DB khác."
+    },
+    {
+      "label": "Kiểm thử trình duyệt TC14 (Playwright Chromium)",
+      "command": "npm run test:e2e",
+      "status": "Đạt",
+      "exitCode": 0,
+      "durationMs": 21715,
+      "output": "Đã xác nhận tên chính xác tại danh sách quản trị, biểu mẫu sửa, trang sản phẩm, danh mục Nhẫn và CSV; kiểm tra đủ nhãn giao diện tiếng Việt ở 1440 px. Ảnh: reports/e2e/01-admin-login.png, reports/e2e/02-admin-products-1440.png, reports/e2e/03-product-create-form.png, reports/e2e/04-admin-product-list-reloaded.png, reports/e2e/05-product-edit-form.png, reports/e2e/06-public-product-page.png, reports/e2e/07-storefront-category-list.png, reports/e2e/08-csv-export.png\nẢnh: 01-admin-login.png, 02-admin-products-1440.png, 03-product-create-form.png, 04-admin-product-list-reloaded.png, 05-product-edit-form.png, 06-public-product-page.png, 07-storefront-category-list.png, 08-csv-export.png"
+    }
+  ]
+}

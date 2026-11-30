@@ -1,0 +1,113 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ptrangsuc-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ptrangsuc
+      POSTGRES_USER: ptrangsuc
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ptrangsuc_secret_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ptrangsuc -d ptrangsuc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ptrangsuc-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: ptrangsuc-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP server
+      - "8025:8025" # Web UI for viewing emails
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8025/api/v2/messages"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: ptrangsuc-api
+    restart: unless-stopped
+    environment:
+      PORT: 4088
+      DATABASE_URL: postgresql://ptrangsuc:${DB_PASSWORD:-ptrangsuc_secret_password}@postgres:5432/ptrangsuc?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-ptrangsuc_jwt_access_secret_key_minimum_32_characters_long}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-ptrangsuc_jwt_refresh_secret_key_minimum_32_characters_long}
+      STOREFRONT_URL: http://localhost:3088
+      ADMIN_URL: http://localhost:3089
+    ports:
+      - "4088:4088"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  storefront:
+    build:
+      context: .
+      dockerfile: apps/storefront/Dockerfile
+    container_name: ptrangsuc-storefront
+    restart: unless-stopped
+    environment:
+      PORT: 3088
+      NEXT_PUBLIC_API_URL: http://localhost:4088/api/v1
+    ports:
+      - "3088:3088"
+    depends_on:
+      - api
+
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+    container_name: ptrangsuc-admin
+    restart: unless-stopped
+    environment:
+      PORT: 3089
+      NEXT_PUBLIC_API_URL: http://localhost:4088/api/v1
+    ports:
+      - "3089:3089"
+    depends_on:
+      - api
+
+  nginx:
+    image: nginx:alpine
+    container_name: ptrangsuc-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - storefront
+      - api
+      - admin
+
+volumes:
+  postgres_data:
+  redis_data:

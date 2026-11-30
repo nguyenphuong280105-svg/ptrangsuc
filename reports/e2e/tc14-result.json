@@ -1,0 +1,18 @@
+{
+  "id": "TC14",
+  "status": "Đạt",
+  "actual": "Đã xác nhận tên chính xác tại danh sách quản trị, biểu mẫu sửa, trang sản phẩm, danh mục Nhẫn và CSV; kiểm tra đủ nhãn giao diện tiếng Việt ở 1440 px. Ảnh: reports/e2e/01-admin-login.png, reports/e2e/02-admin-products-1440.png, reports/e2e/03-product-create-form.png, reports/e2e/04-admin-product-list-reloaded.png, reports/e2e/05-product-edit-form.png, reports/e2e/06-public-product-page.png, reports/e2e/07-storefront-category-list.png, reports/e2e/08-csv-export.png",
+  "file": "tests/e2e/tc14.spec.cjs",
+  "durationMs": 21715,
+  "screenshots": [
+    "01-admin-login.png",
+    "02-admin-products-1440.png",
+    "03-product-create-form.png",
+    "04-admin-product-list-reloaded.png",
+    "05-product-edit-form.png",
+    "06-public-product-page.png",
+    "07-storefront-category-list.png",
+    "08-csv-export.png"
+  ],
+  "generatedAt": "2026-11-16T02:16:53.312Z"
+}

@@ -1,0 +1,21 @@
+{
+  "shopName": "PTrangSuc",
+  "tagline": "Kim hoàn thủ công – tinh tế từ thiên nhiên",
+  "shippingRules": [
+    "Miễn phí ship nội thành từ 1.500.000đ.",
+    "Freeship toàn quốc cho đơn từ 3.000.000đ.",
+    "Được kiểm tra hàng khi nhận với các đơn vận chuyển nội địa."
+  ],
+  "promoCodes": [
+    { "code": "FREESHIP", "label": "Miễn phí vận chuyển cho đơn từ 0đ" },
+    { "code": "FREESHIP0", "label": "Freeship toàn quốc đơn từ 0đ" },
+    { "code": "PTS10", "label": "Giảm 10% cho đơn từ 2 triệu" },
+    { "code": "WELCOME", "label": "Ưu đãi chào mừng khách hàng mới" }
+  ],
+  "contact": {
+    "email": "hello@sample.local",
+    "phone": "0900 000 000",
+    "address": "123 Đường Mẫu, Quận 1, TP.HCM",
+    "note": "Mẫu dữ liệu dùng để demo, không phải thông tin doanh nghiệp thật."
+  }
+}
