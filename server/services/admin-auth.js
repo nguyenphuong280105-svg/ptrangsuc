@@ -142,15 +142,15 @@ function verifyPassword(password, storedHash) {
 }
 
 /**
- * Seed Admin Account from .env (Local development only)
+ * Seed Admin Account from .env (Local development or initial empty production DB)
  */
 function seedAdminFromEnv() {
-  if (process.env.NODE_ENV === 'production') {
-    // Never seed admin credentials from .env in production
+  ensureAdminTables();
+
+  const existingCount = db.prepare('SELECT COUNT(*) AS count FROM admin_users').get()?.count || 0;
+  if (process.env.NODE_ENV === 'production' && existingCount > 0) {
     return;
   }
-
-  ensureAdminTables();
 
   const email = String(process.env.ADMIN_EMAIL || 'thuphuong280105@gmail.com').trim().toLowerCase();
   const username = String(process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
@@ -162,14 +162,14 @@ function seedAdminFromEnv() {
   if (!existing) {
     const id = 'admin-user-01';
     const pwdHash = hashPassword(rawPassword);
+    const mustChange = process.env.NODE_ENV === 'production' ? 0 : 1;
     db.prepare(`
       INSERT INTO admin_users (id, email, username, password_hash, full_name, role, is_active, must_change_password)
-      VALUES (?, ?, ?, ?, ?, 'super_admin', 1, 1)
-    `).run(id, email, username, pwdHash, fullName);
-    console.log(`[Admin Seed - Local Development] Đã tạo tài khoản quản trị từ .env: ${email} (${username}). Cờ bắt buộc đổi mật khẩu lần đầu: BẬT.`);
+      VALUES (?, ?, ?, ?, ?, 'super_admin', 1, ?)
+    `).run(id, email, username, pwdHash, fullName, mustChange);
+    console.log(`[Admin Seed] Đã tạo tài khoản quản trị từ .env: ${email} (${username}).`);
   } else {
-    // If account exists, verify its must_change_password status
-    console.log(`[Admin Seed - Local Development] Tài khoản quản trị đã tồn tại: ${existing.email} (${existing.username}). Bắt buộc đổi mật khẩu: ${existing.must_change_password ? 'CÓ' : 'ĐÃ HOÀN TẤT'}`);
+    console.log(`[Admin Seed] Tài khoản quản trị đã tồn tại: ${existing.email} (${existing.username}).`);
   }
 }
 
