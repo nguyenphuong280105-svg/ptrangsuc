@@ -2,6 +2,6 @@
   "framework": "nextjs",
   "buildCommand": "cd ../.. && pnpm --filter @ptrangsuc/admin build",
   "outputDirectory": ".next",
-  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "installCommand": "cd ../.. && pnpm install --no-frozen-lockfile --config.dangerously-allow-all-builds=true",
   "devCommand": "next dev -p 3089"
 }

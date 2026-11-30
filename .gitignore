@@ -1,5 +1,6 @@
 node_modules
 .pnpm-store
+.vercel
 dist
 .next
 .turbo
@@ -18,3 +19,6 @@ server/data/emails
 test-results
 .playwright-smoke
 temp_audit_images
+
+.vercel
+.env*

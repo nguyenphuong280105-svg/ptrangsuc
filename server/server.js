@@ -278,7 +278,7 @@ app.use('/images', express.static(path.resolve(__dirname, '../apps/storefront/pu
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || ALLOWED_ORIGINS.includes(origin)) {
+      if (!origin || ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(origin)) {
         callback(null, true);
         return;
       }
