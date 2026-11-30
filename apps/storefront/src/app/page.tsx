@@ -101,7 +101,20 @@ export default function HomePage() {
       const saved = localStorage.getItem('pts_cart');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setCartItems(parsed);
+        if (Array.isArray(parsed)) {
+          setCartItems(
+            parsed.map((item: any) => {
+              const matched = allProducts.find((p) => p.id === item.productId);
+              const rawPrice = Number(item.unitPrice ?? item.basePrice ?? item.price ?? matched?.basePrice ?? 0);
+              const rawQty = Number(item.quantity);
+              return {
+                ...item,
+                unitPrice: Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : Number(matched?.basePrice || 0),
+                quantity: Number.isFinite(rawQty) && rawQty >= 1 ? Math.floor(rawQty) : 1,
+              };
+            }),
+          );
+        }
       }
     } catch (e) {}
   }, []);
@@ -409,19 +422,30 @@ export default function HomePage() {
 
   // Cart operations
   const handleAddToCart = (newItem: any) => {
+    const resolvedPrice = Number(newItem.unitPrice ?? newItem.basePrice ?? newItem.price ?? 0);
+    const safePrice = Number.isFinite(resolvedPrice) && resolvedPrice >= 0 ? resolvedPrice : 0;
+    const safeQty = Math.max(1, Number(newItem.quantity) || 1);
     setCartItems((prev) => {
       const existing = prev.find(
         (i) => i.productId === newItem.productId && i.wristSizeMm === newItem.wristSizeMm,
       );
       if (existing) {
         return prev.map((i) =>
-          i.id === existing.id ? { ...i, quantity: i.quantity + newItem.quantity } : i,
+          i.id === existing.id
+            ? {
+                ...i,
+                unitPrice: safePrice > 0 ? safePrice : (Number(i.unitPrice) || 0),
+                quantity: (Number(i.quantity) || 0) + safeQty,
+              }
+            : i,
         );
       }
       return [
         {
           id: `item-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
           ...newItem,
+          unitPrice: safePrice,
+          quantity: safeQty,
         },
         ...prev,
       ];

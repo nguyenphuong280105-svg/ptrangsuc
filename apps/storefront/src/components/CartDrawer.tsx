@@ -73,7 +73,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }
   }, []);
 
-  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const safeUnitPrice = (item: CartItem) => {
+    const raw = Number((item as any).unitPrice ?? (item as any).basePrice ?? (item as any).price ?? 0);
+    return Number.isFinite(raw) && raw >= 0 ? raw : 0;
+  };
+  const safeQty = (item: CartItem) => {
+    const raw = Number(item.quantity);
+    return Number.isFinite(raw) && raw >= 1 ? Math.floor(raw) : 1;
+  };
+
+  const subtotal = items.reduce((sum, item) => sum + safeUnitPrice(item) * safeQty(item), 0);
   const baseShippingFee = subtotal >= 1000000 || subtotal === 0 ? 0 : 30000;
   const isFreeshipCoupon = appliedCoupon?.discountType === 'SHIPPING' || appliedCoupon?.code?.startsWith('FREESHIP');
   const shippingDiscount = isFreeshipCoupon ? Math.min(baseShippingFee, 30000) : 0;
@@ -147,8 +156,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           productId: item.productId || item.id,
           productName: item.productName,
           sku: `SKU-${item.productId || item.id}`,
-          unitPrice: item.unitPrice,
-          quantity: item.quantity,
+          unitPrice: safeUnitPrice(item),
+          quantity: safeQty(item),
           wristSizeMm: item.wristSizeMm,
           beadSizeMm: item.beadSizeMm,
           customDesignSnapshot: item.customSnapshot,
@@ -395,7 +404,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       </div>
                     )}
                     <span className="block whitespace-nowrap font-serif font-bold text-zen-primary text-sm">
-                      {formatVND(item.unitPrice * item.quantity)}
+                      {formatVND(safeUnitPrice(item) * safeQty(item))}
                     </span>
 
                     <div className="flex items-center justify-between pt-1">
