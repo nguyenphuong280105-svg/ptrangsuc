@@ -1834,15 +1834,46 @@ function OrdersModule({ onToast, adminName = 'Quản trị viên' }: { onToast: 
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <select value={order.status.toUpperCase()} onChange={(event) => void updateStatus(order.id, event.target.value)} className="border border-[#E5E0D5] p-1 bg-[#FAF8F5] text-xs">
-                        <option value={OrderStatus.PENDING}>Chờ duyệt (PENDING)</option>
-                        <option value={OrderStatus.CONFIRMED}>Đã xác nhận (CONFIRMED)</option>
-                        <option value={OrderStatus.PROCESSING}>Đang chế tác (PROCESSING)</option>
-                        <option value={OrderStatus.SHIPPING}>Đang giao (SHIPPING)</option>
-                        <option value={OrderStatus.DELIVERED}>Đã nhận (DELIVERED)</option>
-                        <option value={OrderStatus.COMPLETED}>Hoàn thành (COMPLETED)</option>
-                        <option value={OrderStatus.CANCELLED}>Đã hủy (CANCELLED)</option>
-                      </select>
+                      <div className="flex flex-col gap-1.5">
+                        <div className="flex flex-wrap gap-1">
+                          {['PENDING', 'PAID', 'CONFIRMED'].includes(order.status.toUpperCase()) && (
+                            <button
+                              type="button"
+                              onClick={() => void updateStatus(order.id, OrderStatus.PROCESSING)}
+                              className="px-2 py-1 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold rounded-sm cursor-pointer"
+                            >
+                              ✓ Chuẩn bị hàng
+                            </button>
+                          )}
+                          {['PENDING', 'PAID', 'CONFIRMED', 'PROCESSING'].includes(order.status.toUpperCase()) && (
+                            <button
+                              type="button"
+                              onClick={() => openWaybillModal(order)}
+                              className="px-2 py-1 bg-[#4A5240] hover:bg-[#373E2F] text-white text-[11px] font-semibold rounded-sm cursor-pointer"
+                            >
+                              🚚 Giao cho ship
+                            </button>
+                          )}
+                          {order.status.toUpperCase() === 'SHIPPING' && (
+                            <button
+                              type="button"
+                              onClick={() => void updateStatus(order.id, OrderStatus.DELIVERED)}
+                              className="px-2 py-1 bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold rounded-sm cursor-pointer"
+                            >
+                              ✓ Ship đã giao
+                            </button>
+                          )}
+                        </div>
+                        <select value={order.status.toUpperCase()} onChange={(event) => void updateStatus(order.id, event.target.value)} className="border border-[#E5E0D5] p-1 bg-[#FAF8F5] text-[11px]">
+                          <option value={OrderStatus.PENDING}>Chờ duyệt (PENDING)</option>
+                          <option value={OrderStatus.CONFIRMED}>Đã xác nhận (CONFIRMED)</option>
+                          <option value={OrderStatus.PROCESSING}>Đang chuẩn bị hàng (PROCESSING)</option>
+                          <option value={OrderStatus.SHIPPING}>Đang giao cho ship (SHIPPING)</option>
+                          <option value={OrderStatus.DELIVERED}>Đã giao hàng (DELIVERED)</option>
+                          <option value={OrderStatus.COMPLETED}>Hoàn thành (COMPLETED)</option>
+                          <option value={OrderStatus.CANCELLED}>Đã hủy (CANCELLED)</option>
+                        </select>
+                      </div>
                     </td>
                     <td className="py-3 px-3 text-right whitespace-nowrap">
                       {order.paymentMethod === 'BANK_TRANSFER' && order.paymentStatus === 'pending' && (

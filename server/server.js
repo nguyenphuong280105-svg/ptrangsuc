@@ -183,10 +183,12 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 const ORDER_STATUS_TRANSITIONS = {
-  pending: ['pending', 'paid', 'confirmed', 'shipping', 'completed', 'cancelled', 'canceled'],
-  paid: ['paid', 'confirmed', 'shipping', 'completed', 'cancelled', 'canceled', 'refunded'],
-  confirmed: ['confirmed', 'shipping', 'completed', 'cancelled', 'canceled', 'refunded'],
-  shipping: ['shipping', 'completed', 'cancelled', 'canceled', 'refunded'],
+  pending: ['pending', 'paid', 'confirmed', 'processing', 'shipping', 'delivered', 'completed', 'cancelled', 'canceled'],
+  paid: ['paid', 'confirmed', 'processing', 'shipping', 'delivered', 'completed', 'cancelled', 'canceled', 'refunded'],
+  confirmed: ['confirmed', 'processing', 'shipping', 'delivered', 'completed', 'cancelled', 'canceled', 'refunded'],
+  processing: ['processing', 'shipping', 'delivered', 'completed', 'cancelled', 'canceled', 'refunded'],
+  shipping: ['shipping', 'delivered', 'completed', 'cancelled', 'canceled', 'refunded'],
+  delivered: ['delivered', 'completed', 'refunded'],
   completed: ['completed', 'refunded'],
   cancelled: ['cancelled', 'canceled'],
   canceled: ['cancelled', 'canceled'],
