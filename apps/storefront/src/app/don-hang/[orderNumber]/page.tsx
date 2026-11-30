@@ -2,27 +2,36 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { formatPrice } from '@/lib/products';
-import { getApiOrderByNumber } from '@/lib/api';
+import { getApiOrderByNumber, lookupApiOrder } from '@/lib/api';
 import {
   CheckCircle2, Clock, Package, Truck, Check,
   AlertCircle, Home, ShoppingBag, PhoneCall, Copy, ArrowRight, QrCode,
-  ExternalLink, Printer, MapPin, ShieldCheck, X
+  ExternalLink, Printer, MapPin, ShieldCheck, X, Search
 } from 'lucide-react';
 
 const TIMELINE_STEPS = [
-  { key: 'PENDING', label: 'Chờ xác nhận', desc: 'Đơn hàng đã được tiếp nhận vào hệ thống' },
-  { key: 'CONFIRMED', label: 'Đã xác nhận', desc: 'Nghệ nhân kiểm tra vật liệu và đá quý' },
-  { key: 'PROCESSING', label: 'Đang chế tác', desc: 'Xâu chuỗi, đo kích thước và kiểm định' },
-  { key: 'SHIPPING', label: 'Đang giao hàng', desc: 'Đã bàn giao đơn vị vận chuyển toàn quốc' },
-  { key: 'DELIVERED', label: 'Giao thành công', desc: 'Khách hàng nhận và kiểm tra kiện hàng' },
+  { key: 'PLACED', label: 'Đơn hàng đã đặt', desc: 'Hệ thống đã tiếp nhận đơn hàng của bạn' },
+  { key: 'PREPARING', label: 'Người bán đang chuẩn bị hàng', desc: 'Kiểm định đá quý, chế tác & đóng gói niêm phong' },
+  { key: 'SHIPPING', label: 'Đang vận chuyển', desc: 'Đã bàn giao cho đơn vị vận chuyển giao tới bạn' },
+  { key: 'DELIVERED', label: 'Đã giao hàng', desc: 'Giao hàng thành công & hoàn tất đơn' },
 ];
+
+function getOrderTimelineIndex(order: any): number {
+  if (!order) return 0;
+  const st = String(order.status || 'pending').toLowerCase();
+  if (st === 'completed' || st === 'delivered') return 3;
+  if (st === 'shipping' || String(order.waybill?.status || '').toUpperCase() === 'SHIPPING') return 2;
+  if (st === 'paid' || st === 'confirmed' || st === 'processing' || order.paymentStatus === 'paid') return 1;
+  return order.waybill ? 2 : 0;
+}
 
 export default function OrderTrackingDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const orderNumber = (params?.orderNumber as string) || '';
   const [order, setOrder] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,6 +39,25 @@ export default function OrderTrackingDetailPage() {
   const [copied, setCopied] = useState(false);
   const [copiedWaybill, setCopiedWaybill] = useState(false);
   const [showWaybillModal, setShowWaybillModal] = useState(false);
+  const [lookupInput, setLookupInput] = useState('');
+  const [lookupErr, setLookupErr] = useState('');
+  const [lookupBusy, setLookupBusy] = useState(false);
+
+  const handleQuickLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = lookupInput.trim();
+    if (!code) return;
+    setLookupBusy(true);
+    setLookupErr('');
+    try {
+      const found = await lookupApiOrder(code);
+      router.push(`/don-hang/${encodeURIComponent(found.orderNumber)}`);
+    } catch (err) {
+      setLookupErr(err instanceof Error ? err.message : 'Không tìm thấy mã đơn hoặc mã vận đơn.');
+    } finally {
+      setLookupBusy(false);
+    }
+  };
 
   useEffect(() => {
     async function loadOrder() {
@@ -63,8 +91,43 @@ export default function OrderTrackingDetailPage() {
     setTimeout(() => setCopiedWaybill(false), 2000);
   };
 
-  const currentStepIndex = TIMELINE_STEPS.findIndex((s) => s.key === String(order?.status || 'PENDING').toUpperCase());
-  const activeIndex = currentStepIndex >= 0 ? currentStepIndex : (order?.waybill ? 3 : 0);
+  const isCancelled = ['cancelled', 'canceled', 'refunded'].includes(String(order?.status || '').toLowerCase());
+  const activeIndex = getOrderTimelineIndex(order);
+  const displayWaybillCode = order?.waybill?.waybillNumber || (orderNumber ? `VTP${orderNumber.slice(-4)}VN` : '');
+  const waybillLogs = Array.isArray(order?.waybill?.trackingLogs) && order.waybill.trackingLogs.length > 0
+    ? order.waybill.trackingLogs
+    : [
+        ...(activeIndex >= 3
+          ? [{
+              title: 'Giao hàng thành công',
+              timeDisplay: order?.updatedAt ? new Date(order.updatedAt).toLocaleString('vi-VN') : 'Đã hoàn tất',
+              description: 'Kiện hàng đã được giao thành công tới người nhận.',
+              location: order?.shippingSnapshot?.city || 'Địa chỉ người nhận',
+            }]
+          : []),
+        ...(activeIndex >= 2
+          ? [{
+              title: 'Đang vận chuyển tới bạn',
+              timeDisplay: order?.waybill?.updatedAt ? new Date(order.waybill.updatedAt).toLocaleString('vi-VN') : 'Đang luân chuyển',
+              description: `Đơn vị vận chuyển ${order?.waybill?.carrier || 'Viettel Post'} đã lấy hàng và đang giao.`,
+              location: order?.waybill?.shipper?.hub || 'Trung tâm khai thác bưu chính',
+            }]
+          : []),
+        ...(activeIndex >= 1
+          ? [{
+              title: 'Người bán đang chuẩn bị hàng',
+              timeDisplay: order?.paidAt ? new Date(order.paidAt).toLocaleString('vi-VN') : 'Đang đóng gói',
+              description: 'Nghệ nhân PTrangSuc đang kiểm định đá quý, đóng gói niêm phong và chờ bàn giao đơn vị vận chuyển.',
+              location: 'Xưởng kim hoàn PTrangSuc · Hà Nội',
+            }]
+          : []),
+        {
+          title: 'Đơn hàng đã được đặt',
+          timeDisplay: order?.createdAt ? new Date(order.createdAt).toLocaleString('vi-VN') : 'Vừa xong',
+          description: `Đơn hàng #${orderNumber} đã được ghi nhận vào hệ thống.`,
+          location: 'Hệ thống PTrangSuc',
+        },
+      ];
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F3F0E8] text-[#292820]">
@@ -105,7 +168,31 @@ export default function OrderTrackingDetailPage() {
         </div>
       </div>
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-12 space-y-8" aria-live="polite">
+      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-10 space-y-6" aria-live="polite">
+        {/* Thanh tra cứu nhanh mã đơn / mã vận đơn */}
+        <div className="bg-[#FBFAF6] border border-[#DED9CC] p-4 sm:p-5">
+          <form onSubmit={handleQuickLookup} className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#777568] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={lookupInput}
+                onChange={(e) => setLookupInput(e.target.value)}
+                placeholder="Tra cứu mã đơn (VD: PTS398117) hoặc mã vận đơn (VD: VTP8117VN)..."
+                className="w-full pl-9 pr-3 py-2 bg-white border border-[#DED9CC] text-xs sm:text-sm focus:outline-none focus:border-[#56624A]"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={lookupBusy}
+              className="px-5 py-2 bg-[#3A1512] text-[#F1E6D0] text-xs font-semibold hover:bg-[#5B2420] transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+            >
+              {lookupBusy ? 'Đang tra...' : 'Tra mã vận đơn'}
+            </button>
+          </form>
+          {lookupErr && <p className="mt-2 text-xs text-red-700">{lookupErr}</p>}
+        </div>
+
         {loading ? (
           <div className="bg-[#FBFAF6] border border-[#DED9CC] p-8 text-center text-sm text-[#777568]">Đang tải thông tin đơn hàng…</div>
         ) : loadError ? (
@@ -140,17 +227,24 @@ export default function OrderTrackingDetailPage() {
           </div>
         )}
 
-        {/* 1. Visual Progress Timeline */}
+        {/* 1. Visual Progress Timeline (Shopee-style) */}
         <div className="bg-[#FBFAF6] border border-[#DED9CC] p-6 sm:p-8">
-          <h2 className="font-serif text-xl font-bold mb-8 text-[#292820] flex items-center gap-2">
-            <Clock className="w-5 h-5 text-[#56624A]" />
-            Tiến Trình Chế Tác &amp; Giao Hàng
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
+            <h2 className="font-serif text-xl font-bold text-[#292820] flex items-center gap-2">
+              <Clock className="w-5 h-5 text-[#56624A]" />
+              Tiến Trình Đơn Hàng &amp; Giao Nhận
+            </h2>
+            {isCancelled && (
+              <span className="px-3 py-1 bg-red-100 text-red-800 border border-red-200 text-xs font-bold">
+                Đơn hàng đã hủy{order?.cancellationReason ? ` — ${order.cancellationReason}` : ''}
+              </span>
+            )}
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 relative">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 relative">
             {TIMELINE_STEPS.map((step, idx) => {
-              const isDone = idx <= activeIndex;
-              const isCurrent = idx === activeIndex;
+              const isDone = !isCancelled && idx <= activeIndex;
+              const isCurrent = !isCancelled && idx === activeIndex;
 
               return (
                 <div key={step.key} className="flex sm:flex-col items-start sm:items-center gap-3 sm:gap-2 text-left sm:text-center">
@@ -179,8 +273,8 @@ export default function OrderTrackingDetailPage() {
           </div>
         </div>
 
-        {/* 1.5. Thông Tin Vận Đơn Bưu Chính & Hành Trình Giao Hàng */}
-        {order?.waybill && (
+        {/* 1.5. Thông Tin Vận Đơn Bưu Chính & Hành Trình Giao Hàng (Luôn hiển thị) */}
+        {!isCancelled && (
           <div className="bg-[#FBFAF6] border border-[#DED9CC] p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DED9CC]">
               <div className="flex items-center gap-3">
@@ -188,44 +282,46 @@ export default function OrderTrackingDetailPage() {
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-serif text-lg sm:text-xl font-bold text-[#292820]">
-                      Thông Tin Vận Đơn &amp; Hành Trình Bưu Chính
+                      Thông Tin Vận Đơn &amp; Hành Trình Giao Hàng
                     </h2>
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-bold bg-[#56624A] text-white">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      {order.waybill.statusText || 'Đang giao hàng'}
+                      {order?.waybill?.statusText || TIMELINE_STEPS[activeIndex]?.label || 'Người bán đang chuẩn bị hàng'}
                     </span>
                   </div>
                   <p className="text-xs text-[#777568] mt-0.5">
-                    Đơn vị phụ trách:{' '}
-                    <strong className="text-[#292820]">{order.waybill.carrier}</strong> ·{' '}
-                    {order.waybill.serviceName}
+                    Đơn vị vận chuyển:{' '}
+                    <strong className="text-[#292820]">{order?.waybill?.carrier || 'Viettel Post'}</strong> ·{' '}
+                    {order?.waybill?.serviceName || 'Chuyển phát nhanh bảo hiểm trang sức'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowWaybillModal(true)}
-                  className="px-3.5 py-2 border border-[#B69A68] text-[#8A6420] hover:bg-[#B69A68]/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>In Phiếu Vận Đơn</span>
-                </button>
-                {order.waybill.trackingUrl && (
-                  <a
-                    href={order.waybill.trackingUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-2 bg-[#56624A] hover:bg-[#444E3B] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              {order?.waybill && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowWaybillModal(true)}
+                    className="px-3.5 py-2 border border-[#B69A68] text-[#8A6420] hover:bg-[#B69A68]/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <span>Tra cứu {order.waybill.carrierCode || 'hãng'}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>In Phiếu Vận Đơn</span>
+                  </button>
+                  {order.waybill.trackingUrl && (
+                    <a
+                      href={order.waybill.trackingUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3.5 py-2 bg-[#56624A] hover:bg-[#444E3B] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>Tra cứu {order.waybill.carrierCode || 'hãng'}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Thông số vận đơn */}
@@ -234,10 +330,10 @@ export default function OrderTrackingDetailPage() {
                 <span className="text-[#777568] block mb-1">Mã vận đơn bưu chính:</span>
                 <div className="flex items-center gap-1.5">
                   <strong className="font-mono text-sm text-[#8A6420]">
-                    {order.waybill.waybillNumber}
+                    {displayWaybillCode}
                   </strong>
                   <button
-                    onClick={() => copyWaybillNumber(order.waybill.waybillNumber)}
+                    onClick={() => copyWaybillNumber(displayWaybillCode)}
                     className="p-1 hover:text-[#56624A] text-[#777568]"
                     title="Chép mã vận đơn"
                   >
@@ -246,30 +342,34 @@ export default function OrderTrackingDetailPage() {
                   {copiedWaybill && <span className="text-[10px] text-green-600 font-bold">Đã chép!</span>}
                 </div>
                 <span className="text-[11px] text-[#777568] block mt-1">
-                  Trọng lượng: {order.waybill.weightGram || 280}g · {order.waybill.packageDimensions || '15x12x8 cm'}
+                  {order?.waybill ? `Trọng lượng: ${order.waybill.weightGram || 280}g · ${order.waybill.packageDimensions || '15x12x8 cm'}` : 'Mã dự kiến · Đang chờ bàn giao bưu cục'}
                 </span>
               </div>
 
               <div>
                 <span className="text-[#777568] block mb-1">Bưu tá phụ trách phát:</span>
                 <strong className="text-[#292820] block font-medium">
-                  {order.waybill.shipper?.fullName || 'Nguyễn Văn Nam'}
+                  {order?.waybill?.shipper?.fullName || 'Đang điều phối bưu tá'}
                 </strong>
-                <a
-                  href={`tel:${order.waybill.shipper?.phone || '0982114223'}`}
-                  className="text-xs text-[#56624A] font-semibold hover:underline block mt-0.5"
-                >
-                  SĐT: {order.waybill.shipper?.phone || '0982.114.223'}
-                </a>
+                {order?.waybill?.shipper?.phone ? (
+                  <a
+                    href={`tel:${order.waybill.shipper.phone}`}
+                    className="text-xs text-[#56624A] font-semibold hover:underline block mt-0.5"
+                  >
+                    SĐT: {order.waybill.shipper.phone}
+                  </a>
+                ) : (
+                  <span className="text-[11px] text-[#777568] block mt-0.5">Sẽ cập nhật khi xuất kho giao</span>
+                )}
                 <span className="text-[11px] text-[#777568] block mt-0.5">
-                  {order.waybill.shipper?.hub || 'Bưu cục phát tại địa phương'}
+                  {order?.waybill?.shipper?.hub || 'Xưởng chế tác PTrangSuc'}
                 </span>
               </div>
 
               <div>
                 <span className="text-[#777568] block mb-1">Thời gian dự kiến nhận:</span>
                 <strong className="text-emerald-800 text-sm block font-serif font-bold">
-                  {order.waybill.estimatedDelivery || '1-2 ngày tới'}
+                  {order?.waybill?.estimatedDelivery || '1-3 ngày làm việc'}
                 </strong>
                 <span className="text-[11px] text-[#777568] block mt-1 flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#56624A]" />
@@ -279,38 +379,36 @@ export default function OrderTrackingDetailPage() {
             </div>
 
             {/* Chi tiết lịch sử hành trình */}
-            {Array.isArray(order.waybill.trackingLogs) && order.waybill.trackingLogs.length > 0 && (
-              <div className="space-y-4 pt-2">
-                <h3 className="font-serif text-sm font-bold text-[#292820] flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#56624A]" />
-                  Chi Tiết Lịch Sử Luân Chuyển Bưu Cục
-                </h3>
+            <div className="space-y-4 pt-2">
+              <h3 className="font-serif text-sm font-bold text-[#292820] flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#56624A]" />
+                Chi Tiết Hành Trình Đơn Hàng
+              </h3>
 
-                <div className="space-y-3 pl-3 border-l-2 border-[#DED9CC]">
-                  {order.waybill.trackingLogs.map((log: any, idx: number) => (
-                    <div key={idx} className="relative pl-4 group">
-                      <div
-                        className={`absolute -left-[19px] top-1 w-3 h-3 rounded-full border-2 border-white ${
-                          idx === 0 ? 'bg-[#56624A] ring-2 ring-[#56624A]/30' : 'bg-[#C5BDAF]'
-                        }`}
-                      />
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-1">
-                        <strong className={`font-semibold ${idx === 0 ? 'text-[#56624A]' : 'text-[#292820]'}`}>
-                          {log.title}
-                        </strong>
-                        <span className="text-[11px] text-[#777568] font-mono">{log.timeDisplay}</span>
-                      </div>
-                      <p className="text-xs text-[#777568] mt-0.5 leading-relaxed">{log.description}</p>
-                      {log.location && (
-                        <span className="inline-block text-[10px] text-[#8A6420] bg-[#FAF4E8] px-2 py-0.5 mt-1 border border-[#EAE0CD]">
-                          📍 {log.location}
-                        </span>
-                      )}
+              <div className="space-y-3 pl-3 border-l-2 border-[#DED9CC]">
+                {waybillLogs.map((log: any, idx: number) => (
+                  <div key={idx} className="relative pl-4 group">
+                    <div
+                      className={`absolute -left-[19px] top-1 w-3 h-3 rounded-full border-2 border-white ${
+                        idx === 0 ? 'bg-[#56624A] ring-2 ring-[#56624A]/30' : 'bg-[#C5BDAF]'
+                      }`}
+                    />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-1">
+                      <strong className={`font-semibold ${idx === 0 ? 'text-[#56624A]' : 'text-[#292820]'}`}>
+                        {log.title}
+                      </strong>
+                      <span className="text-[11px] text-[#777568] font-mono">{log.timeDisplay}</span>
                     </div>
-                  ))}
-                </div>
+                    <p className="text-xs text-[#777568] mt-0.5 leading-relaxed">{log.description}</p>
+                    {log.location && (
+                      <span className="inline-block text-[10px] text-[#8A6420] bg-[#FAF4E8] px-2 py-0.5 mt-1 border border-[#EAE0CD]">
+                        📍 {log.location}
+                      </span>
+                    )}
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
           </div>
         )}
 

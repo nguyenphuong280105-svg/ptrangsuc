@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthModal } from '@/components/AuthModal';
 import { CartDrawer } from '@/components/CartDrawer';
-import { Package, Clock, CheckCircle2, Truck, XCircle } from 'lucide-react';
+import { Package, Clock, CheckCircle2, Truck, XCircle, Search, ArrowRight } from 'lucide-react';
 import { formatVND } from '@ptrangsuc/shared-types';
+import { lookupApiOrder } from '@/lib/api';
 
 const MOCK_ORDERS = [
   {
@@ -45,10 +47,33 @@ function readJsonStorage<T>(key: string): T | null {
 }
 
 export default function DonHangPage() {
+  const router = useRouter();
   const [currentUser, setCurrentUser] = useState<any | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartItems] = useState<any[]>([]);
+  const [lookupCode, setLookupCode] = useState('');
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupError, setLookupError] = useState('');
+
+  const handleLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = lookupCode.trim();
+    if (!trimmed) {
+      setLookupError('Vui lòng nhập mã đơn hàng hoặc mã vận đơn.');
+      return;
+    }
+    setLookupLoading(true);
+    setLookupError('');
+    try {
+      const order = await lookupApiOrder(trimmed);
+      router.push(`/don-hang/${encodeURIComponent(order.orderNumber)}`);
+    } catch (err) {
+      setLookupError(err instanceof Error ? err.message : 'Không tìm thấy đơn hàng hoặc vận đơn.');
+    } finally {
+      setLookupLoading(false);
+    }
+  };
 
   React.useEffect(() => {
     const savedUser = readJsonStorage<any>('pts_user');
@@ -86,7 +111,41 @@ export default function DonHangPage() {
         </div>
       </section>
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-10">
+      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-10 space-y-8">
+        {/* Khung tra cứu mã đơn hàng / mã vận đơn */}
+        <div className="bg-[#FBFAF6] border border-[#D9B672]/50 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2.5 mb-2">
+            <Truck className="w-5 h-5 text-[#56624A]" />
+            <h2 className="font-serif text-xl font-bold text-[#292820]">Tra Cứu Mã Vận Đơn &amp; Trạng Thái Giao Hàng</h2>
+          </div>
+          <p className="text-xs text-[#777568] mb-4">
+            Nhập <strong>Mã đơn hàng</strong> (VD: <code className="font-mono text-[#8A6420]">PTS398117</code>) hoặc <strong>Mã vận đơn</strong> (VD: <code className="font-mono text-[#8A6420]">VTP8117VN</code>) để xem tiến trình chuẩn bị hàng, vận chuyển và thời gian giao.
+          </p>
+          <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#777568] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={lookupCode}
+                onChange={(e) => setLookupCode(e.target.value)}
+                placeholder="Nhập mã đơn hàng hoặc mã vận đơn..."
+                className="w-full pl-10 pr-4 py-3 bg-white border border-[#DED9CC] text-sm focus:outline-none focus:border-[#56624A]"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={lookupLoading}
+              className="px-6 py-3 bg-[#3A1512] text-[#F1E6D0] text-sm font-semibold hover:bg-[#5B2420] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            >
+              <span>{lookupLoading ? 'Đang tìm...' : 'Tra cứu ngay'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+          {lookupError && (
+            <p className="mt-3 text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2">{lookupError}</p>
+          )}
+        </div>
+
         {!currentUser ? (
           <div className="text-center py-20">
             <Package className="w-12 h-12 mx-auto mb-4 opacity-30" />

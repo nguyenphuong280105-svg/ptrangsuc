@@ -190,6 +190,10 @@ export async function getApiOrderByNumber(orderNumber: string) {
   }
 }
 
+export async function lookupApiOrder(code: string) {
+  return fetchApi<any>(`/orders/lookup?code=${encodeURIComponent(code.trim())}`);
+}
+
 // ── COUPONS ─────────────────────────────────────────────────────────────
 export async function validateApiCoupon(code: string, subtotal: number) {
   const normalized = code.trim().toUpperCase();

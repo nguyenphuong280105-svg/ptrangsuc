@@ -1553,6 +1553,31 @@ app.post('/api/v1/orders/:orderNumber/cancel', (req, res) => {
   res.json(successPayload(order));
 });
 
+// 2c. Tra cứu đơn hàng theo mã đơn (PTS...) hoặc mã vận đơn (VTP..., GHTK...)
+app.get('/api/v1/orders/lookup', (req, res) => {
+  const code = String(req.query.code || '').trim().toUpperCase();
+  if (!code) {
+    return res.status(400).json({ success: false, message: 'Vui lòng nhập mã đơn hàng hoặc mã vận đơn.' });
+  }
+  const directRow = db.prepare('SELECT payload FROM orders WHERE UPPER(order_number) = ?').get(code);
+  if (directRow) {
+    const order = JSON.parse(directRow.payload);
+    checkAndExpireOrder(order);
+    return res.json(successPayload(order));
+  }
+  const rows = db.prepare('SELECT payload FROM orders ORDER BY created_at DESC').all();
+  for (const r of rows) {
+    try {
+      const order = JSON.parse(r.payload);
+      if (String(order.waybill?.waybillNumber || '').trim().toUpperCase() === code) {
+        checkAndExpireOrder(order);
+        return res.json(successPayload(order));
+      }
+    } catch {}
+  }
+  return res.status(404).json({ success: false, message: `Không tìm thấy đơn hàng hoặc vận đơn có mã "${code}".` });
+});
+
 // 3. Tra cứu chi tiết đơn hàng theo mã đơn
 app.get('/api/v1/orders/:orderNumber', (req, res) => {
   const row = db.prepare('SELECT payload FROM orders WHERE order_number = ?').get(req.params.orderNumber);
