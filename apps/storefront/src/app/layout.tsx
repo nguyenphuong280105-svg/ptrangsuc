@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import './globals.css';
 import { EditModeToolbar } from '../components/EditModeToolbar';
+import { FloatingContactWidget } from '../components/FloatingContactWidget';
 
 export const metadata: Metadata = {
   title: 'ptrangsuc – Trang Sức Đá Tự Nhiên Handmade & Chế Tác Thủ Công',
@@ -70,6 +71,7 @@ async function renderLayout(children: React.ReactNode, apiUrl: string, adminUrl:
           />
         )}
         {children}
+        <FloatingContactWidget />
       </body>
     </html>
   );
