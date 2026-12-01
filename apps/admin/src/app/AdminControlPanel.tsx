@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Compass,
   LayoutDashboard, Package, Gem, Mail, Download, Copy, RefreshCw, ShoppingCart, Archive, FileText,
   Menu as MenuIcon, Image as ImageIcon, BookOpen, Tag, Palette, Search,
   Users, Settings, History, Plus, Pencil, Trash2, Eye, Check, X,
   Save, RotateCcw, AlertTriangle, ExternalLink, Printer, Shield, Clock, CreditCard,
-  ArrowUpRight, Sparkles, Filter, ChevronRight, HelpCircle, Upload, Star, ArrowLeft, ArrowRight
+  ArrowUpRight, Sparkles, Filter, ChevronRight, HelpCircle, Upload, Star, ArrowLeft, ArrowRight, Bell
 } from 'lucide-react';
 import { OrderStatus, FengShuiElement, formatVND } from '@ptrangsuc/shared-types';
 import { productLabels as labels } from './product-labels';
@@ -62,6 +62,14 @@ export function AdminControlPanel({
 
   const [notification, setNotification] = useState<string | null>(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [liveOrders, setLiveOrders] = useState<AdminOrder[]>([]);
+  const [seenOrderNumbers, setSeenOrderNumbers] = useState<string[]>([]);
+  const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
+  const [newOrderBanner, setNewOrderBanner] = useState<AdminOrder | null>(null);
+  const [ordersRefreshSignal, setOrdersRefreshSignal] = useState(0);
+  const knownOrderNumbersRef = useRef<Set<string> | null>(null);
+  const notifiedPaymentRef = useRef<Set<string>>(new Set());
+  const notifDropdownRef = useRef<HTMLDivElement | null>(null);
   const [mustChangePassword, setMustChangePassword] = useState(initialMustChangePassword);
   const [showPasswordDialog, setShowPasswordDialog] = useState(initialMustChangePassword);
   const [currentPassword, setCurrentPassword] = useState('');
@@ -74,6 +82,149 @@ export function AdminControlPanel({
     setNotification(msg);
     setTimeout(() => setNotification(null), 3000);
   };
+
+  const playOrderChime = useCallback(() => {
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const notes = [880, 1174.66];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.3);
+      });
+    } catch {
+      // Ignore audio restrictions before user gesture
+    }
+  }, []);
+
+  const persistSeenOrders = useCallback((orderNumbers: string[]) => {
+    const trimmed = orderNumbers.slice(-200);
+    setSeenOrderNumbers(trimmed);
+    try {
+      localStorage.setItem('pts_admin_seen_orders', JSON.stringify(trimmed));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const markOrderAsRead = useCallback((orderNumber: string) => {
+    setSeenOrderNumbers((prev) => {
+      if (prev.includes(orderNumber)) return prev;
+      const next = [...prev, orderNumber].slice(-200);
+      try {
+        localStorage.setItem('pts_admin_seen_orders', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const markAllOrdersAsRead = useCallback(() => {
+    const allNums = liveOrders.map((o) => o.orderNumber).filter(Boolean);
+    persistSeenOrders(Array.from(new Set([...seenOrderNumbers, ...allNums])));
+  }, [liveOrders, persistSeenOrders, seenOrderNumbers]);
+
+  const pollAdminOrders = useCallback(async () => {
+    try {
+      const res = await adminFetch(`${API_BASE_URL}/admin/orders`);
+      if (!res.ok) return;
+      const result = await res.json();
+      const fetched: AdminOrder[] = Array.isArray(result?.data) ? result.data : [];
+      setLiveOrders(fetched);
+
+      if (knownOrderNumbersRef.current === null) {
+        let savedSeen: string[] = [];
+        let hasSavedKey = false;
+        try {
+          const raw = localStorage.getItem('pts_admin_seen_orders');
+          if (raw) {
+            savedSeen = JSON.parse(raw);
+            hasSavedKey = true;
+          }
+        } catch {}
+
+        if (!hasSavedKey) {
+          // Lần đầu mở trang: giữ các đơn đang chờ xác nhận là chưa đọc, đánh dấu các đơn cũ đã xử lý là đã đọc
+          const initialSeen = fetched
+            .filter((o) => String(o.status || '').toLowerCase() !== 'pending')
+            .map((o) => o.orderNumber);
+          persistSeenOrders(initialSeen);
+        } else {
+          setSeenOrderNumbers(savedSeen);
+        }
+
+        knownOrderNumbersRef.current = new Set(fetched.map((o) => o.orderNumber));
+        for (const o of fetched) {
+          if (o.customerNotifiedPayment) notifiedPaymentRef.current.add(o.orderNumber);
+        }
+        return;
+      }
+
+      // Kiểm tra có đơn hàng mới vừa được đặt hay không
+      const newlyArrived = fetched.filter((o) => !knownOrderNumbersRef.current?.has(o.orderNumber));
+      const newlyPaidNotified = fetched.filter(
+        (o) => o.customerNotifiedPayment && !notifiedPaymentRef.current.has(o.orderNumber)
+      );
+
+      for (const o of fetched) {
+        knownOrderNumbersRef.current.add(o.orderNumber);
+        if (o.customerNotifiedPayment) notifiedPaymentRef.current.add(o.orderNumber);
+      }
+
+      if (newlyArrived.length > 0) {
+        const latest = newlyArrived[0];
+        setNewOrderBanner(latest);
+        setOrdersRefreshSignal((n) => n + 1);
+        playOrderChime();
+      } else if (newlyPaidNotified.length > 0) {
+        const paidOrder = newlyPaidNotified[0];
+        setOrdersRefreshSignal((n) => n + 1);
+        showToast(`💳 Khách báo đã chuyển khoản đơn #${paidOrder.orderNumber}`);
+        playOrderChime();
+      }
+    } catch {
+      // Bỏ qua lỗi mạng tạm thời khi polling ngầm
+    }
+  }, [persistSeenOrders, playOrderChime]);
+
+  useEffect(() => {
+    void pollAdminOrders();
+    const interval = setInterval(() => {
+      void pollAdminOrders();
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [pollAdminOrders]);
+
+  useEffect(() => {
+    if (!notifDropdownOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (notifDropdownRef.current && !notifDropdownRef.current.contains(e.target as Node)) {
+        setNotifDropdownOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNotifDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [notifDropdownOpen]);
+
+  const unreadOrders = liveOrders.filter((o) => !seenOrderNumbers.includes(o.orderNumber));
+  const pendingOrdersCount = liveOrders.filter((o) => String(o.status || '').toLowerCase() === 'pending').length;
 
   const accessibleModules = !adminRole || adminRole === 'super_admin'
     ? null
@@ -144,6 +295,61 @@ export function AdminControlPanel({
         </div>
       )}
 
+      {/* New Order Alert Banner */}
+      {newOrderBanner && (
+        <div className="fixed bottom-4 right-3 sm:top-20 sm:bottom-auto sm:right-5 z-50 w-[calc(100vw-1.5rem)] sm:w-96 bg-[#FFFDF8] text-[#2A2820] border-2 border-[#D9B672] p-3.5 shadow-2xl space-y-2 animate-fade-in">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#3F1713] text-[#EBCB8B]">
+                <Bell className="w-4 h-4" />
+              </span>
+              <div>
+                <p className="text-xs font-bold text-[#3F1713] uppercase tracking-wider">Có đơn hàng mới!</p>
+                <p className="text-[11px] font-mono font-semibold text-[#8A6420]">#{newOrderBanner.orderNumber}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setNewOrderBanner(null)}
+              className="text-[#8A8578] hover:text-[#2A2820] p-1 cursor-pointer"
+              aria-label="Đóng thông báo đơn mới"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="text-xs text-[#5B473B] bg-[#FAF8F3] border border-[#E5E0D5] px-2.5 py-2 space-y-0.5">
+            <p className="truncate"><strong className="text-[#2A2820]">{newOrderBanner.customerName}</strong> · {newOrderBanner.phone}</p>
+            <p className="truncate text-[11px]">{newOrderBanner.productName}</p>
+            <p className="font-bold text-[#3F1713] pt-0.5">
+              {formatVND(newOrderBanner.totalAmount)} · {newOrderBanner.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản QR' : 'COD'}
+            </p>
+          </div>
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                markOrderAsRead(newOrderBanner.orderNumber);
+                setNewOrderBanner(null);
+              }}
+              className="px-2.5 py-1.5 text-[11px] text-[#7B5B46] hover:text-[#2A2820] cursor-pointer"
+            >
+              Đã xem
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                markOrderAsRead(newOrderBanner.orderNumber);
+                setNewOrderBanner(null);
+                setActiveModule('orders');
+              }}
+              className="px-3 py-1.5 bg-[#3F1713] text-[#F1E6D0] text-[11px] font-semibold hover:bg-[#5B2420] transition-colors cursor-pointer"
+            >
+              Xem đơn ngay →
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Admin Header */}
       <header className="h-14 sm:h-16 bg-[#3F1713] text-[#F1E6D0] border-b border-[#D9B672]/30 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 sticky top-0 z-40">
         <div className="flex items-center gap-2 sm:gap-4 min-w-0">
@@ -164,6 +370,126 @@ export function AdminControlPanel({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Notification Bell Dropdown */}
+          <div className="relative" ref={notifDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setNotifDropdownOpen((prev) => !prev)}
+              className="relative flex items-center justify-center w-9 h-9 bg-[#5B2420] hover:bg-[#8A6420] text-[#EBCB8B] border border-[#D9B672]/40 transition-colors cursor-pointer"
+              aria-label="Thông báo đơn hàng"
+              title="Thông báo đơn hàng"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadOrders.length > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-[#D92D20] text-white text-[10px] font-bold flex items-center justify-center border border-[#3F1713]">
+                  {unreadOrders.length > 99 ? '99+' : unreadOrders.length}
+                </span>
+              )}
+            </button>
+
+            {notifDropdownOpen && (
+              <div className="fixed inset-x-3 top-14 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 bg-[#FFFDF8] text-[#2A2820] border border-[#D9B672] shadow-2xl z-50 flex flex-col max-h-[75vh]">
+                <div className="px-3.5 py-2.5 bg-[#3F1713] text-[#F1E6D0] flex items-center justify-between border-b border-[#D9B672]/40">
+                  <div className="flex items-center gap-2">
+                    <Bell className="w-3.5 h-3.5 text-[#EBCB8B]" />
+                    <span className="text-xs font-bold">Thông báo đơn hàng</span>
+                    {unreadOrders.length > 0 && (
+                      <span className="px-1.5 py-0.5 bg-[#D9B672] text-[#3F1713] text-[10px] font-bold">
+                        {unreadOrders.length} mới
+                      </span>
+                    )}
+                  </div>
+                  {unreadOrders.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={markAllOrdersAsRead}
+                      className="text-[11px] text-[#EBCB8B] hover:underline cursor-pointer"
+                    >
+                      Đánh dấu đã đọc
+                    </button>
+                  )}
+                </div>
+
+                <div className="overflow-y-auto divide-y divide-[#E5E0D5] flex-1">
+                  {liveOrders.length === 0 ? (
+                    <div className="py-8 px-4 text-center text-xs text-[#8A8578]">
+                      Chưa có đơn hàng nào.
+                    </div>
+                  ) : (
+                    liveOrders.slice(0, 12).map((order) => {
+                      const isUnread = !seenOrderNumbers.includes(order.orderNumber);
+                      const timeStr = order.createdAt
+                        ? new Date(order.createdAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+                        : '';
+                      return (
+                        <button
+                          key={order.orderNumber}
+                          type="button"
+                          onClick={() => {
+                            markOrderAsRead(order.orderNumber);
+                            setNotifDropdownOpen(false);
+                            setActiveModule('orders');
+                          }}
+                          className={`w-full text-left px-3.5 py-2.5 hover:bg-[#FAF3E0] transition-colors cursor-pointer flex items-start gap-2.5 ${
+                            isUnread ? 'bg-[#FAF6EA]' : 'bg-white'
+                          }`}
+                        >
+                          <span
+                            className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
+                              isUnread ? 'bg-[#D92D20]' : 'bg-[#DED9CC]'
+                            }`}
+                          />
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-[#3F1713] font-mono truncate">
+                                #{order.orderNumber}
+                              </span>
+                              <span className="text-[10px] text-[#8A8578] shrink-0">{timeStr}</span>
+                            </div>
+                            <p className="text-xs text-[#2A2820] truncate">
+                              <strong>{order.customerName}</strong> · {order.phone}
+                            </p>
+                            <p className="text-[11px] text-[#7B5B46] truncate">{order.productName}</p>
+                            <div className="flex items-center justify-between pt-0.5 text-[11px]">
+                              <span className="font-bold text-[#3F1713]">{formatVND(order.totalAmount)}</span>
+                              <span className="text-[10px] px-1.5 py-0.5 bg-[#F3EFE6] text-[#5B473B] border border-[#DED9CC]">
+                                {order.customerNotifiedPayment
+                                  ? 'Khách báo đã CK'
+                                  : orderStatusLabels[String(order.status || '').toUpperCase()] || order.status}
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+
+                <div className="p-2.5 bg-[#FAF8F3] border-t border-[#E5E0D5] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => void pollAdminOrders()}
+                    className="text-[11px] text-[#5B473B] hover:text-[#2A2820] flex items-center gap-1 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3 h-3" />
+                    Cập nhật
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      markAllOrdersAsRead();
+                      setNotifDropdownOpen(false);
+                      setActiveModule('orders');
+                    }}
+                    className="text-[11px] font-semibold text-[#3F1713] hover:underline cursor-pointer"
+                  >
+                    Mở quản lý đơn hàng →
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           <a
             href={process.env.NEXT_PUBLIC_STOREFRONT_URL || 'http://localhost:3088'}
             target="_blank"
@@ -261,7 +587,20 @@ export function AdminControlPanel({
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#EBCB8B]' : 'text-[#8A8578]'}`} />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate flex-1">{item.label}</span>
+                  {item.id === 'orders' && (unreadOrders.length > 0 || pendingOrdersCount > 0) && (
+                    <span
+                      className={`px-1.5 py-0.5 text-[10px] font-bold shrink-0 ${
+                        unreadOrders.length > 0
+                          ? 'bg-[#D92D20] text-white'
+                          : isActive
+                            ? 'bg-[#EBCB8B] text-[#3F1713]'
+                            : 'bg-[#F3E6C4] text-[#3F1713]'
+                      }`}
+                    >
+                      {unreadOrders.length > 0 ? `${unreadOrders.length} mới` : pendingOrdersCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -287,10 +626,17 @@ export function AdminControlPanel({
 
         {/* Content Area */}
         <main className="flex-1 min-w-0 overflow-y-auto p-3 sm:p-6 lg:p-8">
-          {activeModule === 'dashboard' && <DashboardModule onNavigate={setActiveModule} />}
+          {activeModule === 'dashboard' && <DashboardModule onNavigate={setActiveModule} liveOrders={liveOrders} />}
           {activeModule === 'products' && <ProductsModule onToast={showToast} canManageInventory={adminRole !== 'staff'} />}
           {activeModule === 'gemstones' && <GemstonesModule onToast={showToast} />}
-          {activeModule === 'orders' && <OrdersModule onToast={showToast} adminName={adminName} />}
+          {activeModule === 'orders' && (
+            <OrdersModule
+              onToast={showToast}
+              adminName={adminName}
+              refreshSignal={ordersRefreshSignal}
+              onOrdersSynced={() => void pollAdminOrders()}
+            />
+          )}
           {activeModule === 'customers' && <CustomersModule onToast={showToast} />}
           {activeModule === 'inventory' && <InventoryModule onToast={showToast} />}
           {activeModule === 'page_builder' && <PageBuilderModule onToast={showToast} />}
@@ -431,18 +777,24 @@ export function AdminControlPanel({
 }
 
 // ─── MODULE 1: DASHBOARD ──────────────────────────────────────────────────────
-function DashboardModule({ onNavigate }: { onNavigate: (mod: any) => void }) {
+function DashboardModule({ onNavigate, liveOrders = [] }: { onNavigate: (mod: any) => void; liveOrders?: AdminOrder[] }) {
   const [currentTime, setCurrentTime] = useState('');
 
   useEffect(() => {
     setCurrentTime(new Date().toLocaleTimeString('vi-VN'));
   }, []);
 
+  const totalRevenue = liveOrders
+    .filter((o) => String(o.status || '').toLowerCase() !== 'cancelled')
+    .reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+  const pendingOrders = liveOrders.filter((o) => String(o.status || '').toLowerCase() === 'pending');
+  const recentOrders = liveOrders.slice(0, 6);
+
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <div>
-          <h1 className="text-2xl font-serif font-bold text-[#2A2820]">Tổng quan tình hình kinh doanh</h1>
+          <h1 className="text-xl sm:text-2xl font-serif font-bold text-[#2A2820]">Tổng quan tình hình kinh doanh</h1>
           <p className="text-xs text-[#8A8578] mt-1">Số liệu thống kê doanh thu, đơn hàng và lượng tồn kho hôm nay.</p>
         </div>
         <div className="text-xs text-[#8A8578] bg-[#FFFFFF] border border-[#E5E0D5] px-3 py-1.5">
@@ -453,8 +805,8 @@ function DashboardModule({ onNavigate }: { onNavigate: (mod: any) => void }) {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Doanh thu tháng này', value: formatVND(48_250_000), change: '+18% so với tháng trước', color: '#4A5240' },
-          { label: 'Đơn hàng mới chờ duyệt', value: '14 đơn', change: '4 đơn cần giao gấp', color: '#B8965A' },
+          { label: 'Tổng giá trị đơn hàng', value: formatVND(totalRevenue), change: `${liveOrders.length} đơn trên hệ thống`, color: '#4A5240' },
+          { label: 'Đơn hàng mới chờ duyệt', value: `${pendingOrders.length} đơn`, change: pendingOrders.length > 0 ? 'Cần xác nhận xử lý' : 'Đã xử lý hết', color: '#B8965A' },
           { label: 'Sản phẩm đang bán', value: '38 sản phẩm', change: '6 danh mục hoạt động', color: '#3F1713' },
           { label: 'Cảnh báo sắp hết hàng', value: '3 loại đá', change: 'Thạch anh tóc vàng & Mã não', color: '#B42318' },
         ].map((kpi, i) => (
@@ -468,9 +820,9 @@ function DashboardModule({ onNavigate }: { onNavigate: (mod: any) => void }) {
 
       {/* Recent Orders & Quick Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E0D5] p-6 shadow-sm">
+        <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#E5E0D5] p-4 sm:p-6 shadow-sm">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="font-serif font-bold text-base text-[#2A2820]">Đơn hàng cần xử lý</h2>
+            <h2 className="font-serif font-bold text-base text-[#2A2820]">Đơn hàng mới nhất</h2>
             <button
               onClick={() => onNavigate('orders')}
               className="text-xs text-[#B8965A] hover:underline font-medium cursor-pointer"
@@ -490,23 +842,42 @@ function DashboardModule({ onNavigate }: { onNavigate: (mod: any) => void }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E0D5]">
-                {[
-                  { code: 'PTS-20261110-001', name: 'Nguyễn An Nhiên', total: formatVND(1_250_000), status: 'Chờ xác nhận', badge: 'bg-amber-100 text-amber-800' },
-                  { code: 'PTS-20261110-002', name: 'Trần Minh Quân', total: formatVND(680_000), status: 'Đang chế tác', badge: 'bg-blue-100 text-blue-800' },
-                  { code: 'PTS-20261109-089', name: 'Lê Hoàng Yến', total: formatVND(2_400_000), status: 'Đang giao hàng', badge: 'bg-purple-100 text-purple-800' },
-                ].map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#FAF8F5]">
-                    <td className="py-3 px-3 font-mono font-medium">{row.code}</td>
-                    <td className="py-3 px-3">{row.name}</td>
-                    <td className="py-3 px-3 font-medium whitespace-nowrap">{row.total}</td>
-                    <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 text-[10px] font-semibold ${row.badge}`}>{row.status}</span>
-                    </td>
-                    <td className="py-3 px-3">
-                      <button onClick={() => onNavigate('orders')} className="text-[#B8965A] hover:underline">Chi tiết</button>
+                {recentOrders.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="py-6 text-center text-[#8A8578]">
+                      Chưa có đơn hàng nào trên hệ thống.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  recentOrders.map((order) => {
+                    const st = String(order.status || 'pending').toUpperCase();
+                    const badgeClass =
+                      st === 'PENDING'
+                        ? 'bg-amber-100 text-amber-800'
+                        : st === 'PROCESSING'
+                          ? 'bg-blue-100 text-blue-800'
+                          : st === 'SHIPPING'
+                            ? 'bg-purple-100 text-purple-800'
+                            : st === 'CANCELLED'
+                              ? 'bg-red-100 text-red-800'
+                              : 'bg-emerald-100 text-emerald-800';
+                    return (
+                      <tr key={order.orderNumber} className="hover:bg-[#FAF8F5]">
+                        <td className="py-3 px-3 font-mono font-medium">#{order.orderNumber}</td>
+                        <td className="py-3 px-3">{order.customerName}</td>
+                        <td className="py-3 px-3 font-medium whitespace-nowrap">{formatVND(order.totalAmount)}</td>
+                        <td className="py-3 px-3">
+                          <span className={`px-2 py-0.5 text-[10px] font-semibold ${badgeClass}`}>
+                            {orderStatusLabels[st] || order.status}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3">
+                          <button onClick={() => onNavigate('orders')} className="text-[#B8965A] hover:underline cursor-pointer">Chi tiết</button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
@@ -1540,7 +1911,17 @@ const orderStatusLabels: Record<string, string> = {
   CANCELLED: 'Đã hủy',
 };
 
-function OrdersModule({ onToast, adminName = 'Quản trị viên' }: { onToast: (m: string) => void; adminName?: string }) {
+function OrdersModule({
+  onToast,
+  adminName = 'Quản trị viên',
+  refreshSignal = 0,
+  onOrdersSynced,
+}: {
+  onToast: (m: string) => void;
+  adminName?: string;
+  refreshSignal?: number;
+  onOrdersSynced?: () => void;
+}) {
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -1672,6 +2053,13 @@ function OrdersModule({ onToast, adminName = 'Quản trị viên' }: { onToast: 
       .catch((error) => console.error('Không thể tải chế độ thanh toán:', error));
   }, []);
 
+  useEffect(() => {
+    if (refreshSignal > 0) {
+      void fetchOrders();
+      void fetchDiscrepancies();
+    }
+  }, [refreshSignal]);
+
   const simulatePayment = async (orderNumber: string, scenario: 'SUCCESS' | 'UNDERPAID' | 'OVERPAID' | 'WRONG_CONTENT' | 'DUPLICATE' | 'EXPIRED') => {
     setSimulatingOrder(orderNumber);
     try {
@@ -1702,6 +2090,7 @@ function OrdersModule({ onToast, adminName = 'Quản trị viên' }: { onToast: 
       if (!response.ok) throw new Error(`Cập nhật trạng thái thất bại (${response.status}).`);
       setOrders((current) => current.map((order) => order.id === orderId ? { ...order, status: next } : order));
       onToast(`Đã cập nhật trạng thái đơn hàng: ${orderStatusLabels[next] || next}`);
+      onOrdersSynced?.();
     } catch (error) {
       console.error('Không thể cập nhật trạng thái đơn hàng:', error);
       onToast('Không thể cập nhật trạng thái đơn hàng. Vui lòng thử lại.');
