@@ -46,6 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, reason, onAdd
       productName: product.name,
       unitPrice: product.basePrice,
       quantity: 1,
+      availableQuantity,
       wristSizeMm: selectedSize,
       beadSizeMm: selectedBead,
       imageUrl: product.images?.[0],

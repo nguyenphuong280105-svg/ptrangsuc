@@ -1098,7 +1098,17 @@ function reserveOrderItems(order) {
       quantity,
     );
     if (result.changes !== 1) {
-      const error = new Error('Sản phẩm không đủ số lượng tồn.');
+      const reservedRow = db.prepare(`
+        SELECT COALESCE(SUM(quantity), 0) AS qty FROM stock_reservations
+        WHERE product_id = ? AND ${variantCondition} AND status = 'RESERVED'
+      `).get(productId, ...(variantId ? [variantId] : []));
+      const avail = Math.max(0, Number(target.stock_quantity || 0) - Number(reservedRow?.qty || 0));
+      const label = item.productName ? `"${item.productName}"` : 'Sản phẩm';
+      const error = new Error(
+        avail > 0
+          ? `${label} chỉ còn ${avail} sản phẩm trong kho (không đủ số lượng ${quantity} bạn chọn).`
+          : `${label} hiện đã hết hàng trong kho.`
+      );
       error.code = 'INSUFFICIENT_STOCK';
       throw error;
     }
@@ -1481,7 +1491,7 @@ app.post('/api/v1/orders', async (req, res) => {
   } catch (error) {
     db.exec('ROLLBACK');
     if (error.code === 'INSUFFICIENT_STOCK') {
-      return res.status(409).json({ success: false, message: 'Sản phẩm không đủ số lượng tồn.' });
+      return res.status(409).json({ success: false, message: error.message || 'Sản phẩm không đủ số lượng tồn.' });
     }
     console.error('[ORDER] Không thể lưu đơn hàng:', error);
     return res.status(500).json({ success: false, message: 'Không thể lưu đơn hàng. Vui lòng thử lại.' });
@@ -1727,7 +1737,7 @@ app.post('/api/v1/orders/:orderNumber/retry-payment', async (req, res) => {
   } catch (error) {
     db.exec('ROLLBACK');
     if (error.code === 'INSUFFICIENT_STOCK') {
-      return res.status(409).json({ success: false, message: 'Sản phẩm không đủ số lượng tồn.' });
+      return res.status(409).json({ success: false, message: error.message || 'Sản phẩm không đủ số lượng tồn.' });
     }
     console.error('[PAYMENT] Không thể tạo lại yêu cầu thanh toán:', error);
     return res.status(500).json({ success: false, message: 'Không thể tạo lại yêu cầu thanh toán. Vui lòng thử lại.' });

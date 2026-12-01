@@ -32,7 +32,9 @@ export async function fetchApi<T>(endpoint: string, options?: RequestInit): Prom
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || `API error: ${res.statusText}`);
+      const apiError = new Error(err.message || `API error: ${res.statusText}`) as Error & { status?: number };
+      apiError.status = res.status;
+      throw apiError;
     }
     const json = await res.json();
     if (json && typeof json === 'object' && json.data !== undefined) {
@@ -106,7 +108,11 @@ export async function createApiOrder(orderPayload: {
       }
       return result;
     }
-  } catch (apiErr) {
+  } catch (apiErr: any) {
+    // Nếu server đã phản hồi lỗi nghiệp vụ (400, 409 vượt tồn kho, 422, 429...), phải báo lỗi cho khách thay vì tạo đơn fallback giả
+    if (typeof apiErr?.status === 'number' && apiErr.status >= 400 && apiErr.status < 500) {
+      throw apiErr;
+    }
     console.warn('[ORDER] API máy chủ chưa phản hồi, kích hoạt tạo đơn bảo vệ giao dịch ngay lập tức:', apiErr);
   }
 

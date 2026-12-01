@@ -62,14 +62,38 @@ export function CategoryPageLayout({
   };
 
   const handleAddToCart = (product: Product) => {
+    const maxStock = Number((product as any).availableQuantity);
     setCartItems((prev) => {
-      const existing = prev.find((i) => i.id === product.id);
+      const existing = prev.find((i) => i.id === product.id || i.productId === product.id);
+      if (existing) {
+        const nextQty = Number(existing.quantity || 0) + 1;
+        if (Number.isFinite(maxStock) && maxStock >= 0 && nextQty > maxStock) {
+          alert(`Số lượng vượt quá tồn kho hiện có! Sản phẩm "${product.name}" chỉ còn ${maxStock} sản phẩm.`);
+          return prev;
+        }
+      }
       const updated = existing
-        ? prev.map((i) => i.id === product.id ? { ...i, quantity: i.quantity + 1 } : i)
-        : [...prev, { ...product, quantity: 1, imageUrl: product.images[0] }];
+        ? prev.map((i) =>
+            (i.id === product.id || i.productId === product.id)
+              ? { ...i, quantity: Number(i.quantity || 0) + 1, availableQuantity: Number.isFinite(maxStock) ? maxStock : i.availableQuantity }
+              : i
+          )
+        : [
+            ...prev,
+            {
+              ...product,
+              productId: product.id,
+              productName: product.name,
+              unitPrice: product.basePrice,
+              quantity: 1,
+              availableQuantity: Number.isFinite(maxStock) ? maxStock : undefined,
+              imageUrl: product.images[0],
+            },
+          ];
       try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
       return updated;
     });
+    setIsCartOpen(true);
   };
 
   const toggleWishlist = (id: string) => {
@@ -230,13 +254,29 @@ export function CategoryPageLayout({
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cartItems}
-        onUpdateQuantity={(id, qty) => {
-          setCartItems((prev) =>
-            qty <= 0 ? prev.filter((i) => i.id !== id) : prev.map((i) => i.id === id ? { ...i, quantity: qty } : i)
-          );
+        onUpdateQuantity={(id, delta) => {
+          setCartItems((prev) => {
+            const updated = prev
+              .map((i) => {
+                if (i.id === id || i.productId === id) {
+                  const nextQty = Number(i.quantity || 1) + delta;
+                  return nextQty > 0 ? { ...i, quantity: nextQty } : null;
+                }
+                return i;
+              })
+              .filter(Boolean);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
         }}
-        onRemoveItem={(id) => setCartItems((prev) => prev.filter((i) => i.id !== id))}
-        onClearCart={() => setCartItems([])}
+        onRemoveItem={(id) => {
+          setCartItems((prev) => {
+            const updated = prev.filter((i) => i.id !== id && i.productId !== id);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
+        }}
+        onClearCart={handleClearCart}
       />
 
       {selectedProduct && (

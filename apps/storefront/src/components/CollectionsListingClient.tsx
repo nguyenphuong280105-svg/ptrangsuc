@@ -256,18 +256,28 @@ export function CollectionsListingClient({ featuredProducts }: CollectionsListin
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cartItems}
-        onUpdateQuantity={(id, qty) => {
-          setCartItems((prev) =>
-            qty <= 0
-              ? prev.filter((i) => i.id !== id && i.productId !== id)
-              : prev.map((i) =>
-                  i.id === id || i.productId === id ? { ...i, quantity: qty } : i
-                )
-          );
+        onUpdateQuantity={(id, delta) => {
+          setCartItems((prev) => {
+            const updated = prev
+              .map((i) => {
+                if (i.id === id || i.productId === id) {
+                  const nextQty = Number(i.quantity || 1) + delta;
+                  return nextQty > 0 ? { ...i, quantity: nextQty } : null;
+                }
+                return i;
+              })
+              .filter(Boolean);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
         }}
-        onRemoveItem={(id) =>
-          setCartItems((prev) => prev.filter((i) => i.id !== id && i.productId !== id))
-        }
+        onRemoveItem={(id) => {
+          setCartItems((prev) => {
+            const updated = prev.filter((i) => i.id !== id && i.productId !== id);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
+        }}
         onClearCart={() => {
           setCartItems([]);
           try {

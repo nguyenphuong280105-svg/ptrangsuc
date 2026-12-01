@@ -3,16 +3,20 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { X, Trash2, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { X, Trash2, ShieldCheck, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { formatVND } from '@ptrangsuc/shared-types';
-import { createApiOrder } from '@/lib/api';
+import { createApiOrder, saveOrderToMyOrders } from '@/lib/api';
 
 interface CartItem {
   id: string;
   productId?: string;
+  variantId?: string;
+  variantSku?: string;
   productName: string;
   unitPrice: number;
   quantity: number;
+  availableQuantity?: number;
+  stockQuantity?: number;
   wristSizeMm?: number;
   beadSizeMm?: number;
   imageUrl?: string;
@@ -51,6 +55,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [isSubmittingOrder, setIsSubmittingOrder] = useState<boolean>(false);
   const [orderCompleted, setOrderCompleted] = useState<any | null>(null);
   const [orderError, setOrderError] = useState('');
+  const [stockWarning, setStockWarning] = useState<string | null>(null);
 
   // Checkout form - để trống mặc định để khách hàng tự nhập thông tin cá nhân
   const [name, setName] = useState<string>('');
@@ -151,11 +156,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     setOrderError('');
     setIsSubmittingOrder(true);
     try {
+      let currentUser: any = null;
+      try {
+        const rawUser = typeof window !== 'undefined' ? window.localStorage.getItem('pts_user') : null;
+        if (rawUser) currentUser = JSON.parse(rawUser);
+      } catch {}
+
       const result = await createApiOrder({
         items: items.map((item) => ({
           productId: item.productId || item.id,
+          variantId: item.variantId,
+          sku: item.variantSku || `SKU-${item.productId || item.id}`,
           productName: item.productName,
-          sku: `SKU-${item.productId || item.id}`,
           unitPrice: safeUnitPrice(item),
           quantity: safeQty(item),
           wristSizeMm: item.wristSizeMm,
@@ -165,17 +177,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         shippingAddress: {
           fullName: name,
           phone,
+          email: currentUser?.email || '',
           streetAddress: address,
           ward: '',
           district: '',
           city: '',
         },
+        customerEmail: currentUser?.email || '',
+        customerPhone: currentUser?.phone || phone || '',
         paymentMethod,
         couponCode: appliedCoupon?.code,
         note,
       });
       const orderNumber = result.orderNumber;
       const chosenPayment = result.paymentMethod || paymentMethod;
+      saveOrderToMyOrders(orderNumber);
 
       setIsCheckingOut(false);
       setName('');
@@ -411,7 +427,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <div className="flex items-center border border-zen-border">
                         <button
                           type="button"
-                          onClick={() => onUpdateQuantity(item.id, -1)}
+                          onClick={() => {
+                            setStockWarning(null);
+                            onUpdateQuantity(item.id, -1);
+                          }}
                           className="px-2 py-0.5 text-xs hover:bg-zen-card cursor-pointer"
                         >
                           -
@@ -419,7 +438,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <span className="px-2.5 py-0.5 text-xs font-medium">{item.quantity}</span>
                         <button
                           type="button"
-                          onClick={() => onUpdateQuantity(item.id, 1)}
+                          onClick={() => {
+                            const maxStock = Number(item.availableQuantity ?? item.stockQuantity);
+                            if (Number.isFinite(maxStock) && maxStock >= 0 && safeQty(item) >= maxStock) {
+                              setStockWarning(
+                                `Số lượng vượt quá tồn kho! "${item.productName}" chỉ còn ${maxStock} sản phẩm.`
+                              );
+                              return;
+                            }
+                            setStockWarning(null);
+                            onUpdateQuantity(item.id, 1);
+                          }}
                           className="px-2 py-0.5 text-xs hover:bg-zen-card cursor-pointer"
                         >
                           +
@@ -428,7 +457,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                       <button
                         type="button"
-                        onClick={() => onRemoveItem(item.id)}
+                        onClick={() => {
+                          setStockWarning(null);
+                          onRemoveItem(item.id);
+                        }}
                         className="text-zen-muted hover:text-red-600 transition-colors cursor-pointer"
                         title="Xóa"
                       >
@@ -438,6 +470,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </div>
                 </div>
               ))
+            )}
+            {stockWarning && !isCheckingOut && !orderCompleted && (
+              <div className="p-3 bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-2" role="alert">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700 mt-0.5" />
+                <span>{stockWarning}</span>
+              </div>
             )}
           </div>
 

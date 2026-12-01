@@ -425,20 +425,34 @@ export default function HomePage() {
     const resolvedPrice = Number(newItem.unitPrice ?? newItem.basePrice ?? newItem.price ?? 0);
     const safePrice = Number.isFinite(resolvedPrice) && resolvedPrice >= 0 ? resolvedPrice : 0;
     const safeQty = Math.max(1, Number(newItem.quantity) || 1);
+    const maxStock = Number(newItem.availableQuantity);
     setCartItems((prev) => {
       const existing = prev.find(
-        (i) => i.productId === newItem.productId && i.wristSizeMm === newItem.wristSizeMm,
+        (i) =>
+          i.productId === newItem.productId &&
+          i.wristSizeMm === newItem.wristSizeMm &&
+          i.beadSizeMm === newItem.beadSizeMm,
       );
       if (existing) {
+        const nextQty = (Number(existing.quantity) || 0) + safeQty;
+        if (Number.isFinite(maxStock) && maxStock >= 0 && nextQty > maxStock) {
+          alert(`Số lượng vượt quá tồn kho hiện có! Sản phẩm "${newItem.productName}" chỉ còn ${maxStock} sản phẩm.`);
+          return prev;
+        }
         return prev.map((i) =>
           i.id === existing.id
             ? {
                 ...i,
+                availableQuantity: Number.isFinite(maxStock) ? maxStock : i.availableQuantity,
                 unitPrice: safePrice > 0 ? safePrice : (Number(i.unitPrice) || 0),
-                quantity: (Number(i.quantity) || 0) + safeQty,
+                quantity: nextQty,
               }
             : i,
         );
+      }
+      if (Number.isFinite(maxStock) && maxStock >= 0 && safeQty > maxStock) {
+        alert(`Số lượng vượt quá tồn kho hiện có! Sản phẩm "${newItem.productName}" chỉ còn ${maxStock} sản phẩm.`);
+        return prev;
       }
       return [
         {
@@ -459,6 +473,10 @@ export default function HomePage() {
         .map((i) => {
           if (i.id === id) {
             const nextQty = i.quantity + delta;
+            const maxStock = Number(i.availableQuantity);
+            if (delta > 0 && Number.isFinite(maxStock) && maxStock >= 0 && nextQty > maxStock) {
+              return i;
+            }
             return nextQty > 0 ? { ...i, quantity: nextQty } : null;
           }
           return i;

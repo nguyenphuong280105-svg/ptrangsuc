@@ -35,6 +35,7 @@ export default function ProductDetailPage() {
   const [wristSize, setWristSize] = useState(16); // 16cm
   const [beadSize, setBeadSize] = useState(8);   // 8mm
   const [quantity, setQuantity] = useState(1);
+  const [stockWarning, setStockWarning] = useState('');
   const [isWishlist, setIsWishlist] = useState(false);
   const [activeTab, setActiveTab] = useState<'desc' | 'fengshui' | 'care' | 'reviews'>('desc');
 
@@ -93,22 +94,39 @@ export default function ProductDetailPage() {
   const isLowStock = availableQuantity > 0 && availableQuantity <= 3;
 
   const handleAddToCart = (buyNow = false) => {
-    if (isOutOfStock) return;
+    if (isOutOfStock) {
+      setStockWarning('Sản phẩm này hiện đã hết hàng.');
+      return;
+    }
+    const itemKey = `${product.id}-${selectedVariant?.id || `${wristSize}-${beadSize}`}`;
+    const existingItem = cartItems.find((i) => i.itemKey === itemKey);
+    const currentInCart = Number(existingItem?.quantity || 0);
+    if (currentInCart + quantity > availableQuantity) {
+      setStockWarning(
+        currentInCart > 0
+          ? `Trong giỏ đã có ${currentInCart} sản phẩm. Kho chỉ còn tối đa ${availableQuantity} sản phẩm.`
+          : `Số lượng vượt quá tồn kho! Kho chỉ còn ${availableQuantity} sản phẩm.`
+      );
+      return;
+    }
+    setStockWarning('');
     setCartItems((prev) => {
-      const itemKey = `${product.id}-${selectedVariant?.id || `${wristSize}-${beadSize}`}`;
       const existing = prev.find((i) => i.itemKey === itemKey);
       const updated = existing
-        ? prev.map((i) => i.itemKey === itemKey ? { ...i, quantity: i.quantity + quantity } : i)
+        ? prev.map((i) => i.itemKey === itemKey ? { ...i, quantity: i.quantity + quantity, availableQuantity } : i)
         : [
             ...prev,
             {
               itemKey,
               id: product.id,
+              productId: product.id,
               variantId: selectedVariant?.id,
               variantSku: selectedVariant?.sku,
               name: product.name,
+              productName: product.name,
               unitPrice: product.basePrice,
               quantity,
+              availableQuantity,
               wristSizeMm: wristSize * 10,
               beadSizeMm: beadSize,
               imageUrl: product.images[0],
@@ -307,21 +325,36 @@ export default function ProductDetailPage() {
                 <span className="text-xs font-semibold text-[#292820]">Số lượng:</span>
                 <div className="flex items-center border border-[#DED9CC] bg-[#FBFAF6]">
                   <button
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-3 py-1.5 text-sm hover:bg-[#F3F0E8]"
+                    onClick={() => {
+                      setStockWarning('');
+                      setQuantity(Math.max(1, quantity - 1));
+                    }}
+                    className="px-3 py-1.5 text-sm hover:bg-[#F3F0E8] cursor-pointer"
                   >
                     -
                   </button>
                   <span className="px-4 py-1.5 text-xs font-bold">{quantity}</span>
                   <button
-                    disabled={isOutOfStock || (Number.isInteger(availableQuantity) && quantity >= availableQuantity)}
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="px-3 py-1.5 text-sm hover:bg-[#F3F0E8]"
+                    disabled={isOutOfStock}
+                    onClick={() => {
+                      if (quantity >= availableQuantity) {
+                        setStockWarning(`Số lượng vượt quá tồn kho! Sản phẩm này chỉ còn ${availableQuantity} sản phẩm.`);
+                        return;
+                      }
+                      setStockWarning('');
+                      setQuantity(quantity + 1);
+                    }}
+                    className="px-3 py-1.5 text-sm hover:bg-[#F3F0E8] cursor-pointer disabled:opacity-50"
                   >
                     +
                   </button>
                 </div>
               </div>
+              {stockWarning && (
+                <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-2" role="alert">
+                  {stockWarning}
+                </p>
+              )}
             </div>
 
             {/* Action buttons */}
@@ -519,13 +552,32 @@ export default function ProductDetailPage() {
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         items={cartItems}
-        onUpdateQuantity={(id, qty) => {
-          setCartItems((prev) =>
-            qty <= 0 ? prev.filter((i) => i.id !== id && i.itemKey !== id) : prev.map((i) => (i.id === id || i.itemKey === id) ? { ...i, quantity: qty } : i)
-          );
+        onUpdateQuantity={(id, delta) => {
+          setCartItems((prev) => {
+            const updated = prev
+              .map((i) => {
+                if (i.id === id || i.itemKey === id) {
+                  const nextQty = Number(i.quantity || 1) + delta;
+                  return nextQty > 0 ? { ...i, quantity: nextQty } : null;
+                }
+                return i;
+              })
+              .filter(Boolean);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
         }}
-        onRemoveItem={(id) => setCartItems((prev) => prev.filter((i) => i.id !== id && i.itemKey !== id))}
-        onClearCart={() => setCartItems([])}
+        onRemoveItem={(id) => {
+          setCartItems((prev) => {
+            const updated = prev.filter((i) => i.id !== id && i.itemKey !== id);
+            try { localStorage.setItem('pts_cart', JSON.stringify(updated)); } catch {}
+            return updated;
+          });
+        }}
+        onClearCart={() => {
+          setCartItems([]);
+          try { localStorage.removeItem('pts_cart'); } catch {}
+        }}
       />
 
       <AuthModal
