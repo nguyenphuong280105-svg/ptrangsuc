@@ -114,39 +114,39 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onOpenCustomizer }) => {
 
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-10" />
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 items-center">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-12 items-center">
         {/* Copy text */}
         <div className="max-w-xl">
-          <div className="inline-flex items-center gap-2 border border-[#D9B672]/40 px-2.5 sm:px-3.5 py-1 sm:py-1.5 mb-4 sm:mb-6 text-[12px] sm:text-[14px] text-[#EBCB8B] tracking-[0.08em] uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#D9B672]/40 px-2.5 sm:px-3.5 py-1 sm:py-1.5 mb-3 sm:mb-6 text-[11px] sm:text-[14px] text-[#EBCB8B] tracking-[0.08em] uppercase">
             <span>PTRANSUC · TINH HOA KIM HOÀN THỦ CÔNG</span>
           </div>
 
-          <h1 className="font-serif text-[clamp(1.75rem,4vw+0.5rem,4rem)] text-[#F1E6D0] font-bold leading-[1.15] tracking-tight">
+          <h1 className="font-serif text-[clamp(1.55rem,4vw+0.5rem,4rem)] text-[#F1E6D0] font-bold leading-[1.15] tracking-tight">
             Ánh trăng rằm, đeo theo mỗi ngày
           </h1>
 
-          <p className="mt-3 sm:mt-6 text-[15px] sm:text-[18px] md:text-[20px] text-[#D8C6A6] font-light leading-[1.6]">
+          <p className="mt-2.5 sm:mt-6 text-[13.5px] sm:text-[18px] md:text-[20px] text-[#D8C6A6] font-light leading-[1.55] sm:leading-[1.6]">
             Nhẫn, dây chuyền, vòng tay và bông tai chế tác từ vàng 18K, bạc 925 và ngọc tự nhiên.
             Chọn món vừa tay, phối theo bản mệnh hoặc tự thiết kế tác phẩm mang dấu ấn riêng.
           </p>
 
           {/* Action buttons (square corners, no rounded pills) */}
-          <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="mt-4 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-4">
             <button
               onClick={onExplore}
-              className="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-[#D9B672] text-[#3A1512] text-[14px] sm:text-[17px] font-semibold tracking-wide hover:bg-[#EBCB8B] transition-colors border border-[#D9B672] cursor-pointer"
+              className="px-4 sm:px-8 py-2 sm:py-3.5 bg-[#D9B672] text-[#3A1512] text-[13px] sm:text-[17px] font-semibold tracking-wide hover:bg-[#EBCB8B] transition-colors border border-[#D9B672] cursor-pointer"
             >
               Mua sắm ngay
             </button>
             <Link
               href="/thiet-ke-3d"
-              className="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-transparent text-[#F1E6D0] text-[14px] sm:text-[17px] font-light tracking-wide hover:border-[#EBCB8B] hover:text-[#EBCB8B] transition-colors border border-[#D9B672]/60 cursor-pointer inline-block"
+              className="px-4 sm:px-8 py-2 sm:py-3.5 bg-transparent text-[#F1E6D0] text-[13px] sm:text-[17px] font-light tracking-wide hover:border-[#EBCB8B] hover:text-[#EBCB8B] transition-colors border border-[#D9B672]/60 cursor-pointer inline-block"
             >
               Tự phối vòng 3D
             </Link>
             <Link
               href="/trac-nghiem-phong-thuy"
-              className="px-2 py-2.5 sm:py-3.5 bg-transparent text-[#D8C6A6] text-[14px] sm:text-[17px] font-light hover:text-[#EBCB8B] transition-colors cursor-pointer underline underline-offset-4 inline-block"
+              className="px-2 py-2 sm:py-3.5 bg-transparent text-[#D8C6A6] text-[13px] sm:text-[17px] font-light hover:text-[#EBCB8B] transition-colors cursor-pointer underline underline-offset-4 inline-block"
             >
               Trắc nghiệm phong thủy →
             </Link>
