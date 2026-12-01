@@ -266,19 +266,19 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* 1. Top Promo Banner (15px - 16px) */}
-      <div className="bg-[#3A1512] text-[#D8C6A6] text-[11px] sm:text-[15px] md:text-[16px] py-2 sm:py-2.5 px-3 sm:px-4 text-center tracking-wider font-light border-b border-[#D9B672]/30">
+      <div className="bg-[#3A1512] text-[#D8C6A6] text-[10px] sm:text-[15px] md:text-[16px] py-1.5 sm:py-2.5 px-2.5 sm:px-4 text-center tracking-wider font-light border-b border-[#D9B672]/30">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
           <span className="line-clamp-2 sm:line-clamp-1">Giao nhanh toàn quốc · Đổi size miễn phí trong 7 ngày · Vàng 18K, Bạc 925 &amp; Ngọc thật có kiểm định</span>
         </div>
       </div>
 
-      {/* 2. Main Sticky Navigation Bar (Height: 64px mobile, 82px desktop) */}
+      {/* 2. Main Sticky Navigation Bar (Height: 52px mobile, 82px desktop) */}
       <header className="sticky top-0 z-40 border-b border-[#D9B672]/30 bg-[#3A1512] text-[#F1E6D0] shadow-md">
-        <div className="mx-auto flex h-[64px] sm:h-[82px] max-w-7xl items-center justify-between gap-1 sm:gap-2 min-[1100px]:gap-4 px-2.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[52px] sm:h-[82px] max-w-7xl items-center justify-between gap-1 sm:gap-2 min-[1100px]:gap-4 px-2.5 sm:px-6 lg:px-8">
           
           {/* Zone 1: Logo & Tagline */}
           <Link href="/" className="group flex shrink-0 items-center gap-1.5 sm:gap-3" aria-label="PTrangSuc - Trang chủ">
-            <svg className="h-8 w-8 sm:h-10 sm:w-10 min-[1100px]:h-11 min-[1100px]:w-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 42 42" aria-hidden="true">
+            <svg className="h-7 w-7 sm:h-10 sm:w-10 min-[1100px]:h-11 min-[1100px]:w-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 42 42" aria-hidden="true">
               <rect x="1.5" y="1.5" width="39" height="39" fill="none" stroke="#D9B672" strokeWidth="1.4" />
               <rect x="5" y="5" width="32" height="32" fill="none" stroke="#D9B672" strokeOpacity=".4" strokeWidth=".8" />
               <path d="M15 12v19" stroke="#EBCB8B" strokeWidth="2.2" strokeLinecap="square" fill="none" />
@@ -286,7 +286,7 @@ export const Header: React.FC<HeaderProps> = ({
               <path d="M23.5 8.2l3 3.4-3 3.4-3-3.4z" fill="#EBCB8B" />
             </svg>
             <span className="flex flex-col leading-none">
-              <span className="whitespace-nowrap font-serif text-[20px] sm:text-[27px] min-[1100px]:text-[30px] font-semibold tracking-wide text-[#F1E6D0]">
+              <span className="whitespace-nowrap font-serif text-[17px] sm:text-[27px] min-[1100px]:text-[30px] font-semibold tracking-wide text-[#F1E6D0]">
                 PTrangSuc
               </span>
               <span className="mt-1 hidden whitespace-nowrap text-[14px] sm:text-[15px] font-medium tracking-[0.06em] text-[#D9B672] min-[1100px]:block">
