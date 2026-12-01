@@ -513,7 +513,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-0 border border-[rgba(63,23,19,0.22)]">
+          <div className="grid grid-cols-4 gap-0 border border-[rgba(63,23,19,0.22)]">
             {[
               { id: 'nhan', name: 'Nhẫn', desc: 'Vàng, bạc, ngọc', count: '14 món', href: '/nhan' },
               { id: 'daychuyen', name: 'Dây chuyền', desc: 'Mặt ngọc & trăng', count: '9 món', href: '/daychuyen' },
@@ -527,17 +527,17 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={cat.href}
-                className={`p-3 sm:p-4 text-center border-l first:border-l-0 border-[rgba(63,23,19,0.22)] transition-colors cursor-pointer group block ${
+                className={`p-1.5 sm:p-4 text-center border-l border-b first:border-l-0 border-[rgba(63,23,19,0.22)] transition-colors cursor-pointer group block ${
                   cat.highlight
                     ? 'bg-[#FAF3E0] hover:bg-[#F3E6C4] ring-1 ring-inset ring-[#D9B672]/40'
                     : 'hover:bg-[#F7EFDF]'
                 }`}
               >
-                <b className={`font-serif text-base sm:text-2xl font-semibold block ${cat.highlight ? 'text-[#8A6420]' : 'text-[#3F1713] group-hover:text-[#8A6420]'}`}>
+                <b className={`font-serif text-[11px] sm:text-2xl font-semibold block truncate ${cat.highlight ? 'text-[#8A6420]' : 'text-[#3F1713] group-hover:text-[#8A6420]'}`}>
                   {cat.name}
                 </b>
-                <span className="text-[12px] sm:text-[16px] text-[#7B5B46] mt-1 sm:mt-1.5 block">{cat.desc}</span>
-                <span className={`text-[11px] sm:text-[15px] font-semibold mt-1.5 sm:mt-2.5 block ${cat.highlight ? 'text-[#5B2420] underline underline-offset-2' : 'text-[#8A6420]'}`}>
+                <span className="hidden sm:block text-[16px] text-[#7B5B46] mt-1.5">{cat.desc}</span>
+                <span className={`text-[9px] sm:text-[15px] font-semibold mt-0.5 sm:mt-2.5 block truncate ${cat.highlight ? 'text-[#5B2420] underline underline-offset-2' : 'text-[#8A6420]'}`}>
                   {cat.count}
                 </span>
               </Link>
@@ -590,7 +590,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mb-6 sm:mb-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="mb-4 sm:mb-8 grid grid-cols-3 gap-1.5 sm:gap-4">
             {[
               { id: 'all', label: 'Khuynh hướng', title: 'Tất cả sưu tập', desc: 'Lựa chọn từ mọi phong cách, phù hợp cả nữ giới và nam giới.' },
               { id: 'warm', label: 'Theo sắc màu', title: 'Nhiệt sắc', desc: 'Đỏ, hồng, vàng ấm – mang cảm giác năng lượng và sáng tạo.' },
@@ -600,24 +600,24 @@ export default function HomePage() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedCollection(item.id as any)}
-                className={`p-4 border text-left transition-colors cursor-pointer ${
+                className={`p-2 sm:p-4 border text-left transition-colors cursor-pointer ${
                   selectedCollection === item.id
                     ? 'border-[#5B2420] bg-[#5B2420] text-[#F4E9D2]'
                     : 'border-[rgba(63,23,19,0.22)] bg-[#F7EFDF] text-[#3F1713] hover:border-[#8A6420]'
                 }`}
               >
-                <span className={`text-[14px] uppercase tracking-[0.08em] ${selectedCollection === item.id ? 'text-[#EBCB8B]' : 'text-[#8A6420]'}`}>
+                <span className={`text-[8.5px] sm:text-[14px] uppercase tracking-[0.06em] sm:tracking-[0.08em] block truncate ${selectedCollection === item.id ? 'text-[#EBCB8B]' : 'text-[#8A6420]'}`}>
                   {item.label}
                 </span>
-                <h3 className="font-serif text-2xl mt-2 leading-none">{item.title}</h3>
-                <p className={`mt-2 text-sm ${selectedCollection === item.id ? 'text-[#F1E6D0]' : 'text-[#7B5B46]'}`}>
+                <h3 className="font-serif text-[11px] sm:text-2xl mt-0.5 sm:mt-2 leading-tight">{item.title}</h3>
+                <p className={`hidden sm:block mt-2 text-sm ${selectedCollection === item.id ? 'text-[#F1E6D0]' : 'text-[#7B5B46]'}`}>
                   {item.desc}
                 </p>
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-6">
             {filteredProducts.map((prod) => (
               <ProductCard
                 key={prod.id}

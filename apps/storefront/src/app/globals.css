@@ -91,7 +91,7 @@ body {
 
 @media (max-width: 640px) {
   html {
-    font-size: 12px;
+    font-size: 11px;
   }
   body {
     font-size: 1rem;

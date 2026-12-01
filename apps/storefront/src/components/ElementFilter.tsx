@@ -74,34 +74,34 @@ export const ElementFilter: React.FC<ElementFilterProps> = ({ selectedElement, o
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-t border-l border-[rgba(63,23,19,0.22)]">
+      <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-t border-l border-[rgba(63,23,19,0.22)]">
         {elements.map((el) => {
           const isSelected = selectedElement === el.id;
           return (
             <button
               key={el.id}
               onClick={() => onSelect(el.id as any)}
-              className={`p-3 sm:p-4 text-left transition-colors cursor-pointer border-r border-b border-[rgba(63,23,19,0.22)] ${
+              className={`p-2 sm:p-4 text-left transition-colors cursor-pointer border-r border-b border-[rgba(63,23,19,0.22)] ${
                 isSelected
                   ? `bg-[#5B2420] text-[#F4E9D2]`
                   : `bg-[#F7EFDF] text-[#3F1713] hover:bg-[#E7D8BA]`
               }`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className={`w-3.5 h-3.5 border ${el.borderColor} ${el.color}`} />
+              <div className="flex items-center justify-between mb-1 sm:mb-2">
+                <span className={`w-3 h-3 sm:w-3.5 sm:h-3.5 border ${el.borderColor} ${el.color}`} />
                 {isSelected && (
-                  <span className="text-[10px] bg-[#D9B672] text-[#3A1512] px-1.5 py-0.5 font-bold uppercase">
+                  <span className="text-[8.5px] sm:text-[10px] bg-[#D9B672] text-[#3A1512] px-1 sm:px-1.5 py-0.5 font-bold uppercase">
                     Đang xem
                   </span>
                 )}
               </div>
-              <h3 className={`font-serif font-bold text-lg ${isSelected ? 'text-[#F4E9D2]' : 'text-[#3F1713]'}`}>
+              <h3 className={`font-serif font-bold text-sm sm:text-lg ${isSelected ? 'text-[#F4E9D2]' : 'text-[#3F1713]'}`}>
                 {el.name}
               </h3>
-              <p className={`text-[11px] mt-0.5 line-clamp-1 ${isSelected ? 'text-[#D8C6A6]' : 'text-[#7B5B46]'}`}>
+              <p className={`text-[9.5px] sm:text-[11px] mt-0.5 line-clamp-1 ${isSelected ? 'text-[#D8C6A6]' : 'text-[#7B5B46]'}`}>
                 {el.vietnamese}
               </p>
-              <p className={`text-[10px] font-medium mt-2 pt-2 border-t border-current/20 ${isSelected ? 'text-[#EBCB8B]' : 'text-[#8A6420]'}`}>
+              <p className={`hidden sm:block text-[10px] font-medium mt-2 pt-2 border-t border-current/20 ${isSelected ? 'text-[#EBCB8B]' : 'text-[#8A6420]'}`}>
                 {el.stone}
               </p>
             </button>

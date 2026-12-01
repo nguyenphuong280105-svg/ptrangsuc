@@ -150,7 +150,7 @@ export function CategoryPageLayout({
               </select>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-5">
               {products.map((product) => (
                 <div
                   key={product.id}
@@ -159,16 +159,16 @@ export function CategoryPageLayout({
                   {/* Wishlist */}
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
-                    className="absolute top-3 right-3 z-10 p-1.5 bg-white/80 hover:bg-white transition-colors"
+                    className="absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 p-1 sm:p-1.5 bg-white/80 hover:bg-white transition-colors"
                   >
                     <Heart
-                      className={`w-4 h-4 ${wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-[#7B5B46]'}`}
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-[#7B5B46]'}`}
                     />
                   </button>
 
                   {/* Featured Badge */}
                   {product.isFeatured && (
-                    <div className="absolute top-3 left-3 z-10 bg-[#D9B672] text-[#3A1512] text-[13px] font-bold px-2.5 py-0.5 tracking-wider uppercase">
+                    <div className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 z-10 bg-[#D9B672] text-[#3A1512] text-[9px] sm:text-[13px] font-bold px-1.5 sm:px-2.5 py-0.5 tracking-wider uppercase">
                       Nổi bật
                     </div>
                   )}
@@ -176,7 +176,7 @@ export function CategoryPageLayout({
                   {/* Image */}
                   <Link
                     href={`/san-pham/${product.slug}`}
-                    className="block aspect-square overflow-hidden bg-[#F3F0E8]"
+                    className="block aspect-[4/3] sm:aspect-square overflow-hidden bg-[#F3F0E8]"
                   >
                     <img
                       src={product.images[0]}
@@ -187,34 +187,34 @@ export function CategoryPageLayout({
                   </Link>
 
                   {/* Info */}
-                  <div className="flex flex-1 flex-col p-3">
-                    <p className="text-[14px] text-[#B69A68] font-semibold uppercase tracking-[0.08em] mb-1">{product.material.split(',')[0]}</p>
+                  <div className="flex flex-1 flex-col p-1.5 sm:p-3">
+                    <p className="text-[9.5px] sm:text-[14px] text-[#B69A68] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] mb-0.5 sm:mb-1 truncate">{product.material.split(',')[0]}</p>
                     <Link
                       href={`/san-pham/${product.slug}`}
-                      className="mb-2 block min-h-[2.5em] line-clamp-2 font-serif text-[18px] sm:text-[20px] font-bold leading-snug text-[#292820] transition-colors hover:text-[#56624A]"
+                      className="mb-1 sm:mb-2 block min-h-[2.4em] line-clamp-2 font-serif text-[12px] sm:text-[20px] font-bold leading-snug text-[#292820] transition-colors hover:text-[#56624A]"
                     >
                       {product.name}
                     </Link>
 
                     {/* Rating placeholder */}
-                    <div className="flex items-center gap-1 mb-3">
+                    <div className="flex items-center gap-0.5 sm:gap-1 mb-1.5 sm:mb-3">
                       {[1,2,3,4,5].map((s) => (
-                        <Star key={s} className="w-3 h-3 fill-[#D9B672] text-[#D9B672]" />
+                        <Star key={s} className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#D9B672] text-[#D9B672]" />
                       ))}
-                      <span className="text-[14px] text-[#7B5B46] ml-1">(12)</span>
+                      <span className="text-[10px] sm:text-[14px] text-[#7B5B46] ml-0.5 sm:ml-1">(12)</span>
                     </div>
 
                     <div className="mt-auto">
-                      <span className="mb-1 block text-[9px] uppercase tracking-wider text-[#7B5B46]">Giá niêm yết</span>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="shrink-0 whitespace-nowrap font-bold text-[#3A1512] text-[18px] sm:text-[19px]">{formatPrice(product.basePrice)}</span>
+                      <span className="hidden sm:block mb-1 text-[9px] uppercase tracking-wider text-[#7B5B46]">Giá niêm yết</span>
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                        <span className="shrink-0 whitespace-nowrap font-bold text-[#3A1512] text-[12.5px] sm:text-[19px]">{formatPrice(product.basePrice)}</span>
                         <button
                           onClick={() => handleAddToCart(product)}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#3A1512] text-[#F1E6D0] hover:bg-[#5B2420] transition-colors cursor-pointer"
+                          className="flex h-7 w-7 sm:h-11 sm:w-11 shrink-0 items-center justify-center bg-[#3A1512] text-[#F1E6D0] hover:bg-[#5B2420] transition-colors cursor-pointer"
                           title="Thêm vào giỏ"
                           aria-label="Thêm vào giỏ"
                         >
-                          <ShoppingBag className="w-4 h-4" />
+                          <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </button>
                       </div>
                     </div>
